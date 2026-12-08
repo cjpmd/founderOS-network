@@ -47,3 +47,30 @@ export async function answerApplication(form: FormData): Promise<void> {
   await supabase.rpc("respond_application", { p_id: parsed.data.id, p_accept: parsed.data.decision === "accept" });
   revalidatePath(`/app/ventures/${parsed.data.ventureId}`);
 }
+
+const pillarEnum = z.enum(["legal_ip", "finance_funding", "project_management", "hr_operations", "commercialisation_design"]);
+
+export async function askForExpert(form: FormData) {
+  const p = z
+    .object({ ventureId: z.string().uuid(), pillar: pillarEnum, need: z.string().trim().min(10).max(1500) })
+    .safeParse(Object.fromEntries(form));
+  const back = `/app/ventures/${String(form.get("ventureId"))}`;
+  if (!p.success) redirect(`${back}?error=${encodeURIComponent("Describe what you need in at least a sentence.")}`);
+  const user = await requireMember(back);
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("expert_requests")
+    .insert({ venture_id: p.data.ventureId, requested_by: user.id, pillar: p.data.pillar, need: p.data.need });
+  revalidatePath(back);
+  redirect(error ? `${back}?error=${encodeURIComponent("We couldn't send your request.")}` : `${back}?sent=expert`);
+}
+
+export async function signOffStory(form: FormData) {
+  const id = z.string().uuid().parse(form.get("id"));
+  const back = `/app/ventures/${z.string().uuid().parse(form.get("ventureId"))}`;
+  await requireMember(back);
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("sign_off_story", { p_id: id });
+  revalidatePath(back);
+  redirect(error ? `${back}?error=${encodeURIComponent(error.message)}` : `${back}?sent=signoff`);
+}

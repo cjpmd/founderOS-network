@@ -12,7 +12,7 @@ export type JoinState = { status: "idle" | "sent" | "error"; message?: string; e
 const schema = z.object({
   email: z.string().trim().toLowerCase().email(),
   displayName: z.string().trim().max(80).optional(),
-  affiliation: z.enum(["student", "staff", "graduate"]),
+  affiliation: z.enum(["student", "staff", "graduate", "partner"]),
   universitySlug: z.string().optional(),
   graduationYear: z.coerce.number().int().optional(),
   adult: z.literal("yes").optional(),
@@ -66,7 +66,7 @@ export async function requestMagicLink(_prev: JoinState, form: FormData): Promis
         adult_confirmed: true,
         affiliation: result.affiliation,
         display_name: input.displayName ?? "",
-        university_slug: result.university.slug,
+        university_slug: result.university?.slug ?? null,
         graduation_year: input.graduationYear ?? null,
       },
     },
@@ -77,8 +77,11 @@ export async function requestMagicLink(_prev: JoinState, form: FormData): Promis
   return {
     status: "sent",
     email: input.email,
-    message: result.needsApproval
-      ? "Check your inbox for a sign-in link. Your university's team will approve your graduate membership."
-      : "Check your inbox for a sign-in link.",
+    message:
+      result.affiliation === "partner"
+        ? "Check your inbox for a sign-in link. Then tell us how you'd like to take part and the network team will review it."
+        : result.needsApproval
+          ? "Check your inbox for a sign-in link. Your university's team will approve your graduate membership."
+          : "Check your inbox for a sign-in link.",
   };
 }

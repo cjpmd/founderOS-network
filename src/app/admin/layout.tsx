@@ -10,7 +10,11 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <li><Link href="/admin" className="hover:text-accent">Overview</Link></li>
           <li><Link href="/admin/moderation" className="hover:text-accent">Moderation</Link></li>
+          <li><Link href="/admin/experts" className="hover:text-accent">Experts</Link></li>
           <li><Link href="/admin/events" className="hover:text-accent">Events</Link></li>
+          <li><Link href="/admin/stories" className="hover:text-accent">Stories</Link></li>
+          <li><Link href="/admin/funders" className="hover:text-accent">Funders</Link></li>
+          <li><Link href="/admin/support" className="hover:text-accent">Support</Link></li>
           <li><Link href="/app/approvals" className="hover:text-accent">Approvals</Link></li>
           <li><Link href="/app" className="hover:text-accent">Back to members area</Link></li>
         </ul>

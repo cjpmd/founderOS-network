@@ -47,7 +47,12 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
       .maybeSingle();
     registration = data;
   }
-  const membersCanJoin = event.audiences.includes("members");
+  const canRegister =
+    !!user &&
+    (event.audiences.includes("public") ||
+      (event.audiences.includes("members") && user.isMember) ||
+      (event.audiences.includes("funders") && user.has("funder_partner")) ||
+      user.isAdmin);
 
   return (
     <Container>
@@ -59,14 +64,28 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
         <dt className="font-semibold">Where</dt>
         <dd>{event.venue || "To be confirmed"}</dd>
         <dt className="font-semibold">Who</dt>
-        <dd>{event.audiences.includes("public") ? "Open to everyone" : "Network members"}</dd>
+        <dd>
+          {event.audiences.includes("public")
+            ? "Open to everyone"
+            : event.audiences.includes("members")
+              ? event.audiences.includes("funders") ? "Network members and invited funder partners" : "Network members"
+              : "Invited funder partners"}
+        </dd>
       </dl>
+
+      <p className="mt-4">
+        <a href={`/events/${id}/ics`} className="text-sm font-semibold text-accent underline">Add to your calendar</a>
+      </p>
 
       <div className="mt-8 max-w-xl">
         {!user ? (
           <ButtonLink href={`/join?next=/events/${id}`}>Sign in to register</ButtonLink>
-        ) : !user.isMember || !membersCanJoin ? (
-          <Notice>Registration for this event is for network members.</Notice>
+        ) : !canRegister ? (
+          <Notice>
+            {event.audiences.includes("funders") && !event.audiences.includes("members")
+              ? "This event is for invited funder partners."
+              : "Registration for this event is for network members."}
+          </Notice>
         ) : registration ? (
           <div className="space-y-4">
             <Notice>

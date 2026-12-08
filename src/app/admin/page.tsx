@@ -12,12 +12,16 @@ export default async function AdminHome() {
     if (filter) q = q.eq(filter[0], filter[1]);
     return (await q).count ?? 0;
   };
-  const [posts, briefs, reports, roles, members] = await Promise.all([
+  const [posts, briefs, reports, roles, members, experts, requests, referrals, funders] = await Promise.all([
     count("roles_posts", ["moderation_status", "pending"]),
     supabase.from("briefs").select("*", { count: "exact", head: true }).eq("moderation_status", "pending").neq("status", "draft").then((r) => r.count ?? 0),
     count("reports", ["status", "open"]),
     count("user_roles", ["status", "pending"]),
     count("profiles", ["membership_status", "pending"]),
+    count("experts", ["status", "pending"]),
+    count("expert_requests", ["status", "open"]),
+    count("support_referrals", ["status", "new"]),
+    count("funder_interest", ["status", "new"]),
   ]);
   const tiles: [string, number, string][] = [
     ["Role posts to check", posts, "/admin/moderation"],
@@ -25,6 +29,10 @@ export default async function AdminHome() {
     ["Open reports", reports, "/admin/moderation"],
     ["Role requests", roles, "/app/approvals"],
     ["Graduates to approve", members, "/app/approvals"],
+    ["Expert applications", experts, "/admin/experts"],
+    ["Founders waiting for an expert", requests, "/admin/experts"],
+    ["Support requests to route", referrals, "/admin/support"],
+    ["New funder interest", funders, "/admin/funders"],
   ];
   return (
     <>

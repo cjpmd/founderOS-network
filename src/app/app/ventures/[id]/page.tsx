@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button, ButtonLink, Card, Notice, PageHeader } from "@/components/ui";
-import { briefStatusLabels, briefTypeLabels, formatDate, payLabels, placementStatusLabels, roleTypeLabels, stageLabels } from "@/lib/format";
+import { Button, ButtonLink, Card, Notice, PageHeader, inputClass } from "@/components/ui";
+import { pillarLabels, briefStatusLabels, briefTypeLabels, formatDate, payLabels, placementStatusLabels, roleTypeLabels, stageLabels } from "@/lib/format";
 import { isUuid, requireMember } from "@/lib/members";
 import { createClient } from "@/lib/supabase/server";
-import { answerApplication } from "../actions";
+import { answerApplication, askForExpert, signOffStory } from "../actions";
 import { closeBrief } from "../../briefs/actions";
 
 export const metadata: Metadata = { title: "Venture" };
@@ -14,6 +14,8 @@ type Venture = { id: string; name: string; one_liner: string; stage: string; is_
 type Post = { id: string; title: string; type: string; pay: string; moderation_status: string; closes_on: string | null };
 type Brief = { id: string; title: string; brief_type: string; status: string; moderation_status: string; window_start: string; window_end: string };
 type PlacementRow = { id: string; brief_id: string; status: string; flagged: boolean; modules: { code: string; title: string } | null };
+type ExpertRequest = { id: string; need: string; pillar: string; status: string; experts: { user_id: string; organisation: string } | null };
+type Story = { id: string; title: string; type: string; status: string; summary: string; founder_signoff: boolean };
 type Application = { id: string; role_post_id: string; user_id: string; note: string; status: string; created_at: string };
 
 const moderationText: Record<string, string> = {
@@ -22,8 +24,16 @@ const moderationText: Record<string, string> = {
   rejected: "Not approved",
 };
 
-export default async function VenturePage({ params }: PageProps<"/app/ventures/[id]">) {
+const requestStatus: Record<string, string> = {
+  open: "Waiting for a match",
+  assigned: "Matched with an expert",
+  done: "Done",
+  closed: "Closed",
+};
+
+export default async function VenturePage({ params, searchParams }: PageProps<"/app/ventures/[id]">) {
   const { id } = await params;
+  const { error, sent } = await searchParams;
   if (!isUuid(id)) notFound();
   const user = await requireMember(`/app/ventures/${id}`);
   const supabase = await createClient();
@@ -67,7 +77,20 @@ export default async function VenturePage({ params }: PageProps<"/app/ventures/[
         .returns<Application[]>()
     : { data: [] as Application[] };
 
-  const peopleIds = [...new Set([...(applications ?? []).map((a) => a.user_id), ...(team ?? []).map((t) => t.user_id)])];
+  const [{ data: requests }, { data: stories }] = await Promise.all([
+    supabase.from("expert_requests").select("id, need, pillar, status, experts(user_id, organisation)")
+      .eq("venture_id", id).order("created_at", { ascending: false }).returns<ExpertRequest[]>(),
+    supabase.from("stories").select("id, title, type, status, summary, founder_signoff")
+      .eq("venture_id", id).order("created_at", { ascending: false }).returns<Story[]>(),
+  ]);
+  const expertIds = (requests ?? []).filter((r) => r.status === "assigned" && r.experts).map((r) => r.experts!.user_id);
+  const expertEmails = Object.fromEntries(
+    await Promise.all(
+      [...new Set(expertIds)].map(async (uid) => [uid, (await supabase.rpc("get_contact_email", { p_user: uid })).data as string | null] as const),
+    ),
+  );
+
+  const peopleIds = [...new Set([...(applications ?? []).map((a) => a.user_id), ...(team ?? []).map((t) => t.user_id), ...expertIds])];
   const { data: names } = peopleIds.length
     ? await supabase.from("profiles").select("user_id, display_name").in("user_id", peopleIds)
     : { data: [] as { user_id: string; display_name: string }[] };
@@ -86,6 +109,9 @@ export default async function VenturePage({ params }: PageProps<"/app/ventures/[
       <p className="-mt-4 mb-6 text-sm text-muted">
         {stageLabels[venture.stage]} · Team: {(team ?? []).map((t) => `${name(t.user_id)} (${t.role_title || "member"})`).join(", ")}
       </p>
+      {error ? <div className="mb-4"><Notice tone="error">{String(error)}</Notice></div> : null}
+      {sent === "expert" ? <div className="mb-4"><Notice tone="info">Request sent. The network team will match you with an expert and email you.</Notice></div> : null}
+      {sent === "signoff" ? <div className="mb-4"><Notice tone="info">Thanks. You&apos;ve signed off the story, so the team can publish it.</Notice></div> : null}
       {venture.is_staff_venture && !venture.ip_check_cleared ? (
         <Notice tone="warn">
           This venture uses university research, so it needs a check by the research and innovation team before briefs or
@@ -185,6 +211,71 @@ export default async function VenturePage({ params }: PageProps<"/app/ventures/[
           );
         })}
       </ul>
+      <section aria-labelledby="experts-h" className="mt-10">
+        <h2 id="experts-h" className="text-xl font-semibold">Ask for an expert</h2>
+        <p className="mt-1 text-muted">Experts from the universities and partner firms give a few hours to help with a specific problem. Free to you.</p>
+        <form action={askForExpert} className="mt-4 max-w-2xl space-y-3">
+          <input type="hidden" name="ventureId" value={id} />
+          <label className="block">
+            <span className="block text-sm font-semibold">Area</span>
+            <select name="pillar" required className={inputClass}>
+              {Object.entries(pillarLabels).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
+          </label>
+          <label className="block">
+            <span className="block text-sm font-semibold">What do you need help with?</span>
+            <span className="block text-sm text-muted">Be specific, for example &ldquo;Review our draft licence terms with a customer&rdquo;.</span>
+            <textarea name="need" rows={3} minLength={10} maxLength={1500} required className={inputClass} />
+          </label>
+          <Button type="submit">Send request</Button>
+        </form>
+        {(requests ?? []).length ? (
+          <ul className="mt-6 space-y-3">
+            {(requests ?? []).map((r) => (
+              <li key={r.id}>
+                <Card>
+                  <p className="font-semibold">{pillarLabels[r.pillar]} <span className="font-normal text-muted">· {requestStatus[r.status]}</span></p>
+                  <p className="mt-1 whitespace-pre-line text-sm">{r.need}</p>
+                  {r.status === "assigned" && r.experts ? (
+                    <p className="mt-2 text-sm">
+                      Your expert: {name(r.experts.user_id)}, {r.experts.organisation}
+                      {expertEmails[r.experts.user_id] ? <> · <a className="text-accent underline" href={`mailto:${expertEmails[r.experts.user_id]}`}>{expertEmails[r.experts.user_id]}</a></> : null}
+                    </p>
+                  ) : null}
+                </Card>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+
+      {(stories ?? []).length ? (
+        <section aria-labelledby="stories-h" className="mt-10">
+          <h2 id="stories-h" className="text-xl font-semibold">Stories about your venture</h2>
+          <p className="mt-1 text-muted">Nothing about your venture is published without your sign-off. Ask the network team for the latest cut if you haven&apos;t seen it.</p>
+          <ul className="mt-4 space-y-3">
+            {(stories ?? []).map((s) => (
+              <li key={s.id}>
+                <Card className="space-y-2">
+                  <p className="font-semibold">{s.title}</p>
+                  {s.summary ? <p className="text-sm text-muted">{s.summary}</p> : null}
+                  {s.status === "published" ? (
+                    <p className="text-sm">Published · <Link className="text-accent underline" href="/stories">See it on the stories page</Link></p>
+                  ) : s.status === "ready" && !s.founder_signoff ? (
+                    <form action={signOffStory}>
+                      <input type="hidden" name="id" value={s.id} />
+                      <input type="hidden" name="ventureId" value={id} />
+                      <Button type="submit">I&apos;ve reviewed this and agree it can be published</Button>
+                    </form>
+                  ) : (
+                    <p className="text-sm text-muted">{s.founder_signoff ? "Signed off. Waiting for the team to publish." : "In draft with the network team."}</p>
+                  )}
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </>
   );
 }

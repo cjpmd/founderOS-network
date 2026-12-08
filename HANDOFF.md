@@ -36,6 +36,7 @@ Claude doesn't do any of these (no real keys, emails or deployments). They're li
 11. Run `select public.expire_intro_requests();` daily (Supabase cron) to expire unanswered introduction requests after 21 days.
 
 13. Run `select public.flag_overdue_checkins();` daily to flag placements with overdue check-ins.
+17. Run `select public.send_event_reminders();` hourly (or at least daily) to email reminders the day before each event.
 
 ## Credentials
 
@@ -53,3 +54,9 @@ Claude doesn't do any of these (no real keys, emails or deployments). They're li
 ## App emails
 
 10. The app currently writes its own emails (introductions, approvals) to the `outbox` table instead of sending them. Before launch, a small job or Supabase Edge Function needs to send outbox rows through the email provider. This is planned for Phase 8.
+
+## Experts, funders and support
+
+18. Agree the support routes with the Centre for Entrepreneurship, the Legal Collaborative and Business Gateway (who receives referrals, and how). The list is in `src/app/admin/support/page.tsx`.
+19. The funder interest form is public. Before launch, add rate limiting (for example in the hosting platform or a Supabase Edge Function) and, if spam appears, a CAPTCHA that respects privacy and accessibility.
+20. Agree the expert code of conduct and conflict-of-interest wording with the CfE (`src/app/app/expert/expert-form.tsx`).

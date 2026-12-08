@@ -38,7 +38,7 @@ Status: **in progress** · Follows `SPEC-network.md`. ⏸ marks a review checkpo
 - [x] Flow tests for intros, sprints and roles (database level; browser tests need a running Supabase)
 - [x] **Review: co-founder matching works end to end** (approved 2026-12-08)
 
-## Phase 5: Credit-bearing projects and placements ⏸
+## Phase 5: Credit-bearing projects and placements ⏸ ✅
 - [x] Module registration (academic and university admin)
 - [x] Student module enrolment and academic confirmation
 - [x] Brief posting, IP check hold for staff ventures, moderation
@@ -50,14 +50,15 @@ Status: **in progress** · Follows `SPEC-network.md`. ⏸ marks a review checkpo
 - [x] Applied-learning register and export per university
 - [x] Capacity limits
 - [x] Flow test for the whole placement journey (database level; browser tests need a running Supabase)
-- [ ] **Review: placements work end to end** ← you are here
+- [x] **Review: placements work end to end** (approved 2026-12-08)
 
 ## Phase 6: Skills exchange, events, stories, funders, support
-- [ ] Expert application, approval, requests, manual matching, hours ledger
-- [ ] Events with registration, waitlist, `.ics`, mocked reminders
-- [ ] Stories with sign-off and IP gates, YouTube (nocookie) embeds, captions check
-- [ ] Funder interest form and event-only access
-- [ ] Support referral form routing to the CfE
+- [x] Expert application, approval, requests, manual matching, hours ledger
+- [x] Events with registration, waitlist, `.ics`, mocked reminders
+- [x] Stories with sign-off and IP gates, YouTube (nocookie) embeds, captions check
+- [x] Funder interest form and event-only access
+- [x] Support referral form routing to the CfE
+- [ ] **Review: Phase 6** ← you are here
 
 ## Phase 7: Admin, metrics, privacy tools
 - [ ] Admin console, audit log

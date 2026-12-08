@@ -23,7 +23,8 @@ export default async function Dashboard() {
       {status === "not_member" && user.profile?.affiliation === "partner" ? (
         <Notice>
           You have an account but aren&apos;t a university member, which is normal for experts from partner firms and
-          funders. Request the role that fits you and the network team will review it.
+          funders. Experts can <Link href="/app/expert" className="text-accent underline">apply to offer expertise</Link>.
+          Funders, <Link href="/funders" className="text-accent underline">register interest</Link> and the network team will be in touch.
         </Notice>
       ) : null}
       {status === "not_member" && user.profile?.affiliation !== "partner" ? (

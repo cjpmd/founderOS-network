@@ -13,6 +13,6 @@ intro: Meet founders from across Tayside's universities at founder treks and sho
 
 We don't list ventures seeking investment, publish fundraising details, take fees for introductions or arrange investments. Funder partners can't browse member profiles or ventures in the members area. Any conversation about investing happens directly between you and a founder, outside the network.
 
-## Register interest
+## Before you register
 
-Email us at the address in the footer with your name, organisation and the kind of founders you'd like to meet. A form arrives in a later phase of the site.
+We'll talk to you before inviting you to anything. Use the form below and the network team will be in touch.

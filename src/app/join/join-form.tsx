@@ -9,7 +9,7 @@ type Uni = { slug: string; name: string };
 
 export function JoinForm({ universities, next }: { universities: Uni[]; next?: string }) {
   const [state, action, pending] = useActionState<JoinState, FormData>(requestMagicLink, { status: "idle" });
-  const [affiliation, setAffiliation] = useState<"student" | "staff" | "graduate">("student");
+  const [affiliation, setAffiliation] = useState<"student" | "staff" | "graduate" | "partner">("student");
   const thisYear = new Date().getFullYear();
 
   if (state.status === "sent") {
@@ -32,6 +32,7 @@ export function JoinForm({ universities, next }: { universities: Uni[]; next?: s
             ["student", "A student"],
             ["staff", "A member of staff"],
             ["graduate", "A recent graduate (within 3 years)"],
+            ["partner", "An expert or funder from outside the universities"],
           ] as const
         ).map(([value, label]) => (
           <label key={value} className="flex items-center gap-2 text-base">
@@ -52,7 +53,7 @@ export function JoinForm({ universities, next }: { universities: Uni[]; next?: s
         label="Email address"
         htmlFor="email"
         hint={
-          affiliation === "graduate"
+          affiliation === "graduate" || affiliation === "partner"
             ? "Any email address you use."
             : affiliation === "student"
               ? "Your student email address."

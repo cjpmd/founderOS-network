@@ -33,13 +33,29 @@ test("join form asks graduates for their university and year", async ({ page }) 
   await expect(page.getByLabel("Year you graduated")).toBeVisible();
 });
 
+test("funders page has an interest form that checks consent", async ({ page }) => {
+  await page.goto("/funders");
+  await expect(page.getByRole("heading", { name: "Register interest" })).toBeVisible();
+  await page.getByLabel("Your name").fill("Test Person");
+  await page.getByLabel("Organisation").fill("Example Angels");
+  await page.getByLabel("Email").fill("test@example.example");
+  // Leaving the consent box unticked: the browser stops the form being sent.
+  await page.getByRole("button", { name: "Register interest" }).click();
+  await expect(page.getByText("Thanks. Someone from the network team")).toHaveCount(0);
+});
+
+test("partners from outside the universities can create an account", async ({ page }) => {
+  await page.goto("/join");
+  await expect(page.getByLabel("An expert or funder from outside the universities")).toBeVisible();
+});
+
 test("unknown pages return 404", async ({ page }) => {
   const res = await page.goto("/no-such-page");
   expect(res?.status()).toBe(404);
 });
 
 test("members pages send signed-out visitors to sign in", async ({ page }) => {
-  for (const path of ["/app/people", "/app/roles", "/admin"]) {
+  for (const path of ["/app/people", "/app/roles", "/app/expert", "/app/support", "/admin", "/admin/experts", "/admin/stories"]) {
     await page.goto(path);
     // With no session (and no Supabase here), you never see members content.
     await expect(page.getByRole("heading", { name: "People" })).toHaveCount(0);

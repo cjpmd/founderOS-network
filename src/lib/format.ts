@@ -126,3 +126,34 @@ export function credentialOptions(briefType: string): string[] {
   };
   return [...(map[briefType] ?? []), "entrepreneurship_placement"];
 }
+
+export const pillarLabels: Record<string, string> = {
+  legal_ip: "Legal and intellectual property",
+  finance_funding: "Finance and funding",
+  project_management: "Project management",
+  hr_operations: "HR and operations",
+  commercialisation_design: "Commercialisation and design",
+};
+
+export const expertFormatLabels: Record<string, string> = {
+  one_off: "One-off session",
+  mentor_team: "Part of a small mentor team",
+  workshop: "Workshop for a group",
+};
+
+/** Turns a datetime-local value ("2027-01-20T18:00"), read as UK time, into an ISO timestamp. */
+export function ukLocalToIso(local: string): string | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(local);
+  if (!m) return null;
+  const [y, mo, d, h, mi] = m.slice(1).map(Number);
+  const guess = Date.UTC(y, mo - 1, d, h, mi);
+  const offsetAt = (t: number) => {
+    const p = Object.fromEntries(
+      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+        .formatToParts(new Date(t)).map((x) => [x.type, x.value]),
+    );
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - t;
+  };
+  const t = guess - offsetAt(guess);
+  return new Date(guess - offsetAt(t)).toISOString();
+}

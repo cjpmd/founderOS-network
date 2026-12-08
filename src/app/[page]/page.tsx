@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container, PageHeader } from "@/components/ui";
+import { FunderInterestForm } from "@/components/funder-interest/form";
 import { contentSlugs, getContentPage } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -23,6 +24,12 @@ export default async function PublicPage({ params }: PageProps<"/[page]">) {
     <Container>
       <PageHeader title={content.title} intro={content.intro} />
       <div className="prose" dangerouslySetInnerHTML={{ __html: content.html }} />
+      {page === "funders" ? (
+        <section aria-labelledby="interest-h" className="mt-10">
+          <h2 id="interest-h" className="mb-4 text-2xl font-semibold">Register interest</h2>
+          <FunderInterestForm />
+        </section>
+      ) : null}
     </Container>
   );
 }

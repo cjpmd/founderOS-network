@@ -2,6 +2,17 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Phase 6 build choices (experts, events, stories, funders, support)
+- **People from outside the universities can create an account** ("An expert or funder from outside the universities" on the join page). They aren't members: they can't see profiles, ventures or the roles board. Experts apply through `/app/expert`; funders register interest on `/funders` and the network team grants the funder partner role. Alternative considered: invite-only accounts for partners, which needs real email sending first.
+- **Experts are matched by hand.** The network team assigns each founder request to an approved expert, with experts who list that area shown first. Once assigned, the expert and the venture team can see each other's email and the expert can see the venture. No automatic matching yet: the pool will be small.
+- **Hours are logged by the expert when they mark a request done**, against their university (or none for partner firms) and the venture's university. The ledger shows hours given and received per member university.
+- **Event registration depends on who the event is for:** members' events need membership, funders' events need the approved funder partner role (funders' only access to the site), public events are open to anyone. Hidden events can't be registered for. This was missing from Phase 3's policy and is fixed in the Phase 6 migration.
+- **When someone cancels, the first person on the waiting list gets the place automatically** and an email (mocked). Reminders go the day before through a scheduled job.
+- **Story publishing rules are enforced in the database:** a story about a venture needs the founder's sign-off, a staff venture needs its IP check, and videos need captions confirmed. Changing a signed-off story clears the sign-off; a published story must be unpublished first. Only the founder can sign off, through `sign_off_story`; the network team can't set it for them.
+- **Event times are entered and shown in UK time** (Europe/London), whatever the server's time zone.
+- **The funder interest form uses a hidden honeypot field and a consent tick**, and stores only name, organisation, email, type and message. No rate limiting yet; see HANDOFF.
+- **Support requests are routed by the network team** to the Centre for Entrepreneurship, the Legal Collaborative, Business Gateway or someone else. The member gets an email saying who will be in touch.
+
 ## 2026-12-08 · Phase 5 build choices (placements)
 - **All placement rules live in database functions** (`supabase/migrations/20261208120000_placements.sql`), so they hold however the site is used: module-leader approval, capacity limits, three-way agreement, check-ins, completion and credentials.
 - **Ventures don't see a student's application until the module leader approves it.** The spec says nobody is contacted before approval; hiding the proposed placement from the venture enforces that.

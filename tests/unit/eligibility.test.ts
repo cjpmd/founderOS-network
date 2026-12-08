@@ -57,6 +57,11 @@ describe("checkEligibility", () => {
     expect(r).toMatchObject({ ok: true, needsApproval: true, affiliation: "graduate" });
   });
 
+  it("lets experts and funders from outside create an account for approval", () => {
+    const r = checkEligibility({ ...base, email: "partner@lawfirm.co.uk", affiliation: "partner" }, universities);
+    expect(r).toMatchObject({ ok: true, affiliation: "partner", needsApproval: true, university: null });
+  });
+
   it("rejects graduates outside the window", () => {
     const r = checkEligibility(
       { ...base, email: "grad@gmail.com", affiliation: "graduate", universitySlug: "dundee", graduationYear: 2019 },

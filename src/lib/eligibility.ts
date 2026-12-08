@@ -1,6 +1,6 @@
 import { GRADUATE_ELIGIBILITY_YEARS, type University } from "@/config/universities";
 
-export type Affiliation = "student" | "staff" | "graduate";
+export type Affiliation = "student" | "staff" | "graduate" | "partner";
 
 export type EligibilityInput = {
   email: string;
@@ -15,7 +15,7 @@ export type EligibilityInput = {
 };
 
 export type EligibilityResult =
-  | { ok: true; university: University; affiliation: Affiliation; needsApproval: boolean }
+  | { ok: true; university: University | null; affiliation: Affiliation; needsApproval: boolean }
   | { ok: false; reason: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -63,6 +63,12 @@ export function checkEligibility(input: EligibilityInput, list: University[]): E
   if (!EMAIL_RE.test(email)) return { ok: false, reason: "Enter a valid email address." };
   if (!input.adultConfirmed) {
     return { ok: false, reason: "You need to be 18 or over to join the network." };
+  }
+
+  if (input.affiliation === "partner") {
+    // Experts from partner firms and funders: an account, not a membership.
+    // The network team approves the role they ask for.
+    return { ok: true, university: null, affiliation: "partner", needsApproval: true };
   }
 
   if (input.affiliation === "graduate") {
