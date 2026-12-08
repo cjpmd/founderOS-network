@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Button, ButtonLink, Container, Notice, PageHeader } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { eventTypeLabels, formatDateTime } from "@/lib/format";
+import { previewEvents, previewMode } from "@/lib/preview-data";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import { cancelRegistration, registerForEvent } from "./actions";
@@ -15,7 +16,7 @@ type EventRow = {
 async function loadEvent(id: string): Promise<EventRow | null> {
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   const supabase = await createPublicClient();
-  if (!supabase) return null;
+  if (!supabase) return previewMode() ? previewEvents.find((e) => e.id === id) ?? null : null;
   const { data } = await supabase
     .from("events")
     .select("id, type, title, description, starts_at, venue, capacity, audiences")

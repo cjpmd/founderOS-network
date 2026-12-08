@@ -9,6 +9,8 @@ export const site = {
   contactEmail: "hello@network.example",
   /** Mirrors FOUNDEROS_INTEGRATION_ENABLED. Off by default. */
   founderOSIntegration: process.env.FOUNDEROS_INTEGRATION_ENABLED === "true",
+  /** Public preview without a database: fictional events and stories, sign-in closed. */
+  previewMode: process.env.PREVIEW_MODE === "true",
   /** No university logos until permission is confirmed. */
   showPartnerLogos: process.env.SHOW_PARTNER_LOGOS === "true",
 } as const;

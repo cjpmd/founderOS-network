@@ -20,7 +20,14 @@ export async function submitFunderInterest(_prev: FunderState, form: FormData): 
   const p = schema.safeParse(Object.fromEntries(form));
   if (!p.success) return { status: "error", message: p.error.issues[0]?.message };
   const supabase = await createPublicClient();
-  if (!supabase) return { status: "error", message: "The form isn't available right now. Please email us instead." };
+  if (!supabase) {
+    return {
+      status: "error",
+      message: process.env.PREVIEW_MODE === "true"
+        ? "This is a preview of the website, so the form doesn't send anything yet."
+        : "The form isn't available right now. Please email us instead.",
+    };
+  }
   const { name, organisation, email, type, message } = p.data;
   const { error } = await supabase.from("funder_interest").insert({ name, organisation, email, type, message });
   if (error) return { status: "error", message: "We couldn't send that. Please try again or email us." };

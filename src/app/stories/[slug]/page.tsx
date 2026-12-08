@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink, Container, PageHeader } from "@/components/ui";
 import { formatDate } from "@/lib/format";
+import { previewMode, previewStories } from "@/lib/preview-data";
 import { createPublicClient } from "@/lib/supabase/public";
 
 type Story = {
@@ -12,7 +13,7 @@ type Story = {
 async function loadStory(slug: string): Promise<Story | null> {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
   const supabase = await createPublicClient();
-  if (!supabase) return null;
+  if (!supabase) return previewMode() ? previewStories.find((s) => s.slug === slug) ?? null : null;
   const { data } = await supabase
     .from("stories")
     .select("slug, title, type, youtube_id, summary, body, transcript, published_at")

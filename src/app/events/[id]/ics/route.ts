@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { site } from "@/config/site";
+import { previewEvents, previewMode } from "@/lib/preview-data";
 import { createPublicClient } from "@/lib/supabase/public";
 
 const stamp = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -13,7 +14,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/events/[id]/ics"
   const supabase = await createPublicClient();
   const { data: e } = supabase
     ? await supabase.from("events").select("id, title, description, starts_at, ends_at, venue").eq("id", id).maybeSingle()
-    : { data: null };
+    : { data: previewMode() ? previewEvents.find((x) => x.id === id) ?? null : null };
   if (!e) return new Response("Not found", { status: 404 });
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? req.nextUrl.origin;
   const end = e.ends_at ?? new Date(new Date(e.starts_at).getTime() + 2 * 3600_000).toISOString();

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Card, Container, Notice, PageHeader } from "@/components/ui";
 import { eventTypeLabels, formatDateTime } from "@/lib/format";
+import { previewEvents, previewMode } from "@/lib/preview-data";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export default async function EventsPage() {
         .gte("starts_at", new Date().toISOString())
         .order("starts_at")
         .returns<EventRow[]>()
-    : { data: [] as EventRow[] };
+    : { data: (previewMode() ? previewEvents : []) as EventRow[] };
 
   return (
     <Container>

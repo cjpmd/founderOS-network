@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { PreviewBanner, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -15,6 +15,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <PreviewBanner />
         <SiteHeader />
         <main id="main" className="flex-1 py-10">
           {children}

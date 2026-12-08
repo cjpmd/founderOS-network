@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Card, Container, Notice, PageHeader } from "@/components/ui";
 import { formatDate } from "@/lib/format";
+import { previewMode, previewStories } from "@/lib/preview-data";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default async function StoriesPage() {
         .eq("status", "published")
         .order("published_at", { ascending: false })
         .returns<StoryRow[]>()
-    : { data: [] as StoryRow[] };
+    : { data: (previewMode() ? previewStories : []) as StoryRow[] };
 
   return (
     <Container>

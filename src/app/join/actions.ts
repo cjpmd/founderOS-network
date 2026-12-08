@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { z } from "zod";
+import { site } from "@/config/site";
 import { universities } from "@/config/universities";
 import { checkEligibility, type Affiliation } from "@/lib/eligibility";
 import { createClient } from "@/lib/supabase/server";
@@ -51,7 +52,12 @@ export async function requestMagicLink(_prev: JoinState, form: FormData): Promis
   if (!result.ok) return { status: "error", message: result.reason, email: input.email };
 
   if (!supabaseConfigured()) {
-    return { status: "error", message: "Sign-in isn't set up in this environment yet (Supabase isn't configured)." };
+    return {
+      status: "error",
+      message: site.previewMode
+        ? "This is a preview of the website, so sign-up isn't open yet. Your details passed the eligibility checks."
+        : "Sign-in isn't set up in this environment yet (Supabase isn't configured).",
+    };
   }
 
   const h = await headers();

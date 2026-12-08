@@ -2,6 +2,15 @@ import Link from "next/link";
 import { nav, site } from "@/config/site";
 import { Container } from "./ui";
 
+export function PreviewBanner() {
+  if (!site.previewMode) return null;
+  return (
+    <div role="note" className="bg-ink px-4 py-2 text-center text-sm text-canvas">
+      Preview of the website. Sign-up and the members area aren&apos;t open yet, and the events and stories are fictional examples.
+    </div>
+  );
+}
+
 export function SiteHeader() {
   return (
     <header className="border-b border-line bg-surface">

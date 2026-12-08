@@ -2,6 +2,15 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Website preview for a show-and-tell
+- **A preview site goes on Netlify without a database, at the owner's request.** This is an exception to the "no deployments" rule in AUTONOMOUS-RUN.md, for this preview only. It creates no keys and sends no emails. The real launch still follows HANDOFF.md.
+- **`PREVIEW_MODE=true` (only while Supabase isn't configured):**
+  - shows a banner on every page;
+  - shows fictional events and stories from `src/lib/preview-data.ts`;
+  - tells visitors that sign-up and the funder form aren't open yet (the eligibility checks still run, so they can be demonstrated);
+  - shows a summary page in place of the members area.
+  Alternative considered: a demo Supabase project with one-click demo sign-in. Deferred until the owner wants to show the signed-in journeys.
+
 ## 2026-12-08 · Phase 8 build choices (hardening and handoff)
 - **Email delivery runs from the outbox.** The database queues every email. A scheduled call to `/api/cron/outbox` claims a batch, sends it through an `EmailSender` and records the result. Failures are retried up to five times. Claims expire after 10 minutes, so a crash loses nothing, and two runs never send the same email. Resend is built in, with an idempotency key per email. The mock is the default, so nothing is sent until someone sets `EMAIL_PROVIDER`. Alternative considered: a Supabase Edge Function, which can't be tested in this build environment.
 - **The email job uses the Supabase secret key, on the server only** (`src/lib/supabase/service.ts`, imported only by the cron route). Only that role can claim or mark emails. The route answers 404 without the right `CRON_SECRET`, compared in constant time.
