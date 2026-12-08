@@ -2,6 +2,11 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Competitions page, and paid marketing roles in the demo
+- **New /competitions page** (in the main menu and footer). Strapline: "Competitions worth entering. Pitch your idea for prizes, mentoring and a stage. We only list competitions we've checked." Listings live in `src/config/competitions.ts`, with the six checks the CfE applies before listing anything (free to enter, you keep your idea, a named organiser, clear data handling, prizes and rules stated up front, nothing that pressures students to sign up for more).
+- **YouthX 2027 is shown only as an example,** with a clear "Example listing: not a recommendation" banner, because the owner is cautious about what's promoted. Its card includes the facts from the organiser's page and what to know first (data processed in India and shared with jury and partners, retention periods, prizes not stated, inconsistent team sizes). Remove `example: true` only after the CfE has checked it.
+- **Five paid marketing, branding and social media roles** were added to the demo data (fictional ventures) and to the live demo database. Roles can now carry their own hours.
+
 ## 2026-12-08 · One page header everywhere, and "University of Dundee and partners"
 - **Every public page except the home page opens with the same coloured band** as the co-founders page: big headline, intro, buttons and a photo where there is one (`PageHero` in `src/components/page-hero.tsx`). Colours rotate (dark green, green, blue, black) so neighbouring pages look different. Event, role and brief pages use a smaller headline for long titles. The members' area and admin pages keep their plain headers, because they're working tools, not pages to promote.
 - **Positioning: the University of Dundee leads, Abertay and St Andrews are partners.** Copy that gave the three universities equal billing now says "the University of Dundee and our partners". Eligibility wording still names all three, because their students and staff can all join.

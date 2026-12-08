@@ -15,7 +15,7 @@ describe("seed data", () => {
     expect(await n("select count(*) n from public.universities")).toBe(3);
     expect(await n("select count(*) n from public.profiles where affiliation in ('student','staff','graduate') and user_id in (select user_id from public.profiles)")).toBeGreaterThanOrEqual(30);
     expect(await n("select count(*) n from public.ventures")).toBe(8);
-    expect(await n("select count(*) n from public.roles_posts")).toBe(8);
+    expect(await n("select count(*) n from public.roles_posts")).toBe(13);
     expect(await n("select count(*) n from public.experts")).toBe(6);
     expect(await n("select count(*) n from public.modules where is_example")).toBe(8);
     expect(await n("select count(*) n from public.briefs")).toBe(13);

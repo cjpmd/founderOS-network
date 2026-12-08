@@ -227,10 +227,21 @@ const roleDefs = [
     "Work with anonymised call-volume data from our pilot practices to show where the queues come from and prove the product works. 10 hours a week, paid, for a term."],
   ["v0", "Customer discovery sprint", "project", "unpaid", "rejected", ["customer discovery"], false,
     "Interview 20 harbour businesses."],
+  // Paid marketing, branding and social media roles.
+  ["v5", "Marketing lead (part-time)", "early_hire", "paid", "approved", ["marketing", "content", "analytics"], true,
+    "Lingo Lab makes story-led language lessons for teenagers, and three schools in Fife are using our pilot. We need someone to own our marketing to teachers and parents: the newsletter, the website, school outreach and a small paid-social budget.\n\nPaid at the Real Living Wage or above, 12 hours a week for six months, with the option to stay on. Hybrid, with a day a week in Dundee.", "12 hours a week for six months"],
+  ["v4", "Brand and packaging designer", "project", "paid", "approved", ["branding", "graphic design", "packaging"], true,
+    "Haar Coffee is moving from market stalls into three Dundee delis. We need a new identity and packaging for four single-origin coffees: logo refresh, bag design, shelf labels and a short brand guide.\n\nA paid, fixed-fee project over eight weeks. Ideal for a design student or recent graduate who wants work in print and on shelves.", "Fixed-fee project over eight weeks"],
+  ["v1", "Community and social media manager", "early_hire", "paid", "approved", ["social media", "community", "video"], true,
+    "Pixel Bothy is heading towards a Steam demo. You'd grow our TikTok, Instagram and Discord: short dev-log videos, wishlist pushes and running community events.\n\nPaid, 10 hours a week for six months, remote or in Dundee. You'll work with our lead designer and get first-hand experience of a games launch.", "10 hours a week for six months"],
+  ["v0", "Content and social media assistant", "internship", "paid", "approved", ["social media", "copywriting", "linkedin"], true,
+    "Tidewatch sells flood alerts to coastal businesses. Paid internship, 8 hours a week for 12 weeks: write case studies with our pilot customers, run our LinkedIn and turn alert data into posts that harbour businesses actually read.", "8 hours a week for 12 weeks"],
+  ["v2", "Growth marketing intern", "internship", "paid", "approved", ["marketing", "email", "analytics"], true,
+    "Clinic Queue is ready to reach more GP practices. Paid summer internship, full time for 10 weeks: plan and test email and LinkedIn campaigns to practice managers, set up our analytics and report what works.", "Full time for 10 weeks over the summer"],
 ];
-roleDefs.forEach(([vk, title, type, pay, mod, skills, pub, desc], i) => {
+roleDefs.forEach(([vk, title, type, pay, mod, skills, pub, desc, hours], i) => {
   const v = ventures[vk];
-  sql(`insert into public.roles_posts (id, venture_id, title, description, type, commitment, pay, skills, closes_on, moderation_status, created_by, show_publicly) values (${q(uuid(`role:${i}`))}, ${q(v.id)}, ${q(title)}, ${q(desc)}, ${q(type)}, ${q(type === "co_founder" ? "10 to 15 hours a week to start" : "5 to 10 hours a week")}, ${q(pay)}, ${arr(skills)}, '2027-03-31', ${q(mod)}, ${q(v.ownerId)}, ${pub});`);
+  sql(`insert into public.roles_posts (id, venture_id, title, description, type, commitment, pay, skills, closes_on, moderation_status, created_by, show_publicly) values (${q(uuid(`role:${i}`))}, ${q(v.id)}, ${q(title)}, ${q(desc)}, ${q(type)}, ${q(hours ?? (type === "co_founder" ? "10 to 15 hours a week to start" : "5 to 10 hours a week"))}, ${q(pay)}, ${arr(skills)}, '2027-03-31', ${q(mod)}, ${q(v.ownerId)}, ${pub});`);
 });
 sql(`insert into public.role_applications (role_post_id, user_id, note, status) values (${q(uuid("role:0"))}, ${q(people["member:8"])}, 'I build React apps (demo).', 'pending'), (${q(uuid("role:1"))}, ${q(people["member:10"])}, 'Portfolio attached (demo).', 'accepted');`);
 

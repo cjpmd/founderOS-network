@@ -5,7 +5,7 @@ const publicPages = [
   "/", "/join", "/how-it-works", "/co-founders", "/projects", "/academics", "/experts", "/events",
   "/stories", "/founders", "/universities", "/funders", "/about", "/privacy", "/accessibility", "/terms",
   "/co-founder-agreements", "/account-deleted", "/start", "/resources", "/impact", "/programmes",
-  "/credentials", "/events/past",
+  "/credentials", "/events/past", "/competitions",
 ];
 
 // Stock photos come from Unsplash. Block them so tests don't depend on the network.
@@ -140,4 +140,11 @@ test("the experts page showcases Entrepreneurs in Residence from the universitie
   await expect(page.getByRole("heading", { name: "Entrepreneurs in Residence" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Kenny Fraser" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Keith Millican" })).toBeVisible();
+});
+
+test("competitions page explains how we choose and marks the example", async ({ page }) => {
+  await page.goto("/competitions");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Competitions worth entering.");
+  await expect(page.getByRole("heading", { name: "How we choose" })).toBeVisible();
+  await expect(page.getByText("Example listing.")).toBeVisible();
 });

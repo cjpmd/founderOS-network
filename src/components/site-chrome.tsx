@@ -73,7 +73,7 @@ export function SiteHeader() {
 
 const footerLinks: [string, [string, string][]][] = [
   ["The network", [["/start", "Start here"], ["/how-it-works", "How it works"], ["/programmes", "Programmes and pillars"], ["/impact", "What we measure"], ["/about", "About and governance"]]],
-  ["Get involved", [["/events", "What's on"], ["/resources", "Funding and resources"], ["/credentials", "Credentials"], ["/experts", "Offer expertise"], ["/funders", "For funders"]]],
+  ["Get involved", [["/events", "What's on"], ["/competitions", "Competitions"], ["/resources", "Funding and resources"], ["/credentials", "Credentials"], ["/experts", "Offer expertise"], ["/funders", "For funders"]]],
   ["For universities", [["/universities", "Universities"], ["/academics", "Module leaders"], ["/projects", "Projects for credit"], ["/stories", "Founder stories"]]],
 ];
 
