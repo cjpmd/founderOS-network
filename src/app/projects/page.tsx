@@ -23,7 +23,7 @@ export default async function Projects() {
       <PageHero
         tone="accent"
         title="Real startup work. Real credit."
-        intro="Take on a brief from a real venture as part of your course. Your module leader approves the placement and does the marking. You leave with work to show and a credential for your CV."
+        intro="Take on a real venture's brief as part of your course. Your module leader approves it and does the marking, and you leave with work to show."
         photo={photos.stickies}
         actions={<>
           <HeroLink href="#briefs">See open briefs</HeroLink>

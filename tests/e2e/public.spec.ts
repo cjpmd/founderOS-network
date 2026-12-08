@@ -148,3 +148,13 @@ test("competitions page explains how we choose and marks the example", async ({ 
   await expect(page.getByRole("heading", { name: "How we choose" })).toBeVisible();
   await expect(page.getByText("Example listing.")).toBeVisible();
 });
+
+test("page header bands are all the same height on wide screens", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const heights = new Set<number>();
+  for (const path of ["/start", "/events", "/competitions", "/co-founders", "/projects", "/experts", "/resources", "/stories", "/about", "/impact", "/join", "/privacy"]) {
+    await page.goto(path);
+    heights.add(await page.locator("main section").first().evaluate((s) => Math.round(s.getBoundingClientRect().height)));
+  }
+  expect([...heights]).toHaveLength(1);
+});

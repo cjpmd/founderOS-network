@@ -14,7 +14,9 @@ const tones: Record<HeroTone, string> = {
 };
 
 /**
- * The coloured band at the top of every page except the home page:
+ * The coloured band at the top of every page except the home page. On wide
+ * screens every band is the same height (29.5rem), so keep intros to two or
+ * three short lines:
  * a big headline, a line of intro, buttons, and a photo on the right.
  */
 export function PageHero({
@@ -39,10 +41,10 @@ export function PageHero({
   /** md for detail pages with long titles. */
   size?: "lg" | "md";
 }) {
-  const h = size === "lg" ? "text-[clamp(2.5rem,6vw,4.75rem)]" : "text-[clamp(2.1rem,4.6vw,3.5rem)]";
+  const h = size === "lg" ? "text-[clamp(2.5rem,5.4vw,4.25rem)]" : "text-[clamp(2.1rem,4.6vw,3.5rem)]";
   return (
     <section className={`-mt-10 border-b-2 border-ink text-white ${tones[tone]}`}>
-      <Container wide className={`grid gap-10 py-14 ${photo ? "lg:grid-cols-[1.2fr_1fr] lg:items-center" : ""}`}>
+      <Container wide className={`grid content-center gap-10 py-14 lg:min-h-[29.5rem] ${photo ? "lg:grid-cols-[1.2fr_1fr] lg:items-center" : ""}`}>
         <div className="min-w-0">
           {above ? <div className="mb-5 text-white/90">{above}</div> : null}
           <h1 className={`font-display max-w-4xl ${h}`}>{title}</h1>
