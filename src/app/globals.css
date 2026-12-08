@@ -1,22 +1,27 @@
 @import "tailwindcss";
 
 /*
- * Calm, readable, one strong colour. The accent marks the single most
- * important action on a page; everything else stays neutral.
+ * Estuary palette. Tay (the river's blue-green) is the action colour.
+ * Jute gold is kept for dates and the featured event and is used nowhere else,
+ * so events are what the eye finds first.
  */
 @theme {
-  --color-canvas: #faf9f6;
+  --color-canvas: #f6f8f7;
   --color-surface: #ffffff;
-  --color-ink: #1c2126;
-  --color-muted: #59626b;
-  --color-line: #e3e0da;
-  --color-accent: #0f6b62;
+  --color-ink: #13222c;
+  --color-muted: #4f5f69;
+  --color-line: #dce5e7;
+  --color-mist: #e8eef0;
+  --color-accent: #1d5e6a;
   --color-accent-ink: #ffffff;
-  --color-accent-soft: #e4f1ee;
+  --color-accent-soft: #e2eff1;
+  --color-jute: #e3b341;
+  --color-jute-soft: #f8edcf;
+  --color-estuary: #13222c;
   --color-warn: #8a4b08;
   --color-warn-soft: #fbf0e1;
-  --color-danger: #a1261d;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-danger: #b3261e;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 html {
@@ -26,7 +31,37 @@ html {
 
 body {
   font-family: var(--font-sans);
-  line-height: 1.55;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "ss01", "tnum" 0;
+}
+
+/* Headlines use Archivo at full width: poster type, a nod to Dundee's printing and jute labels. */
+.font-display {
+  font-stretch: 125%;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
+.font-wide {
+  font-stretch: 112%;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
 }
 
 /* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11). */
@@ -54,10 +89,12 @@ body {
   font-size: 1.0625rem;
 }
 .prose h2 {
-  margin-top: 2.25rem;
+  margin-top: 2.5rem;
   margin-bottom: 0.75rem;
-  font-size: 1.375rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-stretch: 112%;
+  font-weight: 650;
+  line-height: 1.2;
 }
 .prose h3 {
   margin-top: 1.5rem;
@@ -86,4 +123,27 @@ body {
 }
 .prose strong {
   font-weight: 600;
+}
+.prose table {
+  margin-top: 1rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.975rem;
+}
+.prose th {
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-ink);
+  padding: 0.5rem 0.75rem 0.5rem 0;
+}
+.prose td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  vertical-align: top;
+}
+.prose blockquote {
+  margin-top: 1.25rem;
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  padding: 0.9rem 1.1rem;
 }

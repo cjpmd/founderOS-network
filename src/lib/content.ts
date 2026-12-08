@@ -10,7 +10,7 @@ import { marked } from "marked";
  */
 const DIR = join(process.cwd(), "content", "pages");
 
-export type ContentPage = { slug: string; title: string; intro: string; html: string };
+export type ContentPage = { slug: string; title: string; intro: string; html: string; photo: string };
 
 export function contentSlugs(): string[] {
   return readdirSync(DIR)
@@ -42,6 +42,7 @@ export function getContentPage(slug: string): ContentPage | null {
     slug,
     title: data.title ?? slug,
     intro: data.intro ?? "",
+    photo: data.photo ?? "",
     html: marked.parse(body, { async: false }),
   };
 }

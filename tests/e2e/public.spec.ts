@@ -4,8 +4,14 @@ import { expect, test } from "@playwright/test";
 const publicPages = [
   "/", "/join", "/how-it-works", "/co-founders", "/projects", "/academics", "/experts", "/events",
   "/stories", "/founders", "/universities", "/funders", "/about", "/privacy", "/accessibility", "/terms",
-  "/co-founder-agreements", "/account-deleted",
+  "/co-founder-agreements", "/account-deleted", "/start", "/resources", "/impact", "/programmes",
+  "/credentials", "/events/past",
 ];
+
+// Stock photos come from Unsplash. Block them so tests don't depend on the network.
+test.beforeEach(async ({ page }) => {
+  await page.route(/images\.unsplash\.com/, (r) => r.abort());
+});
 
 for (const path of publicPages) {
   test(`${path} renders with no serious accessibility issues`, async ({ page }) => {
@@ -72,6 +78,22 @@ test("funders page has an interest form that checks consent", async ({ page }) =
 test("partners from outside the universities can create an account", async ({ page }) => {
   await page.goto("/join");
   await expect(page.getByLabel("An expert or funder from outside the universities")).toBeVisible();
+});
+
+test("the calendar feed is a valid iCalendar file", async ({ request }) => {
+  const res = await request.get("/events/feed.ics");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("text/calendar");
+  const body = await res.text();
+  expect(body.startsWith("BEGIN:VCALENDAR")).toBe(true);
+  expect(body.trim().endsWith("END:VCALENDAR")).toBe(true);
+});
+
+test("the Resource Map filters by stage", async ({ page }) => {
+  await page.goto("/resources?stage=scale");
+  await expect(page.getByRole("link", { name: "Selling" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByText("Converge Challenge")).toHaveCount(0);
+  await expect(page.getByText("EIE Investor Showcase")).toBeVisible();
 });
 
 test("unknown pages return 404", async ({ page }) => {

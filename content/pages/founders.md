@@ -1,6 +1,7 @@
 ---
 title: For founders
 intro: Whether you have an idea, a team or a trading business, the network gives you people, practical help and introductions across three universities.
+photo: talk
 ---
 
 ## What you get

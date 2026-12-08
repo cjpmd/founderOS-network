@@ -1,6 +1,7 @@
 ---
 title: Projects for credit
 intro: Students on credit-bearing modules work on real briefs from network ventures. Module leaders approve every placement and do all the marking.
+photo: stickies
 ---
 
 ## For students

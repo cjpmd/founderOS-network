@@ -327,16 +327,37 @@ sql(`insert into public.expert_hours (expert_id, request_id, hours, giver_univer
 // ---------------------------------------------------------------------------
 // Events and stories
 // ---------------------------------------------------------------------------
+// Columns: key, type, title, starts (UTC), ends, venue, capacity, audiences, series, featured, image, external link, closes, description
 const events = [
-  ["e0", "matching_night", "Co-founder matching night (demo)", "2027-02-04 18:00+00", "Dundee (venue to be confirmed)", 60, ["members"]],
-  ["e1", "founder_trek", "Founder trek to Edinburgh (demo)", "2027-03-11 08:30+00", "Departs Dundee station", 20, ["members"]],
-  ["e2", "showcase", "Spring showcase (demo)", "2027-05-20 17:30+00", "Dundee (venue to be confirmed)", 150, ["members", "public", "funders"]],
-  ["e3", "workshop", "Agreeing equity splits (demo)", "2027-02-18 17:00+00", "Online", null, ["members"]],
+  ["e0", "matching_night", "Founders and joiners: Dundee (demo)", "2027-02-04 18:00+00", "2027-02-04 20:30+00", "Dundee (venue to be confirmed)", 60, ["members"], "Founders and joiners", false, "laptops", "", "2027-02-02 12:00+00",
+    "Short pitches from people with an idea who need a co-founder, then structured conversations with people who want to join something. Bring an idea or bring a skill. Students, staff and recent graduates from all three universities."],
+  ["e1", "founder_trek", "Founder trek: Edinburgh (demo)", "2027-03-11 08:30+00", "2027-03-11 18:00+00", "Departs Dundee station", 20, ["members"], "Founder treks", false, "tay-bridge", "", "2027-02-25 17:00+00",
+    "A day meeting angel groups and early-stage funds in Edinburgh with a small group of network founders. It's about learning how funders think, not pitching on the day. Founders apply; places are limited."],
+  ["e2", "demo_day", "Spring Demo Day (demo)", "2027-05-20 17:30+00", "2027-05-20 20:30+00", "Dundee (venue to be confirmed)", 150, ["members", "public", "funders"], "Demo Day", true, "audience", "", null,
+    "Founders from the Centre for Entrepreneurship cohort and students on placements for credit show what they've built this year. Open to everyone, including invited funder partners, practitioners and the university community."],
+  ["e3", "masterclass", "Agreeing equity splits before it gets awkward (demo)", "2027-02-18 17:00+00", "2027-02-18 18:00+00", "Online", null, ["members"], "Masterclasses", false, "presenting", "", null,
+    "A practitioner from the Legal Collaborative on founder agreements, vesting and splitting equity fairly. Most spinout teams get this wrong early; an hour now saves months later."],
+  ["e4", "open_session", "Spark: bring an idea (demo)", "2027-01-27 12:30+00", "2027-01-27 13:30+00", "Dundee (venue to be confirmed)", null, ["members", "public"], "Spark", false, "stickies", "", null,
+    "The monthly open session for anyone with a half-formed idea. No application and no commitment. Leave with a next step and, if you want one, an Idea Surgery booking."],
+  ["e5", "idea_surgery", "Idea Surgery: February (demo)", "2027-02-10 10:00+00", "2027-02-10 11:30+00", "Dundee (venue to be confirmed)", 8, ["members"], "Idea Surgery", false, "corkboard", "", "2027-02-05 17:00+00",
+    "A 90-minute group session run by the Centre for Entrepreneurship. Every founder leaves with a written needs assessment and a Service Map, which decides the right level of support."],
+  ["e6", "breakfast", "Business breakfast with the Chamber (demo)", "2027-03-03 08:00+00", "2027-03-03 09:30+00", "Dundee (venue to be confirmed)", 40, ["members", "public"], "Business breakfasts", false, "table", "", "2027-03-01 12:00+00",
+    "Meet local businesses, the Chamber and Industry Advisory Board members over breakfast. Good for finding first customers and early hires."],
+  ["e7", "competition", "VENTURE: applications close (demo)", "2027-03-31 23:00+00", null, "Online", null, ["members", "public"], "Competitions", false, "talk", "", null,
+    "The University of Dundee's venture competition. Finalists get Idea Surgery places with the Centre for Entrepreneurship. Check the entry rules before applying."],
+  ["e8", "competition", "Scottish EDGE: round deadline (demo)", "2027-02-26 12:00+00", null, "Online", null, ["members", "public"], "Competitions", false, "podium", "https://www.scottishedge.com", null,
+    "Scotland's competition for early-stage businesses, with awards from £10k to £100k. The Resource Map has tips on applying; ask for an expert to review your application."],
+  ["e9", "innovation_forum", "Innovation Forum: digital health (demo)", "2027-04-14 14:00+00", "2027-04-14 16:30+00", "Dundee (venue to be confirmed)", 50, ["members", "public"], "Innovation Forums", false, "va-dundee", "", "2027-04-12 12:00+00",
+    "Researchers, clinicians and companies working on digital health. The aim is concrete projects: Knowledge Transfer Partnerships, Innovation Vouchers and joint bids."],
+  ["p0", "matching_night", "Founders and joiners: St Andrews (demo)", "2026-11-12 18:00+00", "2026-11-12 20:00+00", "St Andrews", 40, ["members"], "Founders and joiners", false, "laptops", "", null,
+    "The first cross-campus matching night."],
+  ["p1", "masterclass", "Your first hire, done properly (demo)", "2026-10-22 17:00+00", "2026-10-22 18:00+00", "Online", null, ["members"], "Masterclasses", false, "whiteboard", "", null,
+    "Contracts, payroll and right to work for your first employee."],
 ];
-for (const [k, type, title, at, venue, cap, aud] of events) {
-  sql(`insert into public.events (id, type, title, description, starts_at, venue, capacity, audiences) values (${q(uuid(`event:${k}`))}, ${q(type)}, ${q(title)}, 'Demo event for local development.', ${q(at)}, ${q(venue)}, ${cap ?? "null"}, ${arr(aud)});`);
+for (const [k, type, title, at, endsAt, venue, cap, aud, series, featured, image, ext, closes, desc] of events) {
+  sql(`insert into public.events (id, type, title, description, starts_at, ends_at, venue, capacity, audiences, series, featured, image_key, external_url, registration_closes_at, recording_url) values (${q(uuid(`event:${k}`))}, ${q(type)}, ${q(title)}, ${q(desc)}, ${q(at)}, ${endsAt ? q(endsAt) : "null"}, ${q(venue)}, ${cap ?? "null"}, ${arr(aud)}, ${q(series)}, ${featured}, ${q(image)}, ${q(ext)}, ${closes ? q(closes) : "null"}, ${k.startsWith("p") ? q("https://example.org/recording-demo") : "''"});`);
 }
-sql(`insert into public.event_registrations (event_id, user_id) values (${q(uuid("event:e0"))}, ${q(people["member:0"])}), (${q(uuid("event:e0"))}, ${q(people["member:8"])}), (${q(uuid("event:e1"))}, ${q(people["member:2"])});`);
+sql(`insert into public.event_registrations (event_id, user_id) values (${q(uuid("event:e0"))}, ${q(people["member:0"])}), (${q(uuid("event:e0"))}, ${q(people["member:8"])}), (${q(uuid("event:e1"))}, ${q(people["member:2"])}), (${q(uuid("event:e5"))}, ${q(people["member:0"])}), (${q(uuid("event:e5"))}, ${q(people["member:4"])}), (${q(uuid("event:e5"))}, ${q(people["member:6"])});`);
 
 const stories = [
   ["s0", "tidewatch-first-customers", "Tidewatch: the first five customers (demo)", "episode", "v0", "published"],

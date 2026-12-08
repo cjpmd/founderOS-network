@@ -21,6 +21,13 @@ export const eventTypeLabels: Record<string, string> = {
   founder_trek: "Founder trek",
   showcase: "Showcase",
   workshop: "Workshop",
+  open_session: "Open session",
+  idea_surgery: "Idea Surgery",
+  masterclass: "Masterclass",
+  breakfast: "Business breakfast",
+  demo_day: "Demo Day",
+  competition: "Competition",
+  innovation_forum: "Innovation Forum",
 };
 
 export const lookingForLabels: Record<string, string> = {

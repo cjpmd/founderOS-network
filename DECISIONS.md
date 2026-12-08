@@ -2,6 +2,21 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · CfE content, event promotion and the redesign
+- **The site now carries the CfE operating model (UoD-ENT-2026-001), the distributed model paper (UoD-ENT-2026-002) and the 27 July relaunch proposal in full,** at the owner's instruction, even though the source papers are marked "In confidence". This covers the founder journey, three entry points, five pillars, expert sources, the Legal Collaborative, give-back, the hub and spokes with ECiRs, module mapping, the three credential tracks, the Resource Map, the 70% target, the three horizons and the five-phase roadmap.
+- **The CfE programme (Spark, Idea Surgery, the cohort) is presented as the CfE's offer, run by the CfE.** The network explains it and points people to the CfE's inbox. Applications and cohort tracking aren't built here. Alternative considered: running the cohort inside the network, which would blur the separation agreed earlier.
+- **Event promotion, borrowing from Harvard Innovation Labs and YC:**
+  - named series and a featured event;
+  - a "What's on" strip on the home page and date-first event lists grouped by month;
+  - filters by type and audience, and places left;
+  - booking deadlines, enforced in the database;
+  - Google, Outlook and .ics links, and a subscribe-to-everything feed (`/events/feed.ics`);
+  - a share image for each event, and past events with recordings for members.
+  New event types: open sessions, Idea Surgeries, masterclasses, business breakfasts, Demo Day, competitions (entered on the organiser's site, never booked here) and Innovation Forums.
+- **Design: an estuary palette** (Tay blue-green, with jute gold kept only for dates and the featured event) and one typeface, Archivo: expanded width for headlines, normal for text. A blend of YC's structure (one promise, proof, founders first) with an event-led home page. Alternatives considered: YC-style minimal, and a colourful university-lab look.
+- **Photos are free Unsplash images, linked from Unsplash and credited where they appear.** If a photo can't load, a plain grey block shows instead. Replace them with the network's own photos when there are some (see HANDOFF).
+- **Public figures** (`public_counters`) show network-wide totals to anyone, with numbers from 1 to 4 hidden as everywhere else.
+
 ## 2026-12-08 · Demo site with a database
 - **At the owner's request, a separate Supabase project holds the fictional seed data** ("tayside-founder-network-demo", London region). The Netlify preview site runs in `DEMO_MODE`. It is not the launch database: the real one starts empty, as in HANDOFF section B.
 - **Demo sign-in uses one shared password** (`DEMO_PASSWORD`, a Netlify secret, never in the repo) for every seeded person. Visitors pick a persona at `/demo`. Sign-up and account deletion are off. No emails are sent (no email provider, no scheduled jobs).

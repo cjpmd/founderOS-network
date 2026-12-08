@@ -25,6 +25,9 @@ Everything that has to be done by people before the site goes live. Claude didn'
    - Agree the expert code of conduct and conflict-of-interest wording (`src/app/app/expert/expert-form.tsx`).
 10. **FCA check.** Have someone who knows financial promotion rules read the funders page and the event copy. The build blocks obvious phrases (`npm run guard:fca`), but it isn't legal advice.
 
+9a. **CfE content.** Ask the Centre for Entrepreneurship to check `/start`, `/programmes`, `/impact`, `/about` and `/experts`: the founder journey, contact address (`cfe` in `src/config/site.ts`), targets and governance roles. Confirm the Resource Map amounts in `src/config/resources.ts`, which change often.
+9b. **Photos.** The site uses credited Unsplash stock photos (`src/config/photos.ts`). Replace them with the network's own photos of real events and founders, with consent, as soon as there are some.
+
 ## B. Accounts and services
 
 11. **Domain and DNS.** Register the network's domain. The site and the email sender should share it, for example `network.example` and `hello@network.example`.

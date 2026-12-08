@@ -1,6 +1,7 @@
 ---
 title: Co-founders and roles
 intro: Find people with the skills you don't have, at any member university. Introductions happen only when both people say yes.
+photo: laptops
 ---
 
 ## How matching works

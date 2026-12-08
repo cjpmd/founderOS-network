@@ -7,10 +7,10 @@ import { site } from "@/config/site";
 export const previewMode = (): boolean =>
   site.previewMode && !(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 
-export type PreviewEvent = {
-  id: string; type: string; title: string; description: string; starts_at: string; ends_at: string | null;
-  venue: string; capacity: number | null; audiences: string[];
-};
+import type { EventItem } from "./events";
+
+export type PreviewEvent = EventItem;
+const extra = { series: "", featured: false, image_key: "", external_url: "", registration_closes_at: null, recording_url: "" };
 
 export const previewEvents: PreviewEvent[] = [
   {
@@ -24,6 +24,7 @@ export const previewEvents: PreviewEvent[] = [
     venue: "Example Hall, Dundee (fictional venue)",
     capacity: 60,
     audiences: ["members"],
+    ...extra,
   },
   {
     id: "00000000-0000-4000-8000-00000000e002",
@@ -36,6 +37,7 @@ export const previewEvents: PreviewEvent[] = [
     venue: "Online",
     capacity: null,
     audiences: ["members", "public"],
+    ...extra,
   },
   {
     id: "00000000-0000-4000-8000-00000000e003",
@@ -48,6 +50,7 @@ export const previewEvents: PreviewEvent[] = [
     venue: "Departs Dundee station (fictional)",
     capacity: 12,
     audiences: ["members"],
+    ...extra,
   },
   {
     id: "00000000-0000-4000-8000-00000000e004",
@@ -60,6 +63,8 @@ export const previewEvents: PreviewEvent[] = [
     venue: "Example Gallery, Dundee (fictional venue)",
     capacity: 120,
     audiences: ["members", "public", "funders"],
+    ...extra,
+    featured: true,
   },
 ];
 

@@ -1,6 +1,7 @@
 ---
 title: For funders
 intro: Meet founders from across Tayside's universities at founder treks and showcases.
+photo: audience
 ---
 
 ## How funders take part

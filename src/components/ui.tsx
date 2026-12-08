@@ -1,15 +1,23 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-5xl px-5 ${className}`}>{children}</div>;
+export function Container({
+  children,
+  className = "",
+  wide = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  wide?: boolean;
+}) {
+  return <div className={`mx-auto w-full ${wide ? "max-w-6xl" : "max-w-5xl"} px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
 const buttonBase =
-  "inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors disabled:opacity-60";
 const variants = {
-  primary: "bg-accent text-accent-ink hover:bg-[#0b564f]",
-  secondary: "border border-line bg-surface text-ink hover:bg-canvas",
+  primary: "bg-accent text-accent-ink hover:bg-[#164a54]",
+  secondary: "border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-canvas",
   quiet: "text-accent underline-offset-4 hover:underline",
   danger: "border border-line bg-surface text-danger hover:bg-[#fbeceb]",
 } as const;
@@ -31,7 +39,7 @@ export function ButtonLink({
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-line bg-surface p-5 ${className}`}>{children}</div>;
+  return <div className={`rounded-lg border border-line bg-surface p-5 ${className}`}>{children}</div>;
 }
 
 export function Notice({
@@ -55,9 +63,9 @@ export function Notice({
 
 export function PageHeader({ title, intro }: { title: string; intro?: ReactNode }) {
   return (
-    <header className="mb-8">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-      {intro ? <p className="mt-3 max-w-2xl text-lg text-muted">{intro}</p> : null}
+    <header className="mb-10 border-b-2 border-ink pb-8">
+      <h1 className="font-display max-w-4xl text-4xl sm:text-5xl">{title}</h1>
+      {intro ? <p className="mt-4 max-w-2xl text-lg text-muted">{intro}</p> : null}
     </header>
   );
 }

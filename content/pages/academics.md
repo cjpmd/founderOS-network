@@ -1,6 +1,7 @@
 ---
 title: For module leaders
 intro: Give students real briefs from real ventures, under your module's rules. You approve every placement and do all the marking.
+photo: presenting
 ---
 
 ## What you do

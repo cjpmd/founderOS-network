@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PreviewBanner, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { site } from "@/config/site";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <PreviewBanner />
         <SiteHeader />
-        <main id="main" className="flex-1 py-10">
+        <main id="main" className="flex-1 pb-16 pt-10">
           {children}
         </main>
         <SiteFooter />

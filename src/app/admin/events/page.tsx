@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { Button, Card, Field, Notice, PageHeader, inputClass } from "@/components/ui";
 import { adminWrite } from "@/lib/admin";
+import { photos } from "@/config/photos";
 import { eventTypeLabels, formatDateTime, ukLocalToIso } from "@/lib/format";
 import { requireAdmin } from "@/lib/members";
 import { createClient } from "@/lib/supabase/server";
@@ -14,13 +15,18 @@ const PATH = "/admin/events";
 const audienceLabels: Record<string, string> = { members: "Network members", public: "Anyone (guests can register)", funders: "Invited funders" };
 
 type Row = {
-  id: string; type: string; title: string; starts_at: string; capacity: number | null; is_published: boolean;
+  id: string; type: string; title: string; starts_at: string; capacity: number | null; is_published: boolean; featured: boolean;
   event_registrations: { status: string }[];
 };
 
 const schema = z.object({
   title: z.string().trim().min(3, "Give the event a title.").max(140),
-  type: z.enum(["matching_night", "founder_trek", "showcase", "workshop"]),
+  type: z.enum(Object.keys(eventTypeLabels) as [string, ...string[]]),
+  series: z.string().trim().max(60),
+  imageKey: z.union([z.literal(""), z.enum(Object.keys(photos) as [string, ...string[]])]),
+  externalUrl: z.union([z.literal(""), z.string().trim().url().startsWith("https://", "Links must start with https://")]),
+  closesAt: z.string(),
+  featured: z.enum(["yes"]).optional(),
   description: z.string().trim().max(3000),
   startsAt: z.string(),
   endsAt: z.string(),
@@ -40,9 +46,13 @@ async function createEvent(form: FormData) {
   const ends = d.endsAt ? ukLocalToIso(d.endsAt) : null;
   if (!starts) fail("Add a start date and time.");
   if (ends && ends <= starts!) fail("The event must end after it starts.");
+  const closes = d.closesAt ? ukLocalToIso(d.closesAt) : null;
+  if (closes && closes > starts!) fail("Booking must close before the event starts.");
   await adminWrite(PATH, (s) => s.from("events").insert({
     title: d.title, type: d.type, description: d.description, starts_at: starts, ends_at: ends, venue: d.venue,
     capacity: d.capacity === "" ? null : d.capacity, audiences: d.audiences, is_published: d.publish === "yes",
+    series: d.series, image_key: d.imageKey, external_url: d.externalUrl, registration_closes_at: closes,
+    featured: d.featured === "yes",
   }));
 }
 
@@ -50,6 +60,12 @@ async function togglePublished(form: FormData) {
   "use server";
   const p = z.object({ id: z.string().uuid(), to: z.enum(["yes", "no"]) }).parse(Object.fromEntries(form));
   await adminWrite(PATH, (s) => s.from("events").update({ is_published: p.to === "yes" }).eq("id", p.id));
+}
+
+async function toggleFeatured(form: FormData) {
+  "use server";
+  const p = z.object({ id: z.string().uuid(), to: z.enum(["yes", "no"]) }).parse(Object.fromEntries(form));
+  await adminWrite(PATH, (s) => s.from("events").update({ featured: p.to === "yes" }).eq("id", p.id));
 }
 
 async function removeEvent(form: FormData) {
@@ -64,7 +80,7 @@ export default async function AdminEvents({ searchParams }: PageProps<"/admin/ev
   const supabase = await createClient();
   const { data } = await supabase
     .from("events")
-    .select("id, type, title, starts_at, capacity, is_published, event_registrations(status)")
+    .select("id, type, title, starts_at, capacity, is_published, featured, event_registrations(status)")
     .order("starts_at")
     .returns<Row[]>();
   return (
@@ -89,6 +105,11 @@ export default async function AdminEvents({ searchParams }: PageProps<"/admin/ev
                   <Link href={`/admin/events/${e.id}/sheet`} className="text-sm font-semibold text-accent underline">
                     Who&apos;s in the room sheet
                   </Link>
+                  <form action={toggleFeatured}>
+                    <input type="hidden" name="id" value={e.id} />
+                    <input type="hidden" name="to" value={e.featured ? "no" : "yes"} />
+                    <Button type="submit" variant="secondary">{e.featured ? "Stop featuring" : "Feature"}</Button>
+                  </form>
                   <form action={togglePublished}>
                     <input type="hidden" name="id" value={e.id} />
                     <input type="hidden" name="to" value={e.is_published ? "no" : "yes"} />
@@ -119,6 +140,19 @@ export default async function AdminEvents({ searchParams }: PageProps<"/admin/ev
             <Field label="Starts (UK time)" htmlFor="startsAt"><input id="startsAt" name="startsAt" type="datetime-local" required className={inputClass} /></Field>
             <Field label="Ends (UK time, optional)" htmlFor="endsAt"><input id="endsAt" name="endsAt" type="datetime-local" className={inputClass} /></Field>
           </div>
+          <Field label="Series (optional)" htmlFor="series" hint="A recurring format people will recognise, such as Spark or Founders and joiners.">
+            <input id="series" name="series" maxLength={60} aria-describedby="series-hint" className={inputClass} />
+          </Field>
+          <Field label="Photo" htmlFor="imageKey" hint="Leave as the default to use the photo for this type of event.">
+            <select id="imageKey" name="imageKey" defaultValue="" aria-describedby="imageKey-hint" className={inputClass}>
+              <option value="">Default for the type</option>
+              {Object.entries(photos).map(([k, p]) => <option key={k} value={k}>{p.alt}</option>)}
+            </select>
+          </Field>
+          <Field label="Book by (UK time, optional)" htmlFor="closesAt"><input id="closesAt" name="closesAt" type="datetime-local" className={inputClass} /></Field>
+          <Field label="Link to enter (competitions only)" htmlFor="externalUrl" hint="Competitions are entered on the organiser's site. Must start with https://">
+            <input id="externalUrl" name="externalUrl" type="url" aria-describedby="externalUrl-hint" className={inputClass} />
+          </Field>
           <Field label="Venue" htmlFor="venue"><input id="venue" name="venue" maxLength={200} className={inputClass} /></Field>
           <Field label="Places (leave blank for no limit)" htmlFor="capacity"><input id="capacity" name="capacity" type="number" min={1} max={2000} className={`${inputClass} max-w-32`} /></Field>
           <fieldset className="space-y-2">
@@ -130,6 +164,7 @@ export default async function AdminEvents({ searchParams }: PageProps<"/admin/ev
             ))}
           </fieldset>
           <label className="flex items-center gap-2"><input type="checkbox" name="publish" value="yes" className="size-4 accent-[var(--color-accent)]" /> Publish now</label>
+          <label className="flex items-center gap-2"><input type="checkbox" name="featured" value="yes" className="size-4 accent-[var(--color-accent)]" /> Feature it at the top of the home page and events page</label>
           <Button type="submit">Save event</Button>
         </form>
       </section>

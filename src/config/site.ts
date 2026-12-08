@@ -18,10 +18,21 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/how-it-works", label: "How it works" },
+  { href: "/start", label: "Start here" },
+  { href: "/events", label: "What's on" },
   { href: "/co-founders", label: "Co-founders" },
   { href: "/projects", label: "Projects for credit" },
   { href: "/experts", label: "Experts" },
-  { href: "/events", label: "Events" },
+  { href: "/resources", label: "Resources" },
   { href: "/stories", label: "Stories" },
 ] as const;
+
+/**
+ * The University of Dundee Centre for Entrepreneurship runs the founder
+ * programme (Spark, Idea Surgery, the cohort). The network points people to it.
+ */
+export const cfe = {
+  name: "Centre for Entrepreneurship",
+  fullName: "University of Dundee Centre for Entrepreneurship",
+  email: "entrepreneurship@dundee.ac.uk",
+} as const;
