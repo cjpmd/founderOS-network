@@ -2,6 +2,12 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Demo site with a database
+- **At the owner's request, a separate Supabase project holds the fictional seed data** ("tayside-founder-network-demo", London region). The Netlify preview site runs in `DEMO_MODE`. It is not the launch database: the real one starts empty, as in HANDOFF section B.
+- **Demo sign-in uses one shared password** (`DEMO_PASSWORD`, a Netlify secret, never in the repo) for every seeded person. Visitors pick a persona at `/demo`. Sign-up and account deletion are off. No emails are sent (no email provider, no scheduled jobs).
+- **The schema and seed were loaded by having the database fetch the files from this public repo at a fixed commit**, with checksums matched against the local files, instead of pasting them in.
+- **Anyone with the link can act as the network team on demo data**, for example by publishing a story. Acceptable for fictional data. To reset it, empty the database and reload the seed (see HANDOFF).
+
 ## 2026-12-08 · Website preview for a show-and-tell
 - **A preview site goes on Netlify without a database, at the owner's request.** This is an exception to the "no deployments" rule in AUTONOMOUS-RUN.md, for this preview only. It creates no keys and sends no emails. The real launch still follows HANDOFF.md.
 - **`PREVIEW_MODE=true` (only while Supabase isn't configured):**

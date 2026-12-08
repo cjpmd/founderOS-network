@@ -81,3 +81,8 @@ Turn these on in Supabase (Database → Cron, using `pg_cron`) once the site is 
 25. Once a staging Supabase exists, add Playwright tests for those journeys (spec section 15). Today they're covered by database-level tests in `tests/db/`.
 26. An accessibility check of the signed-in screens with a screen reader and keyboard only. The automated axe checks cover the public pages.
 27. Run `node scripts/perf-check.mjs https://<domain>` after launch and compare with `docs/network/performance.md`.
+
+## F. The demo site (not the launch)
+
+28. The demo at `tayside-founder-network-preview.netlify.app` uses its own Supabase project, "tayside-founder-network-demo", filled with the fictional seed data. Visitors sign in as demo people at `/demo`. Before launch, create a **separate** production project (section B). Never point the demo at real data, and never turn on `DEMO_MODE` on the real site.
+29. To reset the demo after people have changed things, ask Claude to reload it, or in the demo project's SQL editor: truncate the public tables and delete from `auth.users`, run `supabase/seed.sql`, then set the demo password again (see DECISIONS, "Demo site with a database").
