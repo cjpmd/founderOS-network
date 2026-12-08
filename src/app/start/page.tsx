@@ -126,12 +126,12 @@ export default async function Start() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="#ways">Find your way in</ButtonLink>
-              <a href={`mailto:${cfe.email}`} className="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-canvas">
-                Email the CfE Lead
+              <a href={cfe.contactFormUrl} rel="noopener" className="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-canvas">
+                Contact the CfE<span className="sr-only"> (opens a Microsoft Form)</span>
               </a>
             </div>
           </div>
-          <Photo photo={photos.stickies} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] rounded-lg" />
+          <Photo photo={photos.team} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] rounded-lg" />
         </Container>
       </section>
 
@@ -276,7 +276,9 @@ export default async function Start() {
               Innovation Services.
             </p>
             <p className="mt-4 text-muted">
-              Email <a className="text-accent underline underline-offset-4" href={`mailto:${cfe.email}`}>{cfe.email}</a>.
+              Tell us about yourself and your idea on the{" "}
+              <a className="text-accent underline underline-offset-4" href={cfe.contactFormUrl} rel="noopener">CfE contact form</a>, and
+              the team will get back to you.
             </p>
           </div>
         </Container>
@@ -292,8 +294,8 @@ export default async function Start() {
             <div className="mt-6 grid gap-x-10 lg:grid-cols-2">{events.map((e) => <EventRow key={e.id} e={e} placesLeft={left[e.id]} />)}</div>
           ) : (
             <p className="mt-4 text-muted">
-              Masterclasses, competitions and breakfasts are added through the year. Email{" "}
-              <a className="text-accent underline" href={`mailto:${cfe.email}`}>{cfe.email}</a> to ask about the next one.
+              Masterclasses, competitions and breakfasts are added through the year.{" "}
+              <a className="text-accent underline" href={cfe.contactFormUrl} rel="noopener">contact the CfE</a> to ask about the next one.
             </p>
           )}
         </Container>

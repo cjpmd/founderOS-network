@@ -74,6 +74,12 @@ export const photos = {
     by: "Redmind Studio",
     page: "https://unsplash.com/photos/a-group-of-people-sitting-around-a-wooden-table-GqdR5i8jjaU",
   },
+  team: {
+    src: u("photo-1522071820081-009f0129c71c"),
+    alt: "A young team working together around a table of laptops",
+    by: "Annie Spratt",
+    page: "https://unsplash.com/photos/group-of-people-using-laptop-computer-QckxruozjRg",
+  },
   stickies: {
     src: u("photo-1623652554515-91c833e3080e"),
     alt: "A hand holding yellow sticky notes during a workshop",

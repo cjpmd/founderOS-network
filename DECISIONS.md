@@ -2,6 +2,13 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Experts showcase, CfE contact form and resource links
+- **Named experts are now shown, at the owner's request** (this replaces the earlier "named mentors aren't published" entry). Only people whose role is on a university's own public page are listed, with a short summary in our words and a link to the source. No photos: we don't copy people's photos from university websites without their permission, so each card shows initials until the person sends one. Consent checks are in HANDOFF 9c. Alternative considered: hotlinking university profile photos, rejected for consent and copyright reasons.
+- **Abertay and St Andrews don't list Entrepreneurs in Residence publicly,** so the showcase shows their enterprise teams instead (Bell Street Ventures and St Andrews Innovation's Director of Enterprise).
+- **"Contact the CfE" uses the CfE's Microsoft Form** instead of a mailto link, so enquiries arrive in a structured form the CfE already owns.
+- **Every Resource Map entry links to the programme's own site,** checked December 2026. Innovate UK Smart Grants have been paused since January 2025, so the entry now points to Innovate UK's open competitions. Scottish EDGE runs twice a year, not quarterly, and Regional EDGE covers Tayside. Combined rows (SeedLegals/Vestd, Archangels/Par Equity) are split so each has its own link.
+- **The Start here photo** is now a team working together (Annie Spratt, Unsplash) rather than sticky notes.
+
 ## 2026-12-08 · Aligning with the CfE relaunch proposal, recruitment pages and looks
 - **The agreed plan is the CfE relaunch proposal (27 July 2026).** Ways in, the pathway (learn, compete, accelerate, commercialise, spin out), governance (Steering Group and CfE Lead), the eight Enterprise Development Programme modules, competitions, masterclasses (early evening), signposting and business engagement now follow it. Ideas from the operating model papers (UoD-ENT-2026-001/002) that it doesn't include are kept but marked **Proposed** wherever they appear: Spark, Idea Surgery, the 18-month cohort, the 70% target, the Legal Collaborative, give-back, the credential tracks, hub and spokes, ECiRs, the Associate Director role, three horizons and the Y Combinator roadmap. Pillars 3 and 4 are described as still under consultation, as in the proposal.
 - **Named mentors aren't published.** The proposal names Professors in Practice, Entrepreneurs in Residence and advisory board members. They need to agree before they appear on a public site (see HANDOFF).

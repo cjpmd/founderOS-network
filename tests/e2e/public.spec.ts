@@ -108,3 +108,28 @@ test("members pages send signed-out visitors to sign in", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "People" })).toHaveCount(0);
   }
 });
+
+test("every Resource Map programme links to its own website", async ({ page }) => {
+  await page.goto("/resources");
+  const links = page.locator("tbody th a");
+  expect(await links.count()).toBeGreaterThan(20);
+  for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))) {
+    expect(href).toMatch(/^https:\/\//);
+  }
+  await expect(page.getByRole("link", { name: /Scottish EDGE/ })).toHaveAttribute("href", "https://www.scottishedge.com");
+});
+
+test("Start here sends people to the CfE contact form, not an email address", async ({ page }) => {
+  await page.goto("/start");
+  const contact = page.getByRole("link", { name: /Contact the CfE/ });
+  await expect(contact).toHaveAttribute("href", /^https:\/\/forms\.cloud\.microsoft\//);
+  await expect(page.locator('a[href^="mailto:entrepreneurship"]')).toHaveCount(0);
+});
+
+test("the experts page showcases Entrepreneurs in Residence from the universities", async ({ page }) => {
+  await page.goto("/experts");
+  await expect(page.getByRole("heading", { name: "Meet some of the experts" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Entrepreneurs in Residence" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kenny Fraser" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Keith Millican" })).toBeVisible();
+});

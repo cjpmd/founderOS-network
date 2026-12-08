@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHeader } from "@/components/ui";
 import { resourceGroups, stageLabels } from "@/config/resources";
+import { cfe } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Funding and resources",
@@ -50,7 +51,11 @@ export default async function Resources({ searchParams }: PageProps<"/resources"
                   <tbody>
                     {items.map((r) => (
                       <tr key={r.name} className="border-b border-line align-top">
-                        <th scope="row" className="font-wide py-3 pr-4 text-left">{r.name}</th>
+                        <th scope="row" className="font-wide py-3 pr-4 text-left">
+                          <a href={r.url} rel="noopener" className="underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink">
+                            {r.name}<span className="sr-only"> (external site)</span>
+                          </a>
+                        </th>
                         <td className="py-3 pr-4 font-semibold">{r.value}</td>
                         <td className="py-3 text-muted">{r.who}</td>
                       </tr>
@@ -66,17 +71,17 @@ export default async function Resources({ searchParams }: PageProps<"/resources"
         <div>
           <h2 className="font-wide text-xl">Not sure what applies to you?</h2>
           <p className="mt-2 text-muted">
-            The CfE Lead can point you to the right place. The Centre&apos;s legacy resource covers more than 350
+            The CfE team can point you to the right place. The Centre&apos;s legacy resource covers more than 350
             organisations across Scotland&apos;s ecosystem, by sector. A Resource Navigator review at regular
             check-ins is proposed in the operating model.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 md:justify-end">
-          <Link href="/start" className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-semibold text-white hover:bg-ink">Start here</Link>
+          <a href={cfe.contactFormUrl} rel="noopener" className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-semibold text-white hover:bg-ink">Contact the CfE<span className="sr-only"> (opens a Microsoft Form)</span></a>
           <Link href="/experts" className="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-canvas">How to ask an expert</Link>
         </div>
       </section>
-      <p className="mt-6 text-sm text-muted">Amounts and rules change. Always check the programme&apos;s own website before applying.</p>
+      <p className="mt-6 text-sm text-muted">Amounts and rules change. Each name links to the programme&apos;s own website: check it before applying. Links checked December 2026.</p>
     </Container>
   );
 }

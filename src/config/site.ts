@@ -35,4 +35,7 @@ export const cfe = {
   name: "Centre for Entrepreneurship",
   fullName: "University of Dundee Centre for Entrepreneurship",
   email: "entrepreneurship@dundee.ac.uk",
+  /** The CfE's Microsoft Form: "Centre for Entrepreneurship: tell us about your idea". */
+  contactFormUrl:
+    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OTEyrjoJKk2Bpl0zS82QGQZrjXwLMSpIkKrFkjJXgaRUQjZMQUFVOFFDTzBLOEZJRlVYNTZRNk9GRiQlQCN0PWcu",
 } as const;
