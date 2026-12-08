@@ -158,3 +158,13 @@ test("page header bands are all the same height on wide screens", async ({ page 
   }
   expect([...heights]).toHaveLength(1);
 });
+
+test("the four ways in on Start here are all the same size", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/start");
+  const heights = await page.locator("#ways section").evaluateAll((ss) => ss.map((s) => Math.round(s.getBoundingClientRect().height)));
+  expect(heights).toHaveLength(4);
+  expect(new Set(heights).size).toBe(1);
+  await expect(page.getByRole("link", { name: "Find a co-founder or post a role" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Post a project for credit" })).toBeVisible();
+});

@@ -22,21 +22,27 @@ const ways = [
       "Early-evening masterclasses (5.00 to 6.30pm) and guest speakers",
       "Mentoring from Professors in Practice, Entrepreneurs in Residence and Industry Advisory Board members",
       "A certificated Enterprise Development Programme, linked to the Graduate Attributes",
+      "Projects for credit: take on a real venture's brief as part of your course",
     ],
     href: "/projects#modules",
     cta: "See the modules",
+    href2: "/projects#briefs",
+    cta2: "Browse briefs",
   },
   {
     who: "I have an idea or a student venture",
     pillar: "Venture Creation and Acceleration",
     items: [
       "Competitions: VENTURE, the GSF Enterprise Challenge, Enactus and Scottish EDGE",
+      "Find a co-founder, or post a paid role, an internship or a short task for students to pick up",
       "Mentoring, business planning, pitching and validation support",
       "Each year, a few high-potential ventures get more intensive support and investor readiness",
       "Signposting to Business Gateway Dundee, Techscaler, Innovate UK and Entrepreneurial Scotland",
     ],
-    href: "/events?type=competition",
-    cta: "See competitions",
+    href: "/co-founders",
+    cta: "Find a co-founder or post a role",
+    href2: "/competitions",
+    cta2: "See competitions",
   },
   {
     who: "I'm a researcher or staff member",
@@ -46,21 +52,27 @@ const ways = [
       "Routes into Knowledge Transfer Partnerships, Innovation Vouchers and Prosperity Partnerships",
       "Strategic support for spinouts: business models, new markets, supply chains",
       "Research and Innovation Services looks after university IP first",
+      "Find a commercial co-founder or an expert from the University of Dundee and our partners",
     ],
     href: "/programmes",
     cta: "How pillars 3 and 4 work",
+    href2: "/experts",
+    cta2: "Ask an expert",
   },
   {
     who: "I run a growing business",
     pillar: "Business engagement",
     items: [
+      "Projects for credit: students take on your brief as part of their course, earning credits and real experience for their CV while you get work done",
       "Help to Grow: Management, which has supported more than 50 Dundee and regional businesses",
       "Business breakfasts on innovation, leadership, sustainability and AI",
       "Talks and events with the IoD, CBI and CMI",
-      "Students for projects and placements, and Knowledge Transfer Partnerships",
+      "Placements, internships and Knowledge Transfer Partnerships",
     ],
-    href: "/events?type=breakfast",
-    cta: "Business breakfasts",
+    href: "/projects",
+    cta: "Post a project for credit",
+    href2: "/events?type=breakfast",
+    cta2: "Business breakfasts",
   },
 ];
 
@@ -132,7 +144,7 @@ export default async function Start() {
         <Container wide>
           <h2 id="ways-h" className="font-display text-4xl">Four ways in</h2>
           <p className="mt-3 max-w-2xl text-lg text-muted">Pick the one that sounds most like you. You can move between them.</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid auto-rows-fr gap-6 md:grid-cols-2">
             {ways.map((w, i) => (
               <section key={w.who} className={`flex flex-col rounded-lg border-2 border-ink p-6 ${i === 1 ? "bg-accent text-white" : "bg-surface"}`}>
                 <h3 className="font-display text-3xl">{w.who}</h3>
@@ -140,9 +152,14 @@ export default async function Start() {
                 <ul className="mt-4 flex-1 space-y-2">
                   {w.items.map((t) => <li key={t} className={`border-t pt-2 ${i === 1 ? "border-white/25" : "border-line"}`}>{t}</li>)}
                 </ul>
-                <Link href={w.href} className={`mt-5 inline-flex min-h-11 w-fit items-center rounded-full px-5 font-semibold ${i === 1 ? "bg-jute text-on-jute hover:bg-white" : "bg-ink text-canvas hover:bg-accent"}`}>
-                  {w.cta}
-                </Link>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link href={w.href} className={`inline-flex min-h-11 items-center rounded-full px-5 font-semibold ${i === 1 ? "bg-jute text-on-jute hover:bg-white" : "bg-ink text-canvas hover:bg-accent"}`}>
+                    {w.cta}
+                  </Link>
+                  <Link href={w.href2} className={`inline-flex min-h-11 items-center rounded-full border-2 px-5 font-semibold ${i === 1 ? "border-white hover:bg-white hover:text-on-jute" : "border-ink hover:bg-ink hover:text-canvas"}`}>
+                    {w.cta2}
+                  </Link>
+                </div>
               </section>
             ))}
           </div>
