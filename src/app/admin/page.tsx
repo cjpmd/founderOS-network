@@ -12,14 +12,16 @@ export default async function AdminHome() {
     if (filter) q = q.eq(filter[0], filter[1]);
     return (await q).count ?? 0;
   };
-  const [posts, reports, roles, members] = await Promise.all([
+  const [posts, briefs, reports, roles, members] = await Promise.all([
     count("roles_posts", ["moderation_status", "pending"]),
+    supabase.from("briefs").select("*", { count: "exact", head: true }).eq("moderation_status", "pending").neq("status", "draft").then((r) => r.count ?? 0),
     count("reports", ["status", "open"]),
     count("user_roles", ["status", "pending"]),
     count("profiles", ["membership_status", "pending"]),
   ]);
   const tiles: [string, number, string][] = [
     ["Role posts to check", posts, "/admin/moderation"],
+    ["Briefs to check", briefs, "/admin/moderation"],
     ["Open reports", reports, "/admin/moderation"],
     ["Role requests", roles, "/app/approvals"],
     ["Graduates to approve", members, "/app/approvals"],
@@ -27,7 +29,7 @@ export default async function AdminHome() {
   return (
     <>
       <PageHeader title="Network admin" intro="What needs attention. Full metrics arrive in Phase 7." />
-      <ul className="grid gap-4 sm:grid-cols-4">
+      <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {tiles.map(([label, n, href]) => (
           <li key={label}>
             <Link href={href}>

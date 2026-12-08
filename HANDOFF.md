@@ -35,9 +35,20 @@ Claude doesn't do any of these (no real keys, emails or deployments). They're li
 
 11. Run `select public.expire_intro_requests();` daily (Supabase cron) to expire unanswered introduction requests after 21 days.
 
+13. Run `select public.flag_overdue_checkins();` daily to flag placements with overdue check-ins.
+
+## Credentials
+
+14. Agree with each university how badges are issued. The site exports Open Badges 2.0 JSON for the university's own tool (Credly or Canvas Credentials) to issue. If the network ever issues badges itself, it needs a public verification page at `/credentials/<id>` first (the export already points there).
+
+## Placements: legal and university processes
+
+15. Learning agreement wording (`agreement_body` in the placements migration), the unpaid-work and minimum-wage notice, and the IP default: all `TODO-LEGAL`.
+16. Confirm the on-site placement checks (insurance, health and safety, risk assessment) match each university's placement policy.
+
 ## Testing with real sign-in
 
-12. With Supabase running locally, click through: sign in as a demo student, edit your profile, request an introduction, accept it as the other demo user (check `/dev/outbox`), post a role as a founder, approve it as the admin, apply and accept. Add Playwright tests for these once a CI Supabase is available.
+12. With Supabase running locally, click through: sign in as a demo student, edit your profile, request an introduction, accept it as the other demo user (check `/dev/outbox`), post a role as a founder, approve it as the admin, apply and accept. Then the placement journey: register a module as the demo module leader, post a brief as a founder, approve it as the admin, add the module as a student, confirm them, approve the match, apply, approve, accept the agreement as all three, check in, give feedback, complete, claim and download the credential, and download the university register. Add Playwright tests for these once a CI Supabase is available.
 
 ## App emails
 

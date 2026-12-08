@@ -2,6 +2,17 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Phase 5 build choices (placements)
+- **All placement rules live in database functions** (`supabase/migrations/20261208120000_placements.sql`), so they hold however the site is used: module-leader approval, capacity limits, three-way agreement, check-ins, completion and credentials.
+- **Ventures don't see a student's application until the module leader approves it.** The spec says nobody is contacted before approval; hiding the proposed placement from the venture enforces that.
+- **The matcher runs in the database** with the spec's weights (assessment 30, skills 25, timing 20, hours 15, level 10; shown at 50+), and keeps the top three reasons.
+- **A check-in saying "not on track" flags the placement and emails the module leader at once**; a scheduled job flags overdue check-ins.
+- **Active-placement limit is "two at a time" per venture** rather than "two per term": terms differ between universities, and at-a-time is simpler to explain. Easy to change in `check_placement_allowed`.
+- **The network team records a staff venture's IP check** after the university's research and innovation team confirms it. The research team doesn't need an account.
+- **Credentials export as Open Badges 2.0 JSON** for the university's own badge tool to import and issue; the network isn't the official issuer.
+- **University summaries hide counts from 1 to 4.** The full register (with names) is visible only to that university's contacts and the network team.
+- **The CSV export neutralises spreadsheet formulas** in cells.
+
 ## 2026-12-08 · Phase 3–4 build choices
 - **Public copy lives in `content/pages/*.md`** (markdown with a title and intro), so the network team can edit it without touching code.
 - **Events and stories are read with an anonymous client**, so row-level security only returns what anyone may see.

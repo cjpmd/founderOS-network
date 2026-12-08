@@ -13,10 +13,13 @@ export default async function MembersLayout({ children }: LayoutProps<"/app">) {
           ["/app/people", "People"],
           ["/app/intros", "Introductions"],
           ["/app/roles", "Roles board"],
+          ["/app/projects", "Projects for credit"],
           ["/app/ventures", "My ventures"],
           ["/app/sprints", "Trial sprints"],
         ] as [string, string][])
       : []),
+    ...(user.has("academic") ? ([["/app/academic", "Module leader"]] as [string, string][]) : []),
+    ...(user.universityAdminFor.length ? ([["/app/university", "My university"]] as [string, string][]) : []),
     ["/app/request-role", "Request a role"],
     ...(canApprove ? ([["/app/approvals", "Approvals"]] as [string, string][]) : []),
     ...(user.isAdmin ? ([["/admin", "Network admin"]] as [string, string][]) : []),

@@ -36,21 +36,21 @@ Status: **in progress** · Follows `SPEC-network.md`. ⏸ marks a review checkpo
 - [x] Roles board with moderation, applications and notices
 - [x] Reports and moderation queue
 - [x] Flow tests for intros, sprints and roles (database level; browser tests need a running Supabase)
-- [ ] **Review: co-founder matching works end to end** ← you are here
+- [x] **Review: co-founder matching works end to end** (approved 2026-12-08)
 
 ## Phase 5: Credit-bearing projects and placements ⏸
-- [ ] Module registration (academic and university admin)
-- [ ] Student module enrolment and academic confirmation
-- [ ] Brief posting, IP check hold for staff ventures, moderation
-- [ ] Matcher (spec section 8) with reasons
-- [ ] Academic approval screen; allocation modes
-- [ ] Agreement generation and three-way acceptance; safety checklist
-- [ ] Check-ins, flags, founder feedback (not a grade)
-- [ ] Completion, credential claim, Open Badges 2.0 JSON export
-- [ ] Applied-learning register and export per university
-- [ ] Capacity limits
-- [ ] E2E test for the whole placement flow
-- [ ] **Review: placements work end to end**
+- [x] Module registration (academic and university admin)
+- [x] Student module enrolment and academic confirmation
+- [x] Brief posting, IP check hold for staff ventures, moderation
+- [x] Matcher (spec section 8) with reasons
+- [x] Academic approval screen; allocation modes
+- [x] Agreement generation and three-way acceptance; safety checklist
+- [x] Check-ins, flags, founder feedback (not a grade)
+- [x] Completion, credential claim, Open Badges 2.0 JSON export
+- [x] Applied-learning register and export per university
+- [x] Capacity limits
+- [x] Flow test for the whole placement journey (database level; browser tests need a running Supabase)
+- [ ] **Review: placements work end to end** ← you are here
 
 ## Phase 6: Skills exchange, events, stories, funders, support
 - [ ] Expert application, approval, requests, manual matching, hours ledger

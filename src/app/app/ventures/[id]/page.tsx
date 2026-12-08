@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button, ButtonLink, Card, Notice, PageHeader } from "@/components/ui";
-import { formatDate, payLabels, roleTypeLabels, stageLabels } from "@/lib/format";
+import { briefStatusLabels, briefTypeLabels, formatDate, payLabels, placementStatusLabels, roleTypeLabels, stageLabels } from "@/lib/format";
 import { isUuid, requireMember } from "@/lib/members";
 import { createClient } from "@/lib/supabase/server";
 import { answerApplication } from "../actions";
+import { closeBrief } from "../../briefs/actions";
 
 export const metadata: Metadata = { title: "Venture" };
 
 type Venture = { id: string; name: string; one_liner: string; stage: string; is_staff_venture: boolean; ip_check_cleared: boolean };
 type Post = { id: string; title: string; type: string; pay: string; moderation_status: string; closes_on: string | null };
+type Brief = { id: string; title: string; brief_type: string; status: string; moderation_status: string; window_start: string; window_end: string };
+type PlacementRow = { id: string; brief_id: string; status: string; flagged: boolean; modules: { code: string; title: string } | null };
 type Application = { id: string; role_post_id: string; user_id: string; note: string; status: string; created_at: string };
 
 const moderationText: Record<string, string> = {
@@ -32,6 +35,20 @@ export default async function VenturePage({ params }: PageProps<"/app/ventures/[
   if (!venture) notFound();
   const isTeam = team?.some((m) => m.user_id === user.id) ?? false;
   if (!isTeam) notFound();
+
+  const [{ data: briefs }, { data: placements }] = await Promise.all([
+    supabase
+      .from("briefs")
+      .select("id, title, brief_type, status, moderation_status, window_start, window_end")
+      .eq("venture_id", id)
+      .order("created_at", { ascending: false })
+      .returns<Brief[]>(),
+    supabase
+      .from("placements")
+      .select("id, brief_id, status, flagged, modules(code, title)")
+      .in("status", ["approved", "agreement_pending", "live", "completed"])
+      .returns<PlacementRow[]>(),
+  ]);
 
   const { data: posts } = await supabase
     .from("roles_posts")
@@ -77,6 +94,50 @@ export default async function VenturePage({ params }: PageProps<"/app/ventures/[
       ) : null}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-semibold">Briefs for students</h2>
+        <ButtonLink href={`/app/briefs/new?venture=${id}`}>Post a brief</ButtonLink>
+      </div>
+      {(briefs ?? []).length === 0 ? (
+        <p className="mt-2 text-muted">No briefs yet. Students on credit-bearing modules can help with bounded pieces of work.</p>
+      ) : null}
+      <ul className="mt-4 space-y-4">
+        {(briefs ?? []).map((b) => {
+          const pls = (placements ?? []).filter((pl) => pl.brief_id === b.id);
+          return (
+            <li key={b.id}>
+              <Card>
+                <h3 className="font-semibold">{b.title}</h3>
+                <p className="text-sm text-muted">
+                  {briefTypeLabels[b.brief_type]} · {briefStatusLabels[b.status]}
+                  {b.moderation_status === "pending" ? " · waiting for the network team to check it" : ""}
+                  {b.moderation_status === "rejected" ? " · not approved" : ""} · {formatDate(b.window_start)} to {formatDate(b.window_end)}
+                </p>
+                {pls.length ? (
+                  <ul className="mt-3 space-y-1 border-t border-line pt-3 text-sm">
+                    {pls.map((pl) => (
+                      <li key={pl.id}>
+                        <Link href={`/app/placements/${pl.id}`} className="font-semibold text-accent underline">
+                          Placement: {pl.modules?.code} {pl.modules?.title}
+                        </Link>{" "}
+                        <span className="text-muted">{placementStatusLabels[pl.status]}{pl.flagged ? " · needs attention" : ""}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {b.status !== "closed" ? (
+                  <form action={closeBrief} className="mt-3">
+                    <input type="hidden" name="id" value={b.id} />
+                    <input type="hidden" name="ventureId" value={id} />
+                    <button type="submit" className="text-sm text-muted underline">Close this brief to new students</button>
+                  </form>
+                ) : null}
+              </Card>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-semibold">Roles</h2>
         <ButtonLink href={`/app/roles/new?venture=${id}`}>Post a role</ButtonLink>
       </div>

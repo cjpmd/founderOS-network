@@ -58,3 +58,71 @@ export function parseTags(input: string, max = 12): string[] {
   }
   return [...seen];
 }
+
+export const briefTypeLabels: Record<string, string> = {
+  financial_model: "Financial model review",
+  market_sizing: "Market sizing",
+  legal_research: "Legal research",
+  brand_ux: "Brand or UX design",
+  software_prototype: "Software prototype",
+  regulatory_pathway: "Regulatory pathway",
+  consultancy_report: "Consultancy report",
+  internship: "Internship",
+  other: "Other",
+};
+
+export const assessmentLabels: Record<string, string> = {
+  report: "Report",
+  consultancy: "Consultancy deliverable",
+  design_output: "Design output",
+  reflective_log: "Reflective log",
+  software: "Software",
+  other: "Other",
+};
+
+export const levelLabels: Record<string, string> = {
+  UG1: "Undergraduate year 1",
+  UG2: "Undergraduate year 2",
+  UG3: "Undergraduate year 3",
+  UG4: "Undergraduate year 4",
+  PG: "Postgraduate",
+};
+
+export const briefStatusLabels: Record<string, string> = {
+  draft: "Draft",
+  awaiting_ip_check: "Waiting for the university's IP check",
+  open: "Open",
+  placed: "Has a student placed",
+  closed: "Closed",
+};
+
+export const placementStatusLabels: Record<string, string> = {
+  proposed: "Waiting for the module leader",
+  approved: "Approved",
+  agreement_pending: "Waiting for everyone to accept the agreement",
+  live: "Live",
+  completed: "Completed",
+  withdrawn: "Withdrawn",
+};
+
+export const credentialLabels: Record<string, string> = {
+  startup_financial_analysis: "Startup Financial Analysis",
+  market_research: "Market Research in Practice",
+  legal_research: "Legal Research for Business",
+  design_thinking: "Design Thinking in Practice",
+  startup_consulting: "Startup Consulting",
+  entrepreneurship_placement: "Entrepreneurship Placement",
+};
+
+/** Mirrors public.credential_options in the database. */
+export function credentialOptions(briefType: string): string[] {
+  const map: Record<string, string[]> = {
+    financial_model: ["startup_financial_analysis"],
+    market_sizing: ["market_research"],
+    legal_research: ["legal_research"],
+    brand_ux: ["design_thinking"],
+    consultancy_report: ["startup_consulting"],
+    regulatory_pathway: ["startup_consulting"],
+  };
+  return [...(map[briefType] ?? []), "entrepreneurship_placement"];
+}
