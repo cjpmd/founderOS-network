@@ -2,7 +2,7 @@
 
 The website for an inter-university founder network (Dundee, Abertay, St Andrews to start): co-founder matching, credit-bearing student projects and placements, expert sharing across universities, funder events and founder stories.
 
-Working name "Tayside Founder Network". The repo is called `founderOS` for now, but the site is the network's own, not the founderOS product's.
+Working name "Tayside Founder Network". The site uses the network's own name and branding, not the founderOS product's.
 
 ## Start here
 

@@ -4,7 +4,7 @@ Read this first in every session.
 
 ## What this repo is
 
-This repo (`cjpmd/founderOS`) is the **Founder Network website**: the public home of an inter-university founder network (University of Dundee first, then Abertay and St Andrews). Working name: "Tayside Founder Network". Keep the name in config, as it will change.
+This repo (`cjpmd/founderOS-network`) is the **Founder Network website**: the public home of an inter-university founder network (University of Dundee first, then Abertay and St Andrews). Working name: "Tayside Founder Network". Keep the name in config, as it will change.
 
 The website does six things:
 1. **Skills exchange:** experts from member universities and partner firms help founders anywhere in the network.
