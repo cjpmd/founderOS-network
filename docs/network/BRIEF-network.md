@@ -11,7 +11,7 @@ We are building two related things:
    - **Credit-bearing projects & placements**: universities match students who need academic credit (assessed live projects, consultancy modules, internships, dissertations) to real briefs from network ventures. Students earn credit, founders get practical help, universities get evidence of applied learning.
    - **Hands-on support**: routing founders to the University of Dundee Centre for Entrepreneurship (CfE) and partner services.
    - **Founder stories**: behind-the-scenes video content about network founders (long-form episodes and short vertical clips).
-2. **founderOS network features**: optional features in this repo that let a founder connect their founderOS account to the network.
+2. **founderOS network features**: optional features in the founderOS **app** repo (a different repo, not this one) that let a founder connect their founderOS account to the network.
 
 ### The rule that shapes everything
 
@@ -23,16 +23,21 @@ We are building two related things:
 - **Stage 2 (build now, flag off):** founderOS network features: shareable readiness record, matching profile, network connect. Built against mocks.
 - **Stage 3 (scaffold only, flag off):** funder view and university dashboards. Mocks only.
 
+## Which repo is which
+
+- **This repo (`cjpmd/founderOS`) is the Founder Network website.** Build Part A here. Despite the repo name, the website must carry the network's own name and branding, not founderOS's.
+- **The founderOS app lives in a different repo.** Part B is built there, in a later session, from this same brief.
+
 ## Before you write code
 
-1. Read `CLAUDE.md`, `SPEC.md`, `PHASES.md`, `DECISIONS.md` and `AUTONOMOUS-RUN.md` in this repo. The hard limits in `AUTONOMOUS-RUN.md` apply to all of this work: no real money spent, no external API keys created, no production deployments, no real messages or emails sent. Build those parts against mocks and write exact handoff steps.
+1. Read `CLAUDE.md`, `DECISIONS.md` and `AUTONOMOUS-RUN.md` in this repo. The hard limits in `AUTONOMOUS-RUN.md` apply to all of this work: no real money spent, no external API keys created, no production deployments, no real messages or emails sent. Build those parts against mocks and write exact handoff steps.
 2. Write two planning documents and **stop for my review**:
    - `docs/network/SPEC-network.md`: the scope below, turned into a spec with data models, routes, permissions and acceptance criteria.
    - `docs/network/PHASES-network.md`: numbered phases with a checklist for each phase.
-3. After I approve, create the website as a **new sibling repo** (`../founder-network-site`), not inside founderOS. Reuse founderOS's stack and conventions (framework, styling, lint, test setup) so it's familiar, but share no database, auth or environment variables.
-4. Stop for review at these checkpoints only: after the spec, after the website's data model and auth, after the co-founder matching flow works end to end, after the credit-bearing placement flow works end to end, and after each founderOS feature. Carry on through routine page and styling work without stopping. Log every non-trivial decision in `DECISIONS.md` (one in each repo).
+3. After I approve, build the website in this repo. Use a mainstream, simple stack (propose one in the spec, for example Next.js or Vite + React with Supabase) and log the choice in `DECISIONS.md`. Share no database, auth or environment variables with the founderOS app.
+4. Stop for review at these checkpoints only: after the spec, after the website's data model and auth, after the co-founder matching flow works end to end, after the credit-bearing placement flow works end to end, and (in the app repo) after each founderOS feature. Carry on through routine page and styling work without stopping. Log every non-trivial decision in `DECISIONS.md`.
 
-## Part A: Founder Network website (new repo)
+## Part A: Founder Network website (this repo)
 
 ### Pages
 
@@ -161,7 +166,9 @@ The aim: a student who needs credit (a live project, a consultancy module, an in
 - Tests for: posting a role → moderation → application → accept, and for a story being blocked without sign-off.
 - `README.md` with local setup, and a `HANDOFF.md` listing every manual step I must do (create the Supabase project, set up the email provider and domain, DNS, legal pages, DPIA, logo permissions).
 
-## Part B: founderOS network features (this repo, flag-gated)
+## Part B: founderOS network features (founderOS app repo, flag-gated; not built here)
+
+Do not build Part B in this repo. It's here so the website's side of the integration (Network Connect API, profile import, brief import) is designed to match. On the website, every founderOS integration is hidden unless `FOUNDEROS_INTEGRATION_ENABLED=true`.
 
 All behind `features.network.*` flags, **off by default**. founderOS must behave exactly as before when the flags are off. Build against mocks according to `AUTONOMOUS-RUN.md`.
 
@@ -189,6 +196,6 @@ All behind `features.network.*` flags, **off by default**. founderOS must behave
 - An updated `SPEC.md` and `PHASES.md` section that points to the network docs, and new entries in `DECISIONS.md`.
 
 ## What I need back at the end
-1. A summary of what was built, in both repos.
-2. Everything left to do by hand, in order (from both `HANDOFF.md` files).
+1. A summary of what was built.
+2. Everything left to do by hand, in order (from `HANDOFF.md`).
 3. Open questions for me, especially on naming, legal pages and anything you had to assume.

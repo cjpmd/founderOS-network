@@ -1,29 +1,25 @@
-# founderOS
+# Founder Network website
 
-An AI cofounder for early-stage founders and small businesses. Sol does the overnight work (marketing, admin, compliance, simple builds) and the founder approves everything external.
+The website for an inter-university founder network (Dundee, Abertay, St Andrews to start): co-founder matching, credit-bearing student projects and placements, expert sharing across universities, funder events and founder stories.
 
-This repo also holds the brief for the **Founder Network**: an inter-university network (Dundee, Abertay, St Andrews to start) for co-founder matching, credit-bearing student projects, expert sharing, funder events and founder stories. The network website itself lives in a separate repo, `founder-network-site`.
+Working name "Tayside Founder Network". The repo is called `founderOS` for now, but the site is the network's own, not the founderOS product's.
 
 ## Start here
 
 - `CLAUDE.md`: how to work in this repo
 - `AUTONOMOUS-RUN.md`: rules and hard limits for building
-- `docs/network/BRIEF-network.md`: the network brief
+- `docs/network/BRIEF-network.md`: the brief (build Part A here)
 - `DECISIONS.md`: decisions so far
 
 ## Building with Claude Code
 
 ```
-Read docs/network/BRIEF-network.md and follow it.
+Read docs/network/BRIEF-network.md and follow it. Build Part A (the website) in this repo;
+Part B belongs to the founderOS app repo, so don't build it here.
 Start with "Before you write code": read the existing docs, then write
 docs/network/SPEC-network.md and docs/network/PHASES-network.md and stop for my review.
-The website goes in the founder-network-site repo (already created, empty).
-Copy the brief into that repo as docs/BRIEF.md when you set it up.
 ```
 
-## Missing from this repo
+## Not in this repo
 
-These came from earlier work and still need to be added:
-- The existing founderOS app code and prototype (Claude Agent SDK company agent, Lovable build)
-- `SPEC.md`, `PHASES.md`, `SPEC-additions.md`, `PHASES-additions.md` and the design brief ("Option D")
-- The original `AUTONOMOUS-RUN.md` (the version here is a reconstructed summary)
+- The founderOS app (separate repo). Part B of the brief is built there later.
