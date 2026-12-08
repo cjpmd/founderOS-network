@@ -1,13 +1,40 @@
-node_modules/
-dist/
-build/
-.next/
-coverage/
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
+
+# next.js
+/.next/
+/out/
+/build
+/dist
+
+# misc
+.DS_Store
+*.pem
+*.log
+npm-debug.log*
+
+# env files (keep the example)
 .env
 .env.*
 !.env.example
-*.log
-.DS_Store
+
+# hosting
 .vercel
 .netlify
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# supabase local
 supabase/.temp/
+supabase/.branches/

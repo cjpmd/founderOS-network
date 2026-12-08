@@ -1,6 +1,6 @@
 # SPEC: Founder Network website
 
-Status: **draft for review** · Source: `docs/network/BRIEF-network.md` (Part A) · Repo: `cjpmd/founderOS-network`
+Status: **approved 2026-12-08** · Source: `docs/network/BRIEF-network.md` (Part A) · Repo: `cjpmd/founderOS-network`
 
 Working name: **Tayside Founder Network** (stored in `config/site.ts`, so it can change in one place).
 

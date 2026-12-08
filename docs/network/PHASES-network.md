@@ -1,26 +1,26 @@
 # PHASES: Founder Network website
 
-Status: **draft for review** · Follows `SPEC-network.md`. ⏸ marks a review checkpoint where building stops until you approve.
+Status: **in progress** · Follows `SPEC-network.md`. ⏸ marks a review checkpoint where building stops until you approve.
 
 ## Phase 0: Spec and plan ⏸
 - [x] `SPEC-network.md` written
 - [x] `PHASES-network.md` written
-- [ ] **Review: you approve the spec and answer (or accept defaults for) the open questions**
+- [x] **Review: spec approved (2026-12-08); defaults accepted; name to change later**
 
 ## Phase 1: Project skeleton
-- [ ] Next.js + TypeScript + Tailwind app; lint, format, Vitest, Playwright set up
-- [ ] Supabase local setup (`supabase/`), `.env.example`, CI workflow (lint, typecheck, unit, RLS and E2E tests, axe, FCA phrase guard)
-- [ ] `config/site.ts` (name), `config/universities.ts` (domains), feature flag `FOUNDEROS_INTEGRATION_ENABLED=false`
-- [ ] Layout, navigation, footer, design tokens, base components
-- [ ] `MockEmailSender` and `/dev/outbox`
+- [x] Next.js + TypeScript + Tailwind app; lint, Vitest, Playwright set up
+- [x] Supabase local setup (`supabase/`), `.env.example`, CI workflow (lint, typecheck, unit, RLS and E2E tests, axe, FCA phrase guard)
+- [x] `config/site.ts` (name), `config/universities.ts` (domains), feature flag `FOUNDEROS_INTEGRATION_ENABLED=false`
+- [x] Layout, navigation, footer, design tokens, base components
+- [x] Mocked email (database `outbox`) and `/dev/outbox`
 
 ## Phase 2: Data model and auth ⏸
-- [ ] Migrations for every table in spec section 5
-- [ ] RLS policies and RLS tests (spec section 9)
-- [ ] Magic-link sign-in, domain allow-list, 18+ confirmation, graduate route
-- [ ] Role requests and approvals (academic, university admin, expert, funder)
-- [ ] Seed data (fictional)
-- [ ] **Review: data model, RLS tests and sign-in**
+- [x] Migrations for every table in spec section 5
+- [x] RLS policies and RLS tests (spec section 9)
+- [x] Magic-link sign-in, domain allow-list, 18+ confirmation, graduate route
+- [x] Role requests and approvals (academic, university admin, expert, funder)
+- [x] Seed data (fictional)
+- [ ] **Review: data model, RLS tests and sign-in** ← you are here
 
 ## Phase 3: Public site
 - [ ] All public routes with markdown content

@@ -2,6 +2,19 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Phase 1–2 build choices
+- **Stack confirmed:** Next.js 16 (App Router), TypeScript, Tailwind 4, Supabase. Approved by the owner with the spec.
+- **Cache Components turned off** in `next.config.ts`. Almost every members page reads the session, and classic dynamic rendering keeps that simple. Revisit for public pages later if speed needs it.
+- **No Google fonts:** the system font stack avoids a build-time download and third-party requests.
+- **Privacy rules tested against plain Postgres** with a small Supabase shim (`tests/db/supabase-shim.sql`), so tests run in CI without Docker. Followed: simplest reversible option.
+- **RLS enabled but not forced**, so SECURITY DEFINER functions can do checked, privileged work (accepting introductions, approvals).
+- **Emails stay out of readable tables.** Contact details come only from `get_contact_email()`, after an accepted introduction, an accepted application or an approved placement.
+- **Placeholder `.example` email domains** for universities until the real staff and student domains are confirmed (open question Q3).
+- **`founder` is not a stored role**: it's derived from being a venture member, so there's nothing to approve or fall out of date.
+- **No separate `matching_events` table** (in the spec's data model): event registrations already record who's at a matching night.
+- **App emails are queued in the `outbox` table by database functions.** A sender job is a handoff item; the spec's app-level `EmailSender` wrapper will come with it.
+- **Network name kept in config** (`src/config/site.ts`): the owner plans to rename it.
+
 ## 2026-12-08 · This repo is the website; the founderOS app is elsewhere
 - **Why:** set by the owner. `cjpmd/founderOS` holds the Founder Network website (Part A of the brief). Part B (founderOS network features) is built in the founderOS app repo.
 - **Note:** the repo name doesn't set the site's branding. The site uses the network's own name, and founderOS integration stays hidden behind `FOUNDEROS_INTEGRATION_ENABLED`.
