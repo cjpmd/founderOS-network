@@ -2,6 +2,13 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Renamed to fndr, and the Grove look
+- **The site is now called fndr, with "Tayside Founder Network" as its subtitle,** at the owner's request. Both live in `src/config/site.ts` (`name`, `subtitle`), so the name can change again in one place. The wordmark is set in type for now; a proper logo can replace it later.
+- **New default look, Grove,** modelled on the owner's reference (Sequoia Capital's website): warm paper background, a quiet serif for headlines (Newsreader), monospaced capitals for navigation and labels (IBM Plex Mono), hairline rules, square corners and flat blocks of green, amber, blue and black. Fonts are open-licence and self-hosted. Estuary, Valley and Launch stay available in the demo switcher.
+- **The home page opens like the reference:** one centred statement, then six large tiles (next event, roles, projects for credit, experts, Resource Map, stories) before the detailed sections. Alternative considered: restyling the old two-column hero, which kept too much on the first screen.
+- **Small screens get a Menu button** (a disclosure that works without JavaScript) instead of a wrapped list of links.
+- Light text colours hard-coded for the old dark blue were replaced with translucent white, so text on the new greens keeps WCAG AA contrast.
+
 ## 2026-12-08 · Experts showcase, CfE contact form and resource links
 - **Named experts are now shown, at the owner's request** (this replaces the earlier "named mentors aren't published" entry). Only people whose role is on a university's own public page are listed, with a short summary in our words and a link to the source. No photos: we don't copy people's photos from university websites without their permission, so each card shows initials until the person sends one. Consent checks are in HANDOFF 9c. Alternative considered: hotlinking university profile photos, rejected for consent and copyright reasons.
 - **Abertay and St Andrews don't list Entrepreneurs in Residence publicly,** so the showcase shows their enterprise teams instead (Bell Street Ventures and St Andrews Innovation's Director of Enterprise).

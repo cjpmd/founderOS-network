@@ -75,7 +75,7 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
               <DateBlock iso={featured.starts_at} size="lg" />
               <h2 className="font-display text-3xl sm:text-4xl group-hover:underline group-hover:underline-offset-4">{featured.title}</h2>
             </div>
-            <p className="text-[#cfdade]">{timeRange(featured)}, {featured.venue}. {audienceText(featured.audiences)}.</p>
+            <p className="text-white/90">{timeRange(featured)}, {featured.venue}. {audienceText(featured.audiences)}.</p>
           </div>
         </Link>
       ) : null}

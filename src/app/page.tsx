@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DateBlock } from "@/components/events/date-block";
 import { EventRow } from "@/components/events/event-row";
 import { Photo } from "@/components/photo";
+import { Tile } from "@/components/tile";
 import { ButtonLink, Container } from "@/components/ui";
 import { eventPhoto, photos } from "@/config/photos";
 import { cfe, site } from "@/config/site";
@@ -40,34 +41,57 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero: the promise on the left, the next thing to come to on the right. */}
-      <section className="-mt-10 border-b-2 border-ink">
-        <Container wide className="grid gap-10 py-12 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:py-16">
-          <div className="hero-rise">
-            <h1 className="font-display text-[clamp(2.75rem,7vw,5.25rem)]">Start something in Tayside.</h1>
-            <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink/85">
-              Find a co-founder, get real work done by students for credit, and reach the expert you need, across the
-              University of Dundee, Abertay University and the University of St Andrews.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/join">Join the network</ButtonLink>
-              <ButtonLink href="/events" variant="secondary">See what&apos;s on</ButtonLink>
-            </div>
+      {/* Hero: one plain promise, then the front door as tiles. */}
+      <section aria-labelledby="hero-h" className="pb-16">
+        <Container wide className="py-20 text-center sm:py-28">
+          <h1 id="hero-h" className="font-display hero-rise mx-auto max-w-5xl text-[clamp(2.4rem,5.4vw,4.25rem)]">
+            We help Tayside&apos;s founders find their people and build what&apos;s next.
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted">
+            Co-founders, students working for credit and expert help, across the University of Dundee, Abertay
+            University and the University of St Andrews.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <ButtonLink href="/join">Join {site.name}</ButtonLink>
+            <ButtonLink href="/start" variant="secondary">Start here</ButtonLink>
           </div>
-          <div className="relative mb-8 lg:mb-0">
-            <Photo photo={photos.discovery} priority sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] rounded-lg" />
+        </Container>
+        <Container wide>
+          <div className="grid gap-x-6 gap-y-8 border-x border-rule px-3 sm:px-5 md:grid-cols-2">
             {next ? (
-              <Link
+              <Tile
                 href={`/events/${next.id}`}
-                className="absolute -bottom-6 left-4 right-4 flex items-center gap-4 rounded-lg border-2 border-ink bg-canvas p-3 shadow-[6px_6px_0_0_var(--color-ink)] hover:bg-surface sm:left-6 sm:right-auto sm:max-w-sm"
-              >
-                <DateBlock iso={next.starts_at} size="sm" />
-                <span>
-                  <span className="block text-sm font-semibold text-accent">Next up: {kindLabel(next)}</span>
-                  <span className="font-wide block leading-snug">{next.title}</span>
-                </span>
-              </Link>
-            ) : null}
+                label={`Next up: ${kindLabel(next)}`}
+                title={next.title}
+                byline={`${new Date(next.starts_at).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" })}, ${next.venue}`}
+                photo={eventPhoto(next.type, next.image_key)}
+              />
+            ) : (
+              <Tile href="/events" label="What's on" title="Masterclasses, competitions and founder breakfasts" photo={photos.audience} />
+            )}
+            <Tile
+              href="/co-founders"
+              label="Co-founders and roles"
+              title="Ventures are hiring"
+              byline={roles.length ? `${roles.length} open roles, from co-founders to paid internships` : "Co-founders, first hires and paid internships"}
+              tone="accent"
+            />
+            <Tile
+              href="/projects"
+              label="Projects for credit"
+              title="Real work for students, real credit for it"
+              byline={briefs.length ? `${briefs.length} live briefs from ventures across the network` : "Briefs and placements matched to modules"}
+              tone="jute"
+            />
+            <Tile
+              href="/experts"
+              label="Experts"
+              title="Entrepreneurs in Residence and Professors in Practice"
+              byline="Practical help with one specific problem"
+              photo={photos.whiteboard}
+            />
+            <Tile href="/resources" label="Resource Map" title="Grants, credits and partners you can claim" byline="Every programme linked to its own site" tone="ink" />
+            <Tile href="/stories" label="Founder stories" title="Behind the scenes with founders from the network" byline="Short films and write-ups" tone="sky" />
           </div>
         </Container>
       </section>
@@ -104,7 +128,7 @@ export default async function Home() {
                   <div>
                     <p className="text-sm font-semibold text-jute">{kindLabel(featured)}</p>
                     <h3 className="font-display mt-1 text-3xl group-hover:underline group-hover:underline-offset-4">{featured.title}</h3>
-                    <p className="mt-2 text-[#cfdade]">{timeRange(featured)}, {featured.venue}. {audienceText(featured.audiences)}.</p>
+                    <p className="mt-2 text-white/90">{timeRange(featured)}, {featured.venue}. {audienceText(featured.audiences)}.</p>
                   </div>
                 </div>
               </Link>
@@ -187,12 +211,12 @@ export default async function Home() {
                 <li key={title} className="bg-accent p-5">
                   <p className="font-display text-3xl text-jute">{i + 1}</p>
                   <h3 className="font-wide mt-2 text-xl">{title}</h3>
-                  <p className="text-sm text-[#cfe3e7]">{pillar}</p>
+                  <p className="text-sm text-white/90">{pillar}</p>
                   <p className="mt-2 text-sm text-[#e6f1f3]">{body}</p>
                 </li>
               ))}
             </ol>
-            <p className="text-sm text-[#cfe3e7]">
+            <p className="text-sm text-white/90">
               Pillars 3 and 4 are still being shaped with the Portfolio of Innovation.{" "}
               <Link href="/programmes" className="font-semibold text-white underline underline-offset-4">The four pillars in detail</Link>
             </p>
@@ -271,13 +295,13 @@ export default async function Home() {
             <p className="font-display max-w-3xl text-4xl sm:text-5xl">Dundee is a city of ideas. Let&apos;s turn them into lasting businesses.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/join" className="inline-flex min-h-11 items-center rounded-full bg-jute px-5 font-semibold text-on-jute hover:bg-white">
-                Join the network
+                Join {site.name}
               </Link>
               <Link href="/events" className="inline-flex min-h-11 items-center rounded-full border-2 border-white px-5 font-semibold hover:bg-white hover:text-on-jute">
                 See what&apos;s on
               </Link>
             </div>
-            <p className="mt-6 text-sm text-[#cfdade]">{site.name} is a partnership of universities, practitioners and funders.</p>
+            <p className="mt-6 text-sm text-white/90">{site.name} is a partnership of universities, practitioners and funders.</p>
           </Container>
         </div>
       </section>

@@ -21,29 +21,51 @@ export function PreviewBanner({ look }: { look: Look }) {
   );
 }
 
+/** The fndr wordmark with the network's full name underneath. */
+export function Wordmark({ inverse = false }: { inverse?: boolean }) {
+  return (
+    <span className="inline-flex flex-col gap-1.5">
+      <span className={`wordmark text-[2.4rem] ${inverse ? "text-white" : ""}`}>{site.name}</span>
+      <span className={`wordmark-sub ${inverse ? "!text-white/80" : ""}`}>{site.subtitle}</span>
+    </span>
+  );
+}
+
+function NavList({ stacked = false }: { stacked?: boolean }) {
+  return (
+    <ul className={stacked ? "flex flex-col" : "flex flex-wrap items-center gap-x-6 gap-y-1"}>
+      {nav.map((item) => (
+        <li key={item.href} className={stacked ? "border-b border-line" : ""}>
+          <Link href={item.href} className={`label inline-block text-ink/85 hover:text-ink hover:underline hover:underline-offset-4 ${stacked ? "w-full py-3" : "py-2"}`}>
+            {item.label}
+          </Link>
+        </li>
+      ))}
+      <li className={stacked ? "pt-4" : ""}>
+        <Link href="/app" className="label inline-block rounded-full border-2 border-ink px-4 py-1.5 text-ink hover:bg-ink hover:text-canvas">
+          Members
+        </Link>
+      </li>
+    </ul>
+  );
+}
+
 export function SiteHeader() {
   return (
-    <header className="border-b-2 border-ink bg-canvas">
-      <Container wide className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
-        <Link href="/" className="font-display text-xl leading-none sm:text-2xl">
-          {site.name}
+    <header className="relative bg-canvas">
+      <Container wide className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b-2 border-ink py-5">
+        <Link href="/" aria-label={`${site.name}, ${site.subtitle}: home`}>
+          <Wordmark />
         </Link>
-        <nav aria-label="Main" className="w-full lg:w-auto">
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.95rem]">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="inline-block py-2 font-medium text-ink/80 hover:text-ink hover:underline hover:underline-offset-4">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/app" className="inline-block rounded-full bg-ink px-4 py-2 font-semibold text-canvas hover:bg-accent">
-                Members
-              </Link>
-            </li>
-          </ul>
+        <nav aria-label="Main" className="hidden lg:block">
+          <NavList />
         </nav>
+        <details className="site-menu lg:hidden">
+          <summary className="label inline-flex min-h-11 items-center rounded-full border-2 border-ink px-4">Menu</summary>
+          <nav aria-label="Main menu" className="absolute inset-x-0 z-40 mt-4 border-b border-rule bg-canvas px-5 pb-6 pt-2 shadow-sm">
+            <NavList stacked />
+          </nav>
+        </details>
       </Container>
     </header>
   );
@@ -60,7 +82,7 @@ export function SiteFooter() {
     <footer className="bg-estuary text-[#d7e1e4]">
       <Container wide className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
-          <p className="font-display text-2xl text-white">{site.name}</p>
+          <Wordmark inverse />
           <p className="mt-3 max-w-sm">
             Founders, students, experts and funders across the University of Dundee, Abertay University and the
             University of St Andrews. We don&apos;t list ventures seeking investment.
@@ -71,7 +93,7 @@ export function SiteFooter() {
         </div>
         {footerLinks.map(([heading, links]) => (
           <nav key={heading} aria-label={heading}>
-            <h2 className="font-wide text-sm text-white">{heading}</h2>
+            <h2 className="label text-sm text-white">{heading}</h2>
             <ul className="mt-3 space-y-2">
               {links.map(([href, label]) => (
                 <li key={href}><Link className="hover:text-white hover:underline" href={href}>{label}</Link></li>

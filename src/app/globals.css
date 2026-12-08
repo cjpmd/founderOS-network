@@ -22,6 +22,9 @@
   --color-warn: #8a4b08;
   --color-warn-soft: #fbf0e1;
   --color-danger: #b3261e;
+  --color-rule: #dce5e7;
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
@@ -48,6 +51,23 @@ body {
   font-stretch: 112%;
   font-weight: 650;
   letter-spacing: -0.005em;
+}
+/* Small labels: nav links, tags on tiles, footer headings. Each look styles them. */
+.label {
+  font-weight: 600;
+}
+/* The fndr wordmark and the network's full name under it. */
+.wordmark {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+.wordmark-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
 }
 .tabular {
   font-variant-numeric: tabular-nums;
@@ -233,4 +253,86 @@ body {
 }
 [data-look="launch"] .rounded-lg {
   border-radius: 14px;
+}
+
+/*
+ * Grove: warm paper, quiet serif headlines, monospaced labels, hairline rules
+ * and flat blocks of colour. The default look.
+ */
+[data-look="grove"] {
+  --color-canvas: #fbf7f0;
+  --color-surface: #fffdf9;
+  --color-ink: #111111;
+  --color-muted: #55534e;
+  --color-line: #e2ddd3;
+  --color-rule: #aeada9;
+  --color-mist: #efe9dd;
+  --color-accent: #007354;
+  --color-accent-soft: #e3efe8;
+  --color-jute: #f5b13d;
+  --color-jute-soft: #fbedd0;
+  --color-on-jute: #111111;
+  --color-estuary: #004d38;
+}
+[data-look="grove"] .font-display {
+  font-family: var(--font-serif);
+  font-stretch: 100%;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+[data-look="grove"] .font-wide {
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+[data-look="grove"] .prose h2 {
+  font-family: var(--font-serif);
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: 1.85rem;
+}
+[data-look="grove"] .label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+[data-look="grove"] .wordmark {
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+[data-look="grove"] .wordmark-sub {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* Hairlines instead of heavy rules. */
+[data-look="grove"] .border-b-2,
+[data-look="grove"] .border-t-2,
+[data-look="grove"] .border-y-2 {
+  border-color: var(--color-rule);
+}
+[data-look="grove"] .border-b-2 { border-bottom-width: 1px; }
+[data-look="grove"] .border-t-2 { border-top-width: 1px; }
+[data-look="grove"] .border-y-2 { border-top-width: 1px; border-bottom-width: 1px; }
+[data-look="grove"] .rounded-lg,
+[data-look="grove"] .rounded-md {
+  border-radius: 0;
+}
+[data-look="grove"] [class*="shadow-["] {
+  box-shadow: none;
+}
+
+/* The small-screen menu: a disclosure, so it works without JavaScript. */
+.site-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.site-menu > summary::-webkit-details-marker {
+  display: none;
 }

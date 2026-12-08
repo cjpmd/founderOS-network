@@ -29,7 +29,7 @@ Everything that has to be done by people before the site goes live. Claude didn'
 9c. **Experts showcase.** `/experts` now lists Entrepreneurs in Residence and Professors in Practice from the universities' own public pages (`src/config/experts.ts`), with initials instead of photos. Before launch, email each person to confirm they're happy to be listed and that the summary is right, and ask whether they'd like to send a photo (save it under `public/experts/` and set `photo`). Remove anyone who says no. Check whether Kenny Fraser's 2021 Royal Society placement is still running, add David Heath (named in the July proposal) once there's a public role to link to, and add Abertay and St Andrews EiRs if they appoint any.
 9f. **CfE contact form.** "Contact the CfE" buttons go to the Microsoft Form in `cfe.contactFormUrl`. If the form is replaced, change it there.
 9d. **Proposed items.** Once the CfE decides on the operating-model ideas marked "Proposed", remove the markers from what's adopted and delete what isn't (search for `proposed` in `content/` and `src/`).
-9e. **Look.** Choose Estuary, Valley or Launch and set `SITE_LOOK` on the live site.
+9e. **Look and name.** Grove is now the default; set `SITE_LOOK` only to choose another. Before launch, check "fndr" is clear to use (Companies House, a trade mark search and a domain), and commission a logo to replace the typed wordmark if wanted.
 9b. **Photos.** The site uses credited Unsplash stock photos (`src/config/photos.ts`). Replace them with the network's own photos of real events and founders, with consent, as soon as there are some.
 
 ## B. Accounts and services

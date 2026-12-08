@@ -106,7 +106,7 @@ export default async function Impact() {
 
       <section aria-labelledby="road-h" className="mt-16 rounded-lg bg-estuary p-6 text-white sm:p-10">
         <h2 id="road-h" className="font-display text-3xl sm:text-4xl">Building Tayside&apos;s Y Combinator <Proposed /></h2>
-        <p className="mt-3 max-w-3xl text-[#cfdade]">
+        <p className="mt-3 max-w-3xl text-white/90">
           Y Combinator started in 2005 with eight companies in one batch, funded by its founders. Within five years it
           had produced Dropbox, Airbnb and Stripe. The question isn&apos;t whether Tayside can build something like it,
           but what it takes to get there.
@@ -121,7 +121,7 @@ export default async function Impact() {
             </li>
           ))}
         </ol>
-        <p className="mt-8 text-[#cfdade]">
+        <p className="mt-8 text-white/90">
           Success at phase 5: 200 or more ventures supported, 500 or more jobs in Tayside, three universities under one
           brand, and &ldquo;Tay-backed&rdquo; as a signal people recognise.
         </p>

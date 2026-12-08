@@ -3,8 +3,10 @@
  * so renaming the network is a one-line change.
  */
 export const site = {
-  name: "Tayside Founder Network",
-  shortName: "TFN",
+  name: "fndr",
+  /** Shown under the wordmark and in page titles. */
+  subtitle: "Tayside Founder Network",
+  shortName: "fndr",
   tagline: "Find co-founders, real projects and the right expert, across Tayside's universities.",
   contactEmail: "hello@network.example",
   /** Mirrors FOUNDEROS_INTEGRATION_ENABLED. Off by default. */

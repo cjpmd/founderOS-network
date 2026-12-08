@@ -4,10 +4,12 @@ import { defaultLook, isLook, looksSwitchable } from "@/config/looks";
 import { PreviewBanner, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { site } from "@/config/site";
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: site.name, template: `%s · ${site.name}` },
+  title: { default: `${site.name} · ${site.subtitle}`, template: `%s · ${site.name}` },
   description: site.tagline,
 };
 
