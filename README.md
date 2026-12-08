@@ -4,7 +4,7 @@ The website for an inter-university founder network (Dundee, Abertay, St Andrews
 
 Working name "Tayside Founder Network", set in `src/config/site.ts`. The site uses the network's own name and branding, not the founderOS product's.
 
-**Status:** Phases 1–7 built (skeleton, data model, privacy rules, sign-in, approvals, public pages, profiles, co-founder matching, trial sprints, roles board, moderation, credit-bearing projects and placements, expert skills exchange, event management, founder stories, funder interest, support referrals, admin console, figures, data export, account deletion and inactivity clean-up). See `docs/network/PHASES-network.md`.
+**Status:** all eight phases built and tested; ready for the launch checklist in `HANDOFF.md`. See `docs/network/PHASES-network.md` for what's in each phase and how the spec's acceptance criteria are met.
 
 ## Start here
 
@@ -12,7 +12,9 @@ Working name "Tayside Founder Network", set in `src/config/site.ts`. The site us
 - `docs/network/SPEC-network.md`: what's being built
 - `docs/network/PHASES-network.md`: build plan and progress
 - `DECISIONS.md`: decisions so far
-- `HANDOFF.md`: everything that needs doing by hand before launch
+- `HANDOFF.md`: the launch checklist (everything that needs doing by hand)
+- `docs/network/data-map.md`, `dpia-outline.md`: data protection
+- `docs/network/performance.md`: page speed results
 
 ## Stack
 
@@ -32,12 +34,12 @@ npm run dev                   # http://localhost:3000
 
 - Sign-in links go to the local mail viewer at http://127.0.0.1:54324, not to real inboxes.
 - Demo accounts use the reserved `.example` domains, for example `ailsa.example@dundee.example` is the network admin. To sign in as a demo user, request a link for their address on `/join` and open it in the mail viewer.
-- Emails the app itself would send (introductions, approvals) appear at `/dev/outbox` when you're signed in as an admin.
+- Emails the app itself would send (introductions, approvals) appear at `/dev/outbox` when you're signed in as an admin. Nothing is delivered unless `EMAIL_PROVIDER` is set; see HANDOFF section B.
 
 ## Tests
 
 ```bash
-npm run test:unit    # pure logic (eligibility rules)
+npm run test:unit    # pure logic (eligibility, matching, figures, email)
 npm run test:db      # privacy rules and seed data against plain Postgres
 npm run test:e2e     # pages, forms and accessibility (builds and starts the app)
 npm run guard:fca    # fails if any copy reads as an invitation to invest
@@ -47,6 +49,8 @@ npm run lint && npm run typecheck
 The database tests need a Postgres 15+ server. They use `DATABASE_URL` (default `postgres://postgres:postgres@localhost:5432/postgres`) and create and drop a throwaway database per test file. They don't need Docker or Supabase: `tests/db/supabase-shim.sql` stands in for the few Supabase pieces the migrations use.
 
 For end-to-end tests, run `npm run build` first. If Playwright's own browser isn't installed, point it at Chrome: `CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`.
+
+Page speed: `npm run build && npm start`, then `node scripts/perf-check.mjs`.
 
 ## Changing the demo data
 

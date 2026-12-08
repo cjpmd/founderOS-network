@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 const publicPages = [
   "/", "/join", "/how-it-works", "/co-founders", "/projects", "/academics", "/experts", "/events",
   "/stories", "/founders", "/universities", "/funders", "/about", "/privacy", "/accessibility", "/terms",
-  "/co-founder-agreements",
+  "/co-founder-agreements", "/account-deleted",
 ];
 
 for (const path of publicPages) {
@@ -16,7 +16,32 @@ for (const path of publicPages) {
     const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
     expect(serious, JSON.stringify(serious.map((v) => [v.id, v.nodes.map((n) => n.target)]), null, 2)).toEqual([]);
   });
+
+  test(`${path} fits a phone screen and keeps to the security policy`, async ({ page }) => {
+    const problems: string[] = [];
+    page.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
+    page.on("pageerror", (e) => problems.push(e.message));
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(path, { waitUntil: "networkidle" });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, "page scrolls sideways").toBeLessThanOrEqual(0);
+    expect(problems.filter((t) => /Content Security Policy|Refused to/.test(t))).toEqual([]);
+  });
 }
+
+test("responses carry security headers", async ({ request }) => {
+  const res = await request.get("/");
+  const h = res.headers();
+  expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(h["x-content-type-options"]).toBe("nosniff");
+  expect(h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(h["x-powered-by"]).toBeUndefined();
+});
+
+test("the email job refuses calls without the secret", async ({ request }) => {
+  const res = await request.post("/api/cron/outbox", { headers: { authorization: "Bearer wrong" } });
+  expect(res.status()).toBe(404);
+});
 
 test("join form explains why a personal email won't work for students", async ({ page }) => {
   await page.goto("/join");

@@ -2,6 +2,13 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Phase 8 build choices (hardening and handoff)
+- **Email delivery runs from the outbox.** The database queues every email. A scheduled call to `/api/cron/outbox` claims a batch, sends it through an `EmailSender` and records the result. Failures are retried up to five times. Claims expire after 10 minutes, so a crash loses nothing, and two runs never send the same email. Resend is built in, with an idempotency key per email. The mock is the default, so nothing is sent until someone sets `EMAIL_PROVIDER`. Alternative considered: a Supabase Edge Function, which can't be tested in this build environment.
+- **The email job uses the Supabase secret key, on the server only** (`src/lib/supabase/service.ts`, imported only by the cron route). Only that role can claim or mark emails. The route answers 404 without the right `CRON_SECRET`, compared in constant time.
+- **The content security policy allows inline scripts** because Next.js needs them without per-request nonces, and nonces would make every page dynamic. The site renders no user-written HTML except markdown from the repo's own `content/` folder. Story bodies are written by admins. Everything else is locked down: same-origin only, YouTube no-cookie frames, no framing of this site.
+- **The performance check is a script, not a CI gate.** Timings vary too much between machines to fail a build on. Results are in `docs/network/performance.md`.
+- **Signed-in journeys are proven at database level, not in the browser.** There's no Docker here to run Supabase. The spec's end-to-end journeys run against the real migrations as each user, and browser versions are a handoff item once a staging Supabase exists.
+
 ## 2026-12-08 · Phase 7 build choices (admin, figures, privacy tools)
 - **Small numbers are hidden in the database**, not on the page: any count or total from 1 to 4 comes back as "fewer than 5", and rates and averages need at least 5 behind them. So the CSV and any future screen can't leak them. University contacts can ask only for their own university's figures. Zero is shown.
 - **Account deletion happens straight away**, after typing "delete my account". The spec allows up to 30 days. Immediate deletion is simpler to explain and to prove. Alternative considered: a 14-day grace period with cancel, which adds a state to every query.

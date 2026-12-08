@@ -1,68 +1,83 @@
-# HANDOFF: things to do by hand before launch
+# HANDOFF: launch checklist
 
-Claude doesn't do any of these (no real keys, emails or deployments). They're listed in the order you'll need them. This list grows as later phases are built.
+Everything that has to be done by people before the site goes live. Claude didn't do any of it: building this repo involved no real keys, no emails and no deployments. Work through it in order: each section depends on the ones before.
 
-## Before anyone real signs in
+## A. Decisions and permissions (start now; these take longest)
 
-1. **Confirm the email domains** for each university (staff and student). Update both:
-   - `src/config/universities.ts`
-   - the `universities` rows in the hosted database (and `scripts/generate-seed.mjs` if you want local demo data to match).
-   The repo uses `.example` placeholders so nothing real can be emailed during development.
-2. **Create the hosted Supabase project** (EU/London region). Then:
-   - `npx supabase link --project-ref <ref>` and `npx supabase db push` to apply the migrations. **Don't load `seed.sql` into the hosted database**: it's demo data.
-   - Auth → URL configuration: set the site URL and add `https://<your-domain>/auth/confirm` as a redirect URL.
-   - Auth → Email: set up custom SMTP (for example Resend) on the network's own domain, with SPF, DKIM and DMARC, and edit the magic-link email template.
-3. **Create the first network admin.** Sign in once on the live site, then in the Supabase SQL editor:
-   ```sql
-   insert into public.user_roles (user_id, role, status, approved_at)
-   select id, 'admin', 'approved', now() from auth.users where email = '<your email>';
-   ```
-   After that, approve university contacts and everyone else in the app at `/app/approvals`.
-4. **Environment variables** on the host: see `.env.example`. Keep `FOUNDEROS_INTEGRATION_ENABLED=false`.
+1. **Network name.** Change `name` and `shortName` in `src/config/site.ts`. That's the only place it lives. Also check `content/pages/*.md` for the name in body text: `grep -ri "tayside founder" content`.
+2. **Email domains** for each university (staff and student), confirmed by each university's IT team. Update:
+   - `src/config/universities.ts`;
+   - the `universities` rows in the hosted database;
+   - `scripts/generate-seed.mjs`, if you want the demo data to match.
+   The repo uses `.example` placeholders, so nothing real can be emailed during development.
+3. **Data protection.** Complete `docs/network/dpia-outline.md` with the data protection officer. Settle the `TODO-LEGAL` items in `docs/network/data-map.md`:
+   - the controller arrangement between the universities;
+   - how long to keep placements, guest registrations, funder interest, sent emails and the audit log.
+4. **Legal pages:** privacy notice, terms and accessibility statement (`content/pages/privacy.md`, `terms.md`, `accessibility.md`, marked `TODO-LEGAL`).
+5. **Placement wording:**
+   - the learning agreement (`agreement_body` in `supabase/migrations/20261208120000_placements.sql`), the unpaid-work and minimum-wage notice, and the IP default, all `TODO-LEGAL`;
+   - confirm with each university that the on-site checks (insurance, health and safety, risk assessment) match its placement policy.
+6. **Badges.** Agree with each university how badges are issued. The site exports Open Badges 2.0 JSON for the university's own tool (Credly or Canvas Credentials). If the network ever issues badges itself, it first needs a public verification page at `/credentials/<id>`.
+7. **Logos.** Get permission from each university before turning on `SHOW_PARTNER_LOGOS`.
+8. **Governance copy.** Add a conflict-of-interest statement to the About page (who runs the network, and any other interests, including founderOS).
+9. **Partners.**
+   - Agree the support routes with the Centre for Entrepreneurship, the Legal Collaborative and Business Gateway (`src/app/admin/support/page.tsx`).
+   - Agree the expert code of conduct and conflict-of-interest wording (`src/app/app/expert/expert-form.tsx`).
+10. **FCA check.** Have someone who knows financial promotion rules read the funders page and the event copy. The build blocks obvious phrases (`npm run guard:fca`), but it isn't legal advice.
 
-## Legal and governance
+## B. Accounts and services
 
-5. Privacy notice, terms and accessibility statement (pages marked `TODO-LEGAL`).
-6. A DPIA before launch (outline arrives in Phase 7).
-7. Permission from each university before showing its logo (`SHOW_PARTNER_LOGOS`).
-8. Conflict-of-interest declaration on the About page (who runs the network and their other interests).
+11. **Domain and DNS.** Register the network's domain. The site and the email sender should share it, for example `network.example` and `hello@network.example`.
+12. **Supabase.** Create the project in the London (eu-west-2) region on a paid plan with backups (the free plan pauses after a week of inactivity). Then:
+    - `npx supabase link --project-ref <ref>`, then `npx supabase db push` to apply the migrations. **Don't load `supabase/seed.sql` into the hosted database**: it's demo data.
+    - Auth → URL configuration: set the site URL, and add `https://<domain>/auth/confirm` as a redirect URL.
+    - Auth → Email: custom SMTP through your email provider, and edit the magic-link template to use the network's name.
+    - Auth → Rate limits: check the defaults for sign-in emails.
+13. **Email provider** (the code supports Resend; any provider can be added behind `EmailSender` in `src/lib/email/sender.ts`):
+    - Verify the domain with SPF, DKIM and DMARC records.
+    - Create an API key limited to sending.
+    - Set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` and `EMAIL_FROM` (for example `Tayside Founder Network <hello@network.example>`).
+14. **Hosting** (Netlify or Vercel):
+    - Connect the repo. The build command is `npm run build`.
+    - Set the environment variables from `.env.example`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `SUPABASE_SECRET_KEY` (server-only), `CRON_SECRET` (at least 32 random characters: `openssl rand -hex 32`), and the email variables.
+    - Keep `FOUNDEROS_INTEGRATION_ENABLED=false` and `SHOW_PARTNER_LOGOS=false`.
+    - Add the domain and turn on HTTPS. The site sends HSTS, so serve it only over HTTPS.
+15. **Rate limiting.** The funder interest form and the sign-in form are public. Turn on the host's rate limiting or firewall rules for `POST` requests to `/funders` and `/join`. If spam appears, add a CAPTCHA that respects privacy and accessibility.
 
-## Hosting
+## C. Scheduled jobs
 
-9. Netlify (preferred) or Vercel: connect the repo, set the environment variables, add the domain. The build command is `npm run build`.
+Turn these on in Supabase (Database → Cron, using `pg_cron`) once the site is live. Job 20 calls the site; the others run in the database.
 
-## Scheduled jobs
+16. Daily: `select public.expire_intro_requests();` expires introduction requests unanswered after 21 days.
+17. Daily: `select public.flag_overdue_checkins();` flags placements with overdue check-ins.
+18. Hourly: `select public.send_event_reminders();` queues reminders the day before each event.
+19. Daily, **only after the privacy notice is live**: `select public.process_inactive_accounts();` warns and then deletes accounts inactive for 12 months. Dry run first: `select count(*) from public.profiles where last_active_at < now() - interval '12 months';`.
+20. Every 5 minutes: send the outbox. Make a `POST` to `https://<domain>/api/cron/outbox` with the header `Authorization: Bearer <CRON_SECRET>`. Use your host's scheduler (Netlify scheduled functions or Vercel cron), or Supabase `pg_cron` with `pg_net`. Until `EMAIL_PROVIDER` is set, emails are marked sent by a mock and nothing is delivered. Check for failures with `select * from public.outbox where status = 'failed';`.
 
-11. Run `select public.expire_intro_requests();` daily (Supabase cron) to expire unanswered introduction requests after 21 days.
+## D. First people in
 
-13. Run `select public.flag_overdue_checkins();` daily to flag placements with overdue check-ins.
-17. Run `select public.send_event_reminders();` hourly (or at least daily) to email reminders the day before each event.
-21. Run `select public.process_inactive_accounts();` daily to warn and then delete accounts inactive for 12 months. Turn this on only after the privacy notice is live, and after a dry run: count who would be affected with `select count(*) from public.profiles where last_active_at < now() - interval '12 months';`.
+21. **First network admin.** Sign in once on the live site, then in the Supabase SQL editor:
+    ```sql
+    insert into public.user_roles (user_id, role, status, approved_at)
+    select id, 'admin', 'approved', now() from auth.users where email = '<your email>';
+    ```
+    Add a second admin the same way, so the network never depends on one person. After that, approve university contacts and everyone else in the app at `/app/approvals`.
+22. **Real modules and events.** Module leaders register their modules. The network team adds the first events in `/admin/events`.
+23. **Deletion requests by email.** An admin runs `select public.delete_user_account('<user id>', 'request by email');` in the SQL editor. Find the ID on the Members admin page or in `auth.users`.
 
-## Credentials
+## E. Testing before launch
 
-14. Agree with each university how badges are issued. The site exports Open Badges 2.0 JSON for the university's own tool (Credly or Canvas Credentials) to issue. If the network ever issues badges itself, it needs a public verification page at `/credentials/<id>` first (the export already points there).
-
-## Placements: legal and university processes
-
-15. Learning agreement wording (`agreement_body` in the placements migration), the unpaid-work and minimum-wage notice, and the IP default: all `TODO-LEGAL`.
-16. Confirm the on-site placement checks (insurance, health and safety, risk assessment) match each university's placement policy.
-
-## Testing with real sign-in
-
-12. With Supabase running locally, click through: sign in as a demo student, edit your profile, request an introduction, accept it as the other demo user (check `/dev/outbox`), post a role as a founder, approve it as the admin, apply and accept. Then the placement journey: register a module as the demo module leader, post a brief as a founder, approve it as the admin, add the module as a student, confirm them, approve the match, apply, approve, accept the agreement as all three, check in, give feedback, complete, claim and download the credential, and download the university register. Add Playwright tests for these once a CI Supabase is available.
-
-## App emails
-
-10. The app currently writes its own emails (introductions, approvals) to the `outbox` table instead of sending them. Before launch, a small job or Supabase Edge Function needs to send outbox rows through the email provider. This is planned for Phase 8.
-
-## Experts, funders and support
-
-18. Agree the support routes with the Centre for Entrepreneurship, the Legal Collaborative and Business Gateway (who receives referrals, and how). The list is in `src/app/admin/support/page.tsx`.
-19. The funder interest form is public. Before launch, add rate limiting (for example in the hosting platform or a Supabase Edge Function) and, if spam appears, a CAPTCHA that respects privacy and accessibility.
-20. Agree the expert code of conduct and conflict-of-interest wording with the CfE (`src/app/app/expert/expert-form.tsx`).
-
-## Data protection
-
-22. Complete `docs/network/dpia-outline.md` with the data protection officer, and settle the `TODO-LEGAL` items in `docs/network/data-map.md`: the controller arrangement, and retention for placements, guests, funder interest, the outbox and the audit log.
-23. If someone asks by email to be deleted, an admin runs `select public.delete_user_account('<user id>', 'request by email');` in the Supabase SQL editor. Find the ID on the Members admin page or in `auth.users`.
+24. **Click through with real sign-in** on a staging copy (a second Supabase project plus a preview deploy), because these screens can't be browser-tested in the build environment:
+    1. Sign up as a student and edit your profile.
+    2. Request an introduction, and accept it as the other person.
+    3. Post a role, approve it as admin, apply, and accept the application.
+    4. Register a module as a module leader, post a brief as a founder, approve it as admin, and add the module as a student. Then: confirm the student, approve the match, apply, approve the application, and accept the agreement as all three people.
+    5. Check in, give feedback, complete the placement, claim the credential, and download the register and figures.
+    6. Apply as an expert, approve, assign, and log hours.
+    7. Create an event, register, cancel, and see the waiting list move up.
+    8. Draft a story, ask for sign-off, sign it off, and publish.
+    9. Download your data, then delete the account.
+    Check that each email arrives.
+25. Once a staging Supabase exists, add Playwright tests for those journeys (spec section 15). Today they're covered by database-level tests in `tests/db/`.
+26. An accessibility check of the signed-in screens with a screen reader and keyboard only. The automated axe checks cover the public pages.
+27. Run `node scripts/perf-check.mjs https://<domain>` after launch and compare with `docs/network/performance.md`.

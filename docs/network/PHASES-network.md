@@ -60,15 +60,32 @@ Status: **in progress** · Follows `SPEC-network.md`. ⏸ marks a review checkpo
 - [x] Support referral form routing to the CfE
 - [x] **Review: Phase 6** (approved 2026-12-08)
 
-## Phase 7: Admin, metrics, privacy tools
+## Phase 7: Admin, metrics, privacy tools ✅
 - [x] Admin console, audit log
 - [x] Metrics pages with suppression and CSV export (admin and university admin)
 - [x] Data export and account deletion; inactivity job (mocked emails)
 - [x] `data-map.md` and `dpia-outline.md`
-- [ ] **Review: Phase 7** ← you are here
+- [x] **Review: Phase 7** (approved 2026-12-08)
 
 ## Phase 8: Hardening and handoff ⏸
-- [ ] Full test suite green; accessibility pass; mobile pass
-- [ ] Performance check on public pages
-- [ ] `HANDOFF.md`: Supabase project, email provider and domain, DNS, hosting, legal pages, DPIA, logo permissions, real admins, domain allow-list confirmation
-- [ ] **Review: ready for you to launch**
+- [x] Full test suite green; accessibility pass; mobile pass (no sideways scrolling at 360 px; axe on every public page)
+- [x] Performance check on public pages (`docs/network/performance.md`)
+- [x] Security headers (content security policy, no framing, HSTS); email delivery job behind a secret
+- [x] Email: `EmailSender` interface, mock by default, Resend ready; outbox delivery with retries
+- [x] `HANDOFF.md`: Supabase project, email provider and domain, DNS, hosting, legal pages, DPIA, logo permissions, real admins, domain allow-list confirmation
+- [ ] **Review: ready for you to launch** ← you are here
+
+## Spec acceptance criteria (section 15)
+
+| Criterion | Status |
+|---|---|
+| All routes render, pass axe checks and work on mobile | Public routes: yes, automated on desktop and mobile. Signed-in routes: build and type-check; browser checks need a staging Supabase (HANDOFF 24–26) |
+| E2E: sign up → profile → browse → intro → accept → contacts revealed | Tested at database level as each user (`tests/db/rls.test.ts`, `matching-flows.test.ts`). Browser test: HANDOFF 25 |
+| E2E: role posted → moderation → application → accept | Database level (`matching-flows.test.ts`) |
+| E2E: module → brief → suggestion → approval → agreement by all three → check-ins → completion → credential | Database level (`placements-flow.test.ts`) |
+| E2E: story blocked without sign-off; published after | Database level (`phase6-flows.test.ts`) |
+| RLS tests in section 9 pass | Yes (`rls.test.ts`, `phase7-privacy.test.ts`) |
+| FCA phrase guard runs in CI | Yes (`npm run guard:fca` in `.github/workflows/ci.yml`) |
+| Metrics page shows seeded numbers with suppression | Yes (`phase7-privacy.test.ts`; `/admin/metrics`) |
+| README, HANDOFF, .env.example, data-map, dpia-outline written | Yes |
+| No real emails, keys or deployments | Yes |
