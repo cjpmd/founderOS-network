@@ -2,6 +2,10 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · One public contact address: the CfE's inbox
+- **entrepreneurship@dundee.ac.uk is the site's contact address everywhere** (footer, Start here, Resources, Experts, About, Programmes, Accessibility). It's the address the University publishes for the Centre for Entrepreneurship. It replaces the placeholder `hello@network.example` that the footer was showing. Main buttons still open the CfE's Microsoft Form; the address sits beside them for people who prefer email.
+- It's set once (`CFE_EMAIL` in `src/config/site.ts`) and a browser test checks every contact link uses it. Automated emails never use it (see HANDOFF).
+
 ## 2026-12-08 · Renamed to fndr, and the Grove look
 - **The site is now called fndr, with "Tayside Founder Network" as its subtitle,** at the owner's request. Both live in `src/config/site.ts` (`name`, `subtitle`), so the name can change again in one place. The wordmark is set in type for now; a proper logo can replace it later.
 - **New default look, Grove,** modelled on the owner's reference (Sequoia Capital's website): warm paper background, a quiet serif for headlines (Newsreader), monospaced capitals for navigation and labels (IBM Plex Mono), hairline rules, square corners and flat blocks of green, amber, blue and black. Fonts are open-licence and self-hosted. Estuary, Valley and Launch stay available in the demo switcher.

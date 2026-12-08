@@ -2,13 +2,17 @@
  * Site-wide settings. The network's name lives here and only here,
  * so renaming the network is a one-line change.
  */
+/** The Centre for Entrepreneurship's shared inbox, as published on dundee.ac.uk/entrepreneurship. */
+const CFE_EMAIL = "entrepreneurship@dundee.ac.uk";
+
 export const site = {
   name: "fndr",
   /** Shown under the wordmark and in page titles. */
   subtitle: "Tayside Founder Network",
   shortName: "fndr",
   tagline: "Find co-founders, real projects and the right expert, across Tayside's universities.",
-  contactEmail: "hello@network.example",
+  /** Public contact for the network: the CfE runs it day to day. */
+  contactEmail: CFE_EMAIL,
   /** Mirrors FOUNDEROS_INTEGRATION_ENABLED. Off by default. */
   founderOSIntegration: process.env.FOUNDEROS_INTEGRATION_ENABLED === "true",
   /** Demo site with fictional data: one-click sign-in as each type of user at /demo. Never on a real site. */
@@ -36,7 +40,7 @@ export const nav = [
 export const cfe = {
   name: "Centre for Entrepreneurship",
   fullName: "University of Dundee Centre for Entrepreneurship",
-  email: "entrepreneurship@dundee.ac.uk",
+  email: CFE_EMAIL,
   /** The CfE's Microsoft Form: "Centre for Entrepreneurship: tell us about your idea". */
   contactFormUrl:
     "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=OTEyrjoJKk2Bpl0zS82QGQZrjXwLMSpIkKrFkjJXgaRUQjZMQUFVOFFDTzBLOEZJRlVYNTZRNk9GRiQlQCN0PWcu",

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Look } from "@/config/looks";
-import { nav, site } from "@/config/site";
+import { cfe, nav, site } from "@/config/site";
 import { LookSwitcher } from "./look-switcher";
 import { Container } from "./ui";
 
@@ -88,7 +88,9 @@ export function SiteFooter() {
             University of St Andrews. We don&apos;t list ventures seeking investment.
           </p>
           <p className="mt-4">
-            <a className="underline underline-offset-4 hover:text-white" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            Contact the {cfe.name}:{" "}
+            <a className="underline underline-offset-4 hover:text-white" href={`mailto:${cfe.email}`}>{cfe.email}</a>{" "}
+            or <a className="underline underline-offset-4 hover:text-white" href={cfe.contactFormUrl} rel="noopener">tell us about your idea</a>.
           </p>
         </div>
         {footerLinks.map(([heading, links]) => (

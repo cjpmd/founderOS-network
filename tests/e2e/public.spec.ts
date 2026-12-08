@@ -119,11 +119,19 @@ test("every Resource Map programme links to its own website", async ({ page }) =
   await expect(page.getByRole("link", { name: /Scottish EDGE/ })).toHaveAttribute("href", "https://www.scottishedge.com");
 });
 
-test("Start here sends people to the CfE contact form, not an email address", async ({ page }) => {
+test("Start here's main button opens the CfE contact form", async ({ page }) => {
   await page.goto("/start");
   const contact = page.getByRole("link", { name: /Contact the CfE/ });
   await expect(contact).toHaveAttribute("href", /^https:\/\/forms\.cloud\.microsoft\//);
-  await expect(page.locator('a[href^="mailto:entrepreneurship"]')).toHaveCount(0);
+});
+
+test("every page that shows a contact address uses the CfE's real inbox", async ({ page }) => {
+  for (const path of ["/", "/start", "/resources", "/experts", "/about", "/programmes", "/accessibility"]) {
+    await page.goto(path);
+    const mailtos = await page.locator('a[href^="mailto:"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    expect(mailtos.length, `${path} shows a contact address`).toBeGreaterThan(0);
+    for (const m of mailtos) expect(m, path).toBe("mailto:entrepreneurship@dundee.ac.uk");
+  }
 });
 
 test("the experts page showcases Entrepreneurs in Residence from the universities", async ({ page }) => {

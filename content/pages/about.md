@@ -59,6 +59,10 @@ The network is coordinated alongside the University of Dundee Centre for Entrepr
 7. **Give back by design.** Alumni give at least two hours a year back to the expert pool.
 8. **Measure what matters.** One primary measure: the share of ventures still trading at 18 months.
 
+## Contact
+
+The University of Dundee Centre for Entrepreneurship runs the network day to day. Email [entrepreneurship@dundee.ac.uk](mailto:entrepreneurship@dundee.ac.uk), or [tell us about your idea](/start) to get started.
+
 ## Conflicts of interest
 
 TODO-GOVERNANCE: declaration of the interests of the people who run the network, to be confirmed before launch.

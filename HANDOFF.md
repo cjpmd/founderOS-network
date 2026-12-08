@@ -43,7 +43,7 @@ Everything that has to be done by people before the site goes live. Claude didn'
 13. **Email provider** (the code supports Resend; any provider can be added behind `EmailSender` in `src/lib/email/sender.ts`):
     - Verify the domain with SPF, DKIM and DMARC records.
     - Create an API key limited to sending.
-    - Set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` and `EMAIL_FROM` (for example `Tayside Founder Network <hello@network.example>`).
+    - Set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` and `EMAIL_FROM` (for example `fndr <hello@network.example>`). Automated emails must not come from or go to the CfE's shared inbox (entrepreneurship@dundee.ac.uk); it is only shown on the site as the public contact.
 14. **Hosting** (Netlify or Vercel):
     - Connect the repo. The build command is `npm run build`.
     - Set the environment variables from `.env.example`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `SUPABASE_SECRET_KEY` (server-only), `CRON_SECRET` (at least 32 random characters: `openssl rand -hex 32`), and the email variables.

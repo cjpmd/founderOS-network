@@ -7,4 +7,4 @@ We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. 
 
 TODO-LEGAL: full accessibility statement, including any known issues and how to report a problem, to be published before launch.
 
-If something doesn't work for you, email us at the address in the footer and we'll help.
+If something doesn't work for you, email the Centre for Entrepreneurship at [entrepreneurship@dundee.ac.uk](mailto:entrepreneurship@dundee.ac.uk) and we'll help.

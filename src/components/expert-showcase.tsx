@@ -1,5 +1,6 @@
 import { showcaseGroups, type ShowcaseExpert } from "@/config/experts";
 import { Tag } from "@/components/jobs/cards";
+import { cfe } from "@/config/site";
 
 function Initials({ name }: { name: string }) {
   const initials = name.split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
@@ -39,7 +40,8 @@ export function ExpertShowcase() {
       <h2 id="showcase-h" className="font-display text-4xl">Meet some of the experts</h2>
       <p className="mt-3 max-w-3xl text-lg text-muted">
         Entrepreneurs in Residence, Professors in Practice and enterprise teams across the three universities.
-        Network members can ask for any of them through the CfE.
+        Network members can ask for any of them through the CfE at{" "}
+        <a className="text-accent underline underline-offset-4" href={`mailto:${cfe.email}`}>{cfe.email}</a>.
       </p>
       <div className="mt-8 space-y-10">
         {showcaseGroups.map((g) => (

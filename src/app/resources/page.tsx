@@ -71,7 +71,8 @@ export default async function Resources({ searchParams }: PageProps<"/resources"
         <div>
           <h2 className="font-wide text-xl">Not sure what applies to you?</h2>
           <p className="mt-2 text-muted">
-            The CfE team can point you to the right place. The Centre&apos;s legacy resource covers more than 350
+            The CfE team can point you to the right place: email{" "}
+            <a className="text-accent underline underline-offset-4" href={`mailto:${cfe.email}`}>{cfe.email}</a>. The Centre&apos;s legacy resource covers more than 350
             organisations across Scotland&apos;s ecosystem, by sector. A Resource Navigator review at regular
             check-ins is proposed in the operating model.
           </p>

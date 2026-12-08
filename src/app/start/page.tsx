@@ -277,8 +277,8 @@ export default async function Start() {
             </p>
             <p className="mt-4 text-muted">
               Tell us about yourself and your idea on the{" "}
-              <a className="text-accent underline underline-offset-4" href={cfe.contactFormUrl} rel="noopener">CfE contact form</a>, and
-              the team will get back to you.
+              <a className="text-accent underline underline-offset-4" href={cfe.contactFormUrl} rel="noopener">CfE contact form</a>, or
+              email <a className="text-accent underline underline-offset-4" href={`mailto:${cfe.email}`}>{cfe.email}</a>.
             </p>
           </div>
         </Container>
@@ -295,7 +295,7 @@ export default async function Start() {
           ) : (
             <p className="mt-4 text-muted">
               Masterclasses, competitions and breakfasts are added through the year.{" "}
-              <a className="text-accent underline" href={cfe.contactFormUrl} rel="noopener">contact the CfE</a> to ask about the next one.
+              email <a className="text-accent underline" href={`mailto:${cfe.email}`}>{cfe.email}</a> to ask about the next one.
             </p>
           )}
         </Container>
