@@ -21,7 +21,7 @@ export function PreviewBanner({ look }: { look: Look }) {
   );
 }
 
-/** The fndr wordmark with the network's full name underneath. */
+/** The co-fndr wordmark with the network's full name underneath. */
 export function Wordmark({ inverse = false }: { inverse?: boolean }) {
   return (
     <span className="inline-flex flex-col gap-1.5">

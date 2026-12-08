@@ -16,7 +16,7 @@ What the city hasn't fully built is the connective tissue between world-class re
 
 ## Who's involved
 
-We build it. We run it. fndr is built and run by the University of Dundee, through its Centre for Entrepreneurship. Our partners are Abertay University and the University of St Andrews: their students, staff and founders can use everything here, and their experts take part.
+We build it. We run it. co-fndr is built and run by the University of Dundee, through its Centre for Entrepreneurship. Our partners are Abertay University and the University of St Andrews: their students, staff and founders can use everything here, and their experts take part.
 
 | Sector | Strengths |
 |---|---|

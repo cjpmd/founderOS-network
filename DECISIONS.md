@@ -2,6 +2,10 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Renamed to co-fndr
+- **The site is now co-fndr** (subtitle still "Tayside Founder Network"), at the owner's request. The name is set in `src/config/site.ts`.
+- **The Netlify project is renamed to co-fndr,** so the demo now lives at https://co-fndr.netlify.app. The old tayside-founder-network-preview address stops working (Netlify doesn't redirect old project names). `NEXT_PUBLIC_SITE_URL` was updated to match.
+
 ## 2026-12-08 · Competitions page, and paid marketing roles in the demo
 - **New /competitions page** (in the main menu and footer). Strapline: "Competitions worth entering. Pitch your idea for prizes, mentoring and a stage. We only list competitions we've checked." Listings live in `src/config/competitions.ts`, with the six checks the CfE applies before listing anything (free to enter, you keep your idea, a named organiser, clear data handling, prizes and rules stated up front, nothing that pressures students to sign up for more).
 - **YouthX 2027 is shown only as an example,** with a clear "Example listing: not a recommendation" banner, because the owner is cautious about what's promoted. Its card includes the facts from the organiser's page and what to know first (data processed in India and shared with jury and partners, retention periods, prizes not stated, inconsistent team sizes). Remove `example: true` only after the CfE has checked it.

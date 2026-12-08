@@ -29,7 +29,7 @@ Everything that has to be done by people before the site goes live. Claude didn'
 9c. **Experts showcase.** `/experts` now lists Entrepreneurs in Residence and Professors in Practice from the universities' own public pages (`src/config/experts.ts`), with initials instead of photos. Before launch, email each person to confirm they're happy to be listed and that the summary is right, and ask whether they'd like to send a photo (save it under `public/experts/` and set `photo`). Remove anyone who says no. Check whether Kenny Fraser's 2021 Royal Society placement is still running, add David Heath (named in the July proposal) once there's a public role to link to, and add Abertay and St Andrews EiRs if they appoint any.
 9f. **CfE contact form.** "Contact the CfE" buttons go to the Microsoft Form in `cfe.contactFormUrl`. If the form is replaced, change it there.
 9d. **Proposed items.** Once the CfE decides on the operating-model ideas marked "Proposed", remove the markers from what's adopted and delete what isn't (search for `proposed` in `content/` and `src/`).
-9e. **Look and name.** Grove is now the default; set `SITE_LOOK` only to choose another. Before launch, check "fndr" is clear to use (Companies House, a trade mark search and a domain), and commission a logo to replace the typed wordmark if wanted.
+9e. **Look and name.** Grove is now the default; set `SITE_LOOK` only to choose another. Before launch, check "co-fndr" is clear to use (Companies House, a trade mark search and a domain), and commission a logo to replace the typed wordmark if wanted.
 9b. **Photos.** The site uses credited Unsplash stock photos (`src/config/photos.ts`). Replace them with the network's own photos of real events and founders, with consent, as soon as there are some.
 
 ## B. Accounts and services
@@ -43,7 +43,7 @@ Everything that has to be done by people before the site goes live. Claude didn'
 13. **Email provider** (the code supports Resend; any provider can be added behind `EmailSender` in `src/lib/email/sender.ts`):
     - Verify the domain with SPF, DKIM and DMARC records.
     - Create an API key limited to sending.
-    - Set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` and `EMAIL_FROM` (for example `fndr <hello@network.example>`). Automated emails must not come from or go to the CfE's shared inbox (entrepreneurship@dundee.ac.uk); it is only shown on the site as the public contact.
+    - Set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` and `EMAIL_FROM` (for example `co-fndr <hello@network.example>`). Automated emails must not come from or go to the CfE's shared inbox (entrepreneurship@dundee.ac.uk); it is only shown on the site as the public contact.
 14. **Hosting** (Netlify or Vercel):
     - Connect the repo. The build command is `npm run build`.
     - Set the environment variables from `.env.example`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `SUPABASE_SECRET_KEY` (server-only), `CRON_SECRET` (at least 32 random characters: `openssl rand -hex 32`), and the email variables.
@@ -91,5 +91,5 @@ Turn these on in Supabase (Database → Cron, using `pg_cron`) once the site is 
 
 ## F. The demo site (not the launch)
 
-28. The demo at `tayside-founder-network-preview.netlify.app` uses its own Supabase project, "tayside-founder-network-demo", filled with the fictional seed data. Visitors sign in as demo people at `/demo`. Before launch, create a **separate** production project (section B). Never point the demo at real data, and never turn on `DEMO_MODE` on the real site.
+28. The demo at `co-fndr.netlify.app` uses its own Supabase project, "tayside-founder-network-demo", filled with the fictional seed data. Visitors sign in as demo people at `/demo`. Before launch, create a **separate** production project (section B). Never point the demo at real data, and never turn on `DEMO_MODE` on the real site.
 29. To reset the demo after people have changed things, ask Claude to reload it, or in the demo project's SQL editor: truncate the public tables and delete from `auth.users`, run `supabase/seed.sql`, then set the demo password again (see DECISIONS, "Demo site with a database").
