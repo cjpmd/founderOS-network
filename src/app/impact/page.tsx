@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHeader } from "@/components/ui";
+import { Proposed, ProposedNote } from "@/components/proposed";
 import { publicCounters } from "@/lib/public-data";
 
 export const metadata: Metadata = {
@@ -47,24 +48,12 @@ export default async function Impact() {
     <Container wide>
       <PageHeader
         title="What we measure"
-        intro="One number: the share of ventures still trading 18 months after they start with us. Everything in the programme is designed around it, and the target was set before the first cohort started."
+        intro="What the network counts today, and the targets proposed for the Centre for Entrepreneurship's founder programme."
       />
-
-      <section aria-labelledby="targets-h">
-        <h2 id="targets-h" className="sr-only">Targets</h2>
-        <dl className="grid gap-px overflow-hidden rounded-lg border-2 border-ink bg-ink sm:grid-cols-2 lg:grid-cols-4">
-          {targets.map(([n, l, d], i) => (
-            <div key={l} className={i === 0 ? "bg-jute p-6 text-estuary" : "bg-surface p-6"}>
-              <dt className="font-wide text-lg leading-snug">{l}</dt>
-              <dd className="font-display tabular mt-2 text-6xl">{n}</dd>
-              <dd className={`mt-2 text-sm ${i === 0 ? "" : "text-muted"}`}>{d}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <ProposedNote className="-mt-4 mb-8 text-muted" />
 
       {shown.length ? (
-        <section aria-labelledby="live-h" className="mt-14">
+        <section aria-labelledby="live-h" className="mb-14">
           <h2 id="live-h" className="font-display text-3xl">The network today</h2>
           <p className="mt-2 text-muted">Live from the network. Numbers from 1 to 4 show as &ldquo;fewer than 5&rdquo; so no one can be identified.</p>
           <dl className="mt-6 grid gap-6 sm:grid-cols-3 lg:grid-cols-7">
@@ -80,8 +69,26 @@ export default async function Impact() {
         </section>
       ) : null}
 
+      <section aria-labelledby="targets-h">
+        <h2 id="targets-h" className="font-display mb-2 text-3xl">Proposed targets <Proposed /></h2>
+        <p className="mb-6 max-w-3xl text-muted">
+          The CfE operating model proposes one primary measure, set before any cohort starts: the share of ventures
+          still trading at 18 months.
+        </p>
+        <dl className="grid gap-px overflow-hidden rounded-lg border-2 border-ink bg-ink sm:grid-cols-2 lg:grid-cols-4">
+          {targets.map(([n, l, d], i) => (
+            <div key={l} className={i === 0 ? "bg-jute p-6 text-on-jute" : "bg-surface p-6"}>
+              <dt className="font-wide text-lg leading-snug">{l}</dt>
+              <dd className="font-display tabular mt-2 text-6xl">{n}</dd>
+              <dd className={`mt-2 text-sm ${i === 0 ? "" : "text-muted"}`}>{d}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+
       <section aria-labelledby="year-h" className="mt-16">
-        <h2 id="year-h" className="font-display text-3xl">Year one, quarter by quarter</h2>
+        <h2 id="year-h" className="font-display text-3xl">A year-one pilot, quarter by quarter <Proposed /></h2>
         <ol className="mt-6 grid gap-6 md:grid-cols-4">
           {quarters.map(([t, d], i) => (
             <li key={t} className="border-t-2 border-ink pt-3">
@@ -98,7 +105,7 @@ export default async function Impact() {
       </section>
 
       <section aria-labelledby="road-h" className="mt-16 rounded-lg bg-estuary p-6 text-white sm:p-10">
-        <h2 id="road-h" className="font-display text-3xl sm:text-4xl">Building Tayside&apos;s Y Combinator</h2>
+        <h2 id="road-h" className="font-display text-3xl sm:text-4xl">Building Tayside&apos;s Y Combinator <Proposed /></h2>
         <p className="mt-3 max-w-3xl text-[#cfdade]">
           Y Combinator started in 2005 with eight companies in one batch, funded by its founders. Within five years it
           had produced Dropbox, Airbnb and Stripe. The question isn&apos;t whether Tayside can build something like it,

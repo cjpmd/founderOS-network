@@ -66,13 +66,13 @@ export default async function Resources({ searchParams }: PageProps<"/resources"
         <div>
           <h2 className="font-wide text-xl">Not sure what applies to you?</h2>
           <p className="mt-2 text-muted">
-            Founders in the Centre for Entrepreneurship&apos;s cohort get a Resource Navigator review at every six-weekly
-            check-in, so nothing they&apos;re eligible for goes unclaimed. The wider database covers more than 350
-            organisations across the ecosystem.
+            The CfE Lead can point you to the right place. The Centre&apos;s legacy resource covers more than 350
+            organisations across Scotland&apos;s ecosystem, by sector. A Resource Navigator review at regular
+            check-ins is proposed in the operating model.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 md:justify-end">
-          <Link href="/start" className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-semibold text-white hover:bg-[#164a54]">Start here</Link>
+          <Link href="/start" className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-semibold text-white hover:bg-ink">Start here</Link>
           <Link href="/experts" className="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-canvas">How to ask an expert</Link>
         </div>
       </section>

@@ -4,6 +4,8 @@ intro: Practical help from people who have done it, matched to one specific prob
 photo: whiteboard
 ---
 
+> <span class="proposed">Proposed</span> marks ideas from the Centre for Entrepreneurship operating model papers that aren't yet part of the agreed relaunch plan (27 July 2026).
+
 A founder who needs an IP audit gets an IP specialist. A founder who needs a financial model gets someone who has built one. Experts come from all three universities and from partner firms, so if your own university doesn't have the expertise, another member might.
 
 ## Five areas of help
@@ -18,13 +20,11 @@ A founder who needs an IP audit gets an IP specialist. A founder who needs a fin
 
 ## How founders get help
 
-Higher-value help is earned by showing you're ready, so experts' time goes where it makes a difference.
+Today, help comes through mentoring from Professors in Practice, Entrepreneurs in Residence and Industry Advisory Board members, and network members can ask for an expert directly from their venture's page. The CfE operating model proposes a staged route, so experts' time goes where it makes most difference. <span class="proposed">Proposed</span>
 
-1. **Idea Surgery.** Every founder starts with a 90-minute group session run by the Centre for Entrepreneurship. You leave with a written needs assessment and a Service Map.
+1. **Idea Surgery.** Every founder would start with a 90-minute group session, leaving with a written needs assessment and a Service Map.
 2. **Expert Sessions.** Specific, one-to-one sessions with a briefed practitioner, focused on one task.
-3. **Venture Mentoring.** The most committed founders work with up to two practitioners for as long as they need.
-
-Network members can also ask for an expert directly from their venture's page.
+3. **Venture Mentoring.** The most committed founders would work with up to two practitioners for as long as they need.
 
 ## Who gives their time, and why
 
@@ -36,15 +36,15 @@ Network members can also ask for an expert directly from their venture's page.
 | Alumni | Giving back, the network, and a recruitment pipeline |
 | The Chamber and Dundee City Council | Community standing, early sight of new ventures, a talent pipeline |
 
-## The Legal Collaborative
+## The Legal Collaborative <span class="proposed">Proposed</span>
 
 Two or three Dundee law firms give structured pro bono legal support to every founder in the Centre for Entrepreneurship cohort. In return they get profile, CPD credentials and early relationships with new companies. It costs the programme nothing. The same model applies to accounting firms.
 
-## Giving back, by design
+## Giving back, by design <span class="proposed">Proposed</span>
 
 Founders agree when they join the cohort that once they've graduated from it they'll give at least two hours a year back to the expert pool. The pool grows with every cohort.
 
-## Recognition for experts
+## Recognition for experts <span class="proposed">Proposed</span>
 
 Experts earn Open Badge credentials for their contribution: **Enterprise Expert Contributor** and, with sustained contribution, **Enterprise Expert, Senior**. They count towards CPD revalidation for solicitors, accountants and HR professionals. See [credentials](/credentials).
 

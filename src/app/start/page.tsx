@@ -5,12 +5,72 @@ import { Photo } from "@/components/photo";
 import { ButtonLink, Container } from "@/components/ui";
 import { photos } from "@/config/photos";
 import { cfe } from "@/config/site";
+import { Proposed, ProposedNote } from "@/components/proposed";
 import { placesLeft, upcomingEvents } from "@/lib/public-data";
 
 export const metadata: Metadata = {
   title: "Start here",
-  description: "From an idea to a company that's still trading at 18 months: Spark, Idea Surgery and the Centre for Entrepreneurship's cohort.",
+  description: "Where to start with an idea, a student venture, research or a growing business: the Centre for Entrepreneurship's four pillars and the network.",
 };
+
+const ways = [
+  {
+    who: "I want the skills",
+    pillar: "Student Enterprise Lab",
+    items: [
+      "Eight Enterprise Development Programme modules, for credit or without credit through the audit route",
+      "Early-evening masterclasses (5.00 to 6.30pm) and guest speakers",
+      "Mentoring from Professors in Practice, Entrepreneurs in Residence and Industry Advisory Board members",
+      "A certificated Enterprise Development Programme, linked to the Graduate Attributes",
+    ],
+    href: "/projects#modules",
+    cta: "See the modules",
+  },
+  {
+    who: "I have an idea or a student venture",
+    pillar: "Venture Creation and Acceleration",
+    items: [
+      "Competitions: VENTURE, the GSF Enterprise Challenge, Enactus and Scottish EDGE",
+      "Mentoring, business planning, pitching and validation support",
+      "Each year, a few high-potential ventures get more intensive support and investor readiness",
+      "Signposting to Business Gateway Dundee, Techscaler, Innovate UK and Entrepreneurial Scotland",
+    ],
+    href: "/events?type=competition",
+    cta: "See competitions",
+  },
+  {
+    who: "I'm a researcher or staff member",
+    pillar: "Research, Impact and Innovation, and the Spin-out Academy",
+    items: [
+      "Innovation Forums with industry and other disciplines, aiming at TRL 5 and above",
+      "Routes into Knowledge Transfer Partnerships, Innovation Vouchers and Prosperity Partnerships",
+      "Strategic support for spinouts: business models, new markets, supply chains",
+      "Research and Innovation Services looks after university IP first",
+    ],
+    href: "/programmes",
+    cta: "How pillars 3 and 4 work",
+  },
+  {
+    who: "I run a growing business",
+    pillar: "Business engagement",
+    items: [
+      "Help to Grow: Management, which has supported more than 50 Dundee and regional businesses",
+      "Business breakfasts on innovation, leadership, sustainability and AI",
+      "Talks and events with the IoD, CBI and CMI",
+      "Students for projects and placements, and Knowledge Transfer Partnerships",
+    ],
+    href: "/events?type=breakfast",
+    cta: "Business breakfasts",
+  },
+];
+
+const pathway = [
+  ["Learn", "Modules, masterclasses and mentoring in the Student Enterprise Lab."],
+  ["Compete", "Test and refine the idea in a competition, with mentoring and feedback from industry."],
+  ["Accelerate", "A small number of high-potential ventures each year get intensive business development, mentoring and investor readiness support."],
+  ["Commercialise", "Ventures with significant potential move into Research, Impact and Innovation."],
+  ["Spin out", "The Spin-out Academy helps them reach the next stage and prepare for large funding events."],
+];
 
 const entry = [
   {
@@ -51,7 +111,7 @@ const failures = [
 ];
 
 export default async function Start() {
-  const events = (await upcomingEvents(30)).filter((e) => e.type === "open_session" || e.type === "idea_surgery").slice(0, 4);
+  const events = (await upcomingEvents(30)).filter((e) => ["masterclass", "competition", "open_session", "breakfast"].includes(e.type)).slice(0, 4);
   const left = await placesLeft(events);
   return (
     <>
@@ -60,14 +120,14 @@ export default async function Start() {
           <div>
             <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)]">Start here</h1>
             <p className="mt-5 max-w-xl text-xl text-ink/85">
-              The {cfe.fullName} runs an 18-month programme of practical help: the legal, financial and operational
-              work that keeps a new venture alive after the grant money runs out. The network is how you find it, and
-              the people around it.
+              Whether you want the skills, have an idea, hold research with commercial potential or run a growing
+              business, the {cfe.fullName} has a place for you. The network connects you to it, and to people at
+              Abertay and St Andrews too.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/events?type=open_session">Come to a Spark session</ButtonLink>
-              <a href={`mailto:${cfe.email}?subject=${encodeURIComponent("Booking an Idea Surgery")}`} className="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-canvas">
-                Ask about an Idea Surgery
+              <ButtonLink href="#ways">Find your way in</ButtonLink>
+              <a href={`mailto:${cfe.email}`} className="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-canvas">
+                Email the CfE Lead
               </a>
             </div>
           </div>
@@ -75,14 +135,66 @@ export default async function Start() {
         </Container>
       </section>
 
-      <section aria-labelledby="entry-h" className="py-14">
+      <section id="ways" aria-labelledby="ways-h" className="scroll-mt-6 py-14">
         <Container wide>
-          <h2 id="entry-h" className="font-display text-4xl">Three ways in</h2>
-          <p className="mt-3 max-w-2xl text-lg text-muted">Wherever you are, there&apos;s a place to start. Higher-value help is earned by showing you&apos;re ready.</p>
+          <h2 id="ways-h" className="font-display text-4xl">Four ways in</h2>
+          <p className="mt-3 max-w-2xl text-lg text-muted">Pick the one that sounds most like you. You can move between them.</p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {ways.map((w, i) => (
+              <section key={w.who} className={`flex flex-col rounded-lg border-2 border-ink p-6 ${i === 1 ? "bg-accent text-white" : "bg-surface"}`}>
+                <h3 className="font-display text-3xl">{w.who}</h3>
+                <p className={`mt-1 font-semibold ${i === 1 ? "text-white" : "text-accent"}`}>{w.pillar}</p>
+                <ul className="mt-4 flex-1 space-y-2">
+                  {w.items.map((t) => <li key={t} className={`border-t pt-2 ${i === 1 ? "border-white/25" : "border-line"}`}>{t}</li>)}
+                </ul>
+                <Link href={w.href} className={`mt-5 inline-flex min-h-11 w-fit items-center rounded-full px-5 font-semibold ${i === 1 ? "bg-jute text-on-jute hover:bg-white" : "bg-ink text-canvas hover:bg-accent"}`}>
+                  {w.cta}
+                </Link>
+              </section>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="path-h" className="border-y-2 border-ink bg-surface py-14">
+        <Container wide>
+          <h2 id="path-h" className="font-display text-4xl">From start-up to scale-up</h2>
+          <p className="mt-3 max-w-2xl text-lg text-muted">
+            Everyone can take part in the first two steps. Support then becomes more intensive for the ventures with
+            the most potential.
+          </p>
+          <ol className="mt-8 grid gap-px overflow-hidden rounded-lg border-2 border-ink bg-ink md:grid-cols-5">
+            {pathway.map(([t, d], i) => (
+              <li key={t} className="bg-surface p-5">
+                <p className="font-display text-3xl text-accent">{i + 1}</p>
+                <h3 className="font-wide mt-2 text-xl">{t}</h3>
+                <p className="mt-2 text-[0.95rem]">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section aria-labelledby="proposed-h" className="py-14">
+        <Container wide>
+          <h2 id="proposed-h" className="font-display text-4xl">A founder programme <Proposed /></h2>
+          <p className="mt-3 max-w-3xl text-lg text-muted">
+            The CfE operating model proposes a structured way to deliver the intensive support in step 3: practical
+            professional services for founders over 18 months, built to get ventures past the point where grant money
+            runs out.
+          </p>
+          <ProposedNote className="mt-2 text-muted" />
+        </Container>
+      </section>
+
+      <section aria-labelledby="entry-h" className="pb-14">
+        <Container wide>
+          <h3 id="entry-h" className="font-display text-3xl">Three entry points <Proposed /></h3>
+          <p className="mt-3 max-w-2xl text-lg text-muted">Higher-value help would be earned by showing you&apos;re ready.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {entry.map((e, i) => (
               <section key={e.name} className={`rounded-lg border-2 border-ink p-6 ${i === 1 ? "bg-accent text-white" : "bg-surface"}`}>
-                <h3 className="font-display text-3xl">{e.name}</h3>
+                <h4 className="font-display text-3xl">{e.name}</h4>
                 <p className={`mt-2 font-semibold ${i === 1 ? "text-white" : "text-accent"}`}>{e.who}</p>
                 <ul className="mt-4 space-y-2">
                   {e.items.map((t) => (
@@ -98,16 +210,15 @@ export default async function Start() {
 
       <section aria-labelledby="journey-h" className="border-y-2 border-ink bg-surface py-14">
         <Container wide>
-          <h2 id="journey-h" className="font-display text-4xl">The founder journey</h2>
+          <h3 id="journey-h" className="font-display text-3xl">The 18-month founder journey <Proposed /></h3>
           <p className="mt-3 max-w-2xl text-lg text-muted">
-            Every six weeks there&apos;s a check-in: your Service Map is updated and the Resource Navigator is reviewed.
-            Design thinking runs through the build-and-validate stage.
+            With a check-in every six weeks to update your Service Map and review the Resource Navigator.
           </p>
           <ol className="mt-8 grid gap-px overflow-hidden rounded-lg border-2 border-ink bg-ink md:grid-cols-5">
             {stages.map(([t, when, body], i) => (
               <li key={t} className="bg-surface p-5">
                 <p className="font-display text-3xl text-accent">{i}</p>
-                <h3 className="font-wide mt-2 text-lg">{t}</h3>
+                <h4 className="font-wide mt-2 text-lg">{t}</h4>
                 <p className="text-sm font-semibold text-muted">{when}</p>
                 <p className="mt-2 text-[0.95rem]">{body}</p>
               </li>
@@ -119,19 +230,19 @@ export default async function Start() {
       <section aria-labelledby="cliff-h" className="py-14">
         <Container wide className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 id="cliff-h" className="font-display text-4xl">Why 18 months</h2>
+            <h3 id="cliff-h" className="font-display text-3xl">Why 18 months <Proposed /></h3>
             <p className="mt-4 text-lg">
               Most startup grant recipients fail within 12 months. Not because the idea was wrong, but because they
               weren&apos;t equipped to run a company. When the grant ends, the problems arrive together. The
               programme is designed to stop each one.
             </p>
             <p className="mt-4 text-muted">
-              The target is 70% of ventures still trading at 18 months, against a national average of around 45%.{" "}
+              The proposed target is 70% of ventures still trading at 18 months, against a national average of around 45%.{" "}
               <Link href="/impact" className="text-accent underline underline-offset-4">What we measure</Link>
             </p>
           </div>
           <div className="rounded-lg bg-estuary p-6 text-white">
-            <h3 className="font-wide text-lg text-jute">Six ways ventures fail at 12 months</h3>
+            <h4 className="font-wide text-lg text-jute">Six ways ventures fail at 12 months</h4>
             <ul className="mt-4 divide-y divide-white/15">
               {failures.map((f) => <li key={f} className="py-2.5">{f}</li>)}
             </ul>
@@ -142,7 +253,7 @@ export default async function Start() {
       <section aria-labelledby="not-h" className="bg-surface py-14">
         <Container wide className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 id="not-h" className="font-display text-4xl">What it isn&apos;t</h2>
+            <h3 id="not-h" className="font-display text-3xl">What it wouldn&apos;t be <Proposed /></h3>
             <dl className="mt-6 divide-y divide-line border-y-2 border-ink">
               {[
                 ["Not an incubator", "No residency or office space needed to start."],
@@ -158,15 +269,14 @@ export default async function Start() {
             </dl>
           </div>
           <div>
-            <h2 className="font-display text-4xl">Who it&apos;s for</h2>
+            <h2 className="font-display text-4xl">Who to talk to</h2>
             <p className="mt-4 text-lg">
-              Founders coming through the universities&apos; entrepreneurship activity: VENTURE finalists, students on
-              module projects, staff ventures and research commercialisation. Staff ventures with university IP start
-              with Research and Innovation Services.
+              The CfE Lead is the central point of contact for students, staff, entrepreneurs and partners, and
+              coordinates events across all four pillars. Staff ventures with university IP start with Research and
+              Innovation Services.
             </p>
             <p className="mt-4 text-muted">
-              The programme is run by the {cfe.name}. Contact them at{" "}
-              <a className="text-accent underline underline-offset-4" href={`mailto:${cfe.email}`}>{cfe.email}</a>.
+              Email <a className="text-accent underline underline-offset-4" href={`mailto:${cfe.email}`}>{cfe.email}</a>.
             </p>
           </div>
         </Container>
@@ -182,7 +292,7 @@ export default async function Start() {
             <div className="mt-6 grid gap-x-10 lg:grid-cols-2">{events.map((e) => <EventRow key={e.id} e={e} placesLeft={left[e.id]} />)}</div>
           ) : (
             <p className="mt-4 text-muted">
-              Spark sessions and Idea Surgeries are added each month. Email{" "}
+              Masterclasses, competitions and breakfasts are added through the year. Email{" "}
               <a className="text-accent underline" href={`mailto:${cfe.email}`}>{cfe.email}</a> to ask about the next one.
             </p>
           )}

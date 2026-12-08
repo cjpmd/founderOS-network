@@ -18,6 +18,7 @@ const postSchema = z.object({
   commitment: z.string().trim().max(120),
   skills: z.string().max(400),
   closesOn: z.union([z.literal(""), z.string().regex(/^\d{4}-\d{2}-\d{2}$/)]),
+  showPublicly: z.enum(["yes"]).optional(),
 });
 
 export async function postRole(_prev: FormState, form: FormData): Promise<FormState> {
@@ -39,6 +40,7 @@ export async function postRole(_prev: FormState, form: FormData): Promise<FormSt
     skills: parseTags(d.skills),
     closes_on: d.closesOn || null,
     created_by: user.id,
+    show_publicly: d.showPublicly === "yes",
   });
   if (error) return { status: "error", message: "We couldn't post the role. Are you in this venture's team?" };
   revalidatePath(`/app/ventures/${d.ventureId}`);

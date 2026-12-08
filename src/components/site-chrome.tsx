@@ -1,20 +1,22 @@
 import Link from "next/link";
+import type { Look } from "@/config/looks";
 import { nav, site } from "@/config/site";
+import { LookSwitcher } from "./look-switcher";
 import { Container } from "./ui";
 
-export function PreviewBanner() {
-  if (site.demoMode) {
-    return (
-      <div role="note" className="bg-ink px-4 py-2 text-center text-sm text-canvas">
-        Demo site: every person, venture and event here is fictional.{" "}
-        <Link href="/demo" className="font-semibold underline">Sign in as a founder, student, module leader and more</Link>
-      </div>
-    );
-  }
-  if (!site.previewMode) return null;
+export function PreviewBanner({ look }: { look: Look }) {
+  if (!site.demoMode && !site.previewMode) return null;
   return (
-    <div role="note" className="bg-ink px-4 py-2 text-center text-sm text-canvas">
-      Preview of the website. Sign-up and the members area aren&apos;t open yet, and the events and stories are fictional examples.
+    <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 bg-ink px-4 py-2 text-center text-sm text-canvas">
+      {site.demoMode ? (
+        <p role="note">
+          Demo site: every person, venture and event here is fictional.{" "}
+          <Link href="/demo" className="font-semibold underline">Sign in as a founder, student, module leader and more</Link>
+        </p>
+      ) : (
+        <p role="note">Preview of the website. Sign-up and the members area aren&apos;t open yet, and the events and stories are fictional examples.</p>
+      )}
+      <LookSwitcher current={look} />
     </div>
   );
 }

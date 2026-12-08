@@ -18,7 +18,7 @@ describe("seed data", () => {
     expect(await n("select count(*) n from public.roles_posts")).toBe(8);
     expect(await n("select count(*) n from public.experts")).toBe(6);
     expect(await n("select count(*) n from public.modules where is_example")).toBe(8);
-    expect(await n("select count(*) n from public.briefs")).toBe(10);
+    expect(await n("select count(*) n from public.briefs")).toBe(13);
     expect(await n("select count(*) n from public.placements")).toBe(12);
     expect(await n("select count(*) n from public.events")).toBe(12);
     expect(await n("select count(*) n from public.stories")).toBe(3);

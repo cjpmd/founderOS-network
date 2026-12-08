@@ -4,6 +4,8 @@ intro: Dundee is a city of ideas. The network exists to turn more of them into l
 photo: waterfront
 ---
 
+> <span class="proposed">Proposed</span> marks ideas from the Centre for Entrepreneurship operating model papers that aren't yet part of the agreed relaunch plan (27 July 2026).
+
 ## Why this exists
 
 Dundee went from jute, jam and journalism to a city built on science, games and design. Ninewells is one of Europe's largest teaching hospitals. The University of Dundee's School of Life Sciences is internationally recognised. Rockstar North was born here, and the V&A opened in 2018. The Royal Academy of Engineering's 2026 spinout report names Dundee, alongside Edinburgh, as a place with strong regional growth in spinouts.
@@ -22,7 +24,7 @@ The University of Dundee, Abertay University and the University of St Andrews.
 | Games | The birthplace of DMA Design (Rockstar North). Abertay's world-leading games education and research |
 | Design | The UK's first UNESCO City of Design (2014). V&A Dundee. Duncan of Jordanstone and the Design in Action legacy |
 
-## Three horizons
+## Three horizons <span class="proposed">Proposed</span>
 
 1. **Now: the University Programme.** The Centre for Entrepreneurship, under the School of Business umbrella. A zero-cost pilot, the expert pool and the first cohort.
 2. **Year 2: the Tayside Partnership.** Dundee, Abertay and St Andrews pool their expertise, with a funded coordinator and Scottish Enterprise. This network is that partnership.
@@ -30,18 +32,23 @@ The University of Dundee, Abertay University and the University of St Andrews.
 
 ## How it's run
 
-The network is coordinated alongside the University of Dundee Centre for Entrepreneurship.
+The network is coordinated alongside the University of Dundee Centre for Entrepreneurship. The Centre works as a networked hub: student-facing skills and support sit with the Faculty of Science, Engineering and Business, and research, innovation, venture development and acceleration with the Portfolio of Innovation.
 
 | Who | Role |
 |---|---|
-| Steering Group | Strategic direction and oversight, termly: FSEB, faculty AVPs, the Portfolio AVP Innovation and Research and Innovation Services |
-| AVP Innovation (portfolio owner) | Holds strategic ownership and the external relationships with Dundee City Council, Scottish Enterprise, the Chamber and Tayside partners |
-| Associate Director, Entrepreneurship (coordinating lead) | Runs the hub: the expert pool, Resource Map, cohort programme and quality standards. A fractional role held alongside a substantive post, as at UCL, Edinburgh and Leeds |
-| Faculty champions (ECiRs) | One in each school. They recruit and refer founders and run school-specific activity, at about 0.1 FTE recognised in workload planning |
-| Coordinator | Day-to-day intake, scheduling, six-weekly check-ins and Service Maps |
+| CfE Steering Group | Strategic direction, priorities and oversight. Representatives of FSEB, the Faculty AVPs from all four faculties, the Portfolio Associate Vice-Principal (Innovation), Research and Innovation Services and key internal stakeholders |
+| CfE Lead | Day-to-day coordination, using the Professional Services post retained from the former Centre. Based in the Queen Mother Building alongside Research and Innovation Services and Finance. The central point of contact for students, staff, entrepreneurs and partners |
 | University contacts | Each member university names a contact who approves its own module leaders and graduate members |
 
-## How we work
+**Alternative proposed in the distributed model paper** <span class="proposed">Proposed</span>
+
+| Who | Role |
+|---|---|
+| Associate Director, Entrepreneurship | A coordinating lead within the AVP Innovation portfolio, held alongside a substantive post, as at UCL, Edinburgh and Leeds |
+| Faculty champions (ECiRs) | One in each school, recruiting and referring founders, at about 0.1 FTE recognised in workload planning |
+| Coordinator | Day-to-day intake, scheduling, six-weekly check-ins and Service Maps |
+
+## How we work <span class="proposed">Proposed</span>
 
 1. **Operational first, inspirational second.** What's scarce is the unglamorous infrastructure that keeps a venture alive past 12 months.
 2. **Specific, not general.** Experts are matched to specific problems.

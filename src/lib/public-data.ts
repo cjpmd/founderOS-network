@@ -74,3 +74,38 @@ export async function publicCounters(): Promise<Record<string, number | null>> {
   const { data } = await supabase.rpc("public_counters");
   return Object.fromEntries(((data ?? []) as { metric: string; value: number | null }[]).map((r) => [r.metric, r.value == null ? null : Number(r.value)]));
 }
+
+export type PublicRole = {
+  id: string; title: string; description: string; type: string; commitment: string; pay: string; skills: string[];
+  closes_on: string | null; created_at: string; venture_name: string; venture_one_liner: string; venture_stage: string;
+  university: string | null;
+};
+export type PublicBrief = {
+  id: string; title: string; problem: string; deliverable: string; brief_type: string; skills: string[]; min_level: string;
+  hours: number; window_start: string; window_end: string; venture_name: string; venture_one_liner: string; university: string | null;
+};
+export type PublicModule = {
+  id: string; code: string; title: string; university: string; credits: number; level: string; semester: string;
+  student_hours: number; assessment_type: string; skills_students_bring: string[]; places: number;
+  allow_cross_university: boolean; is_example: boolean;
+};
+
+async function rpcList<T>(fn: string, args: Record<string, unknown> = {}): Promise<T[]> {
+  const supabase = await createPublicClient();
+  if (!supabase) return [];
+  const { data } = await supabase.rpc(fn, args);
+  return (data ?? []) as T[];
+}
+
+export const publicRoles = () => rpcList<PublicRole>("public_roles");
+export const publicBriefs = () => rpcList<PublicBrief>("public_briefs");
+export const publicModules = () => rpcList<PublicModule>("public_modules");
+
+export async function publicRole(id: string): Promise<PublicRole | null> {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  return (await rpcList<PublicRole>("public_roles", { p_id: id }))[0] ?? null;
+}
+export async function publicBrief(id: string): Promise<PublicBrief | null> {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  return (await rpcList<PublicBrief>("public_briefs", { p_id: id }))[0] ?? null;
+}

@@ -4,7 +4,17 @@ intro: Recognition for real work. Each credential is awarded for a defined task 
 photo: corkboard
 ---
 
-Taking part in the network and the Centre for Entrepreneurship's programme creates real learning that usually goes unrecognised. There are three tracks.
+> <span class="proposed">Proposed</span> marks ideas from the Centre for Entrepreneurship operating model papers that aren't yet part of the agreed relaunch plan (27 July 2026).
+
+Taking part creates real learning that usually goes unrecognised.
+
+## The Enterprise Development Programme certificate
+
+Students build an individual portfolio across modules, masterclasses, mentoring, competitions and enterprise activities, towards progressive levels of a certificated Enterprise Development Programme. It's formal evidence of entrepreneurial capability alongside your degree, and of the University's "innovative and collaborative" Graduate Attribute.
+
+## Three proposed tracks of credentials <span class="proposed">Proposed</span>
+
+The CfE operating model proposes credentials for specific pieces of work, in three tracks.
 
 ## Founder track
 

@@ -4,7 +4,9 @@ intro: The network adds to your own enterprise support rather than replacing it.
 photo: va-dundee
 ---
 
-## How it's organised: a hub and spokes
+> <span class="proposed">Proposed</span> marks ideas from the Centre for Entrepreneurship operating model papers that aren't yet part of the agreed relaunch plan (27 July 2026).
+
+## How it could be organised: a hub and spokes <span class="proposed">Proposed</span>
 
 Across every institution studied (UCL, Edinburgh, Stanford and Leeds), the distributed models that work have one thing in common: a named coordinating lead holding the network together. Models that leave coordination to happen by itself don't last.
 
@@ -27,9 +29,15 @@ Across every institution studied (UCL, Edinburgh, Stanford and Leeds), the distr
 | Science and Engineering | Hardware spoke | Technical feasibility, product development and materials science. Feeds the Techscaler pathway |
 | School of Law | Legal and IP spoke | Structured legal research for cohort ventures. Connects to the Legal Collaborative |
 
+## Modules open to every student
+
+The University of Dundee School of Business offers eight Enterprise Development Programme modules to students across the University, for credit in place of the former Centre for Entrepreneurship modules (in DJCAD, Social Sciences, Engineering, Health Sciences and Life Sciences programmes), or without credit through the audit process: BU12008 Digital Business and Innovation, BU21008 New Venture Creation, BU22001 Business Law, BU31004 Doing Business in Scotland, BU52040 Practicing Entrepreneurship: Starting Your Business, BU52047 Venture Capital and Private Equity, BU51049 AI-Driven Innovations and Global Impact, and RD52005 Entrepreneurship and Innovation. See [projects for credit](/projects#modules).
+
 ## Real work for students, real expertise for founders
 
 Founders deal with exactly the problems business, law, design and computing students are studying. The School of Business already has the infrastructure: an internship module, employer-led live projects assessed as coursework, a 30-hour careers internship module and 8-week postgraduate internships. Network ventures become a new kind of employer within it.
+
+Proposed module mapping <span class="proposed">Proposed</span>
 
 | Module | Project type ventures can offer |
 |---|---|
@@ -53,7 +61,7 @@ Each university gets an applied-learning register of student placements and outc
 - A named contact who approves module leaders and graduate members.
 - Experts' time, logged so every university sees what it gives and receives.
 - Modules with live projects or placements that can take venture briefs.
-- A faculty champion in each school, where the university adopts the hub-and-spokes model.
+- A faculty champion in each school, if the hub-and-spokes model is adopted. <span class="proposed">Proposed</span>
 
 ## What members get
 

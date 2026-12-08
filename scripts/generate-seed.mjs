@@ -211,18 +211,26 @@ sql(`insert into public.venture_members (venture_id, user_id, role_title) values
 
 // Roles board
 const roleDefs = [
-  ["v0", "Technical co-founder", "co_founder", "equity", "approved", ["software", "react"]],
-  ["v1", "3D artist (part-time)", "early_hire", "paid", "approved", ["3d art", "unity"]],
-  ["v2", "Product designer", "co_founder", "equity", "approved", ["design", "ux"]],
-  ["v3", "Social media intern", "internship", "paid", "approved", ["social media", "marketing"]],
-  ["v4", "Weekend barista and events help", "early_hire", "paid", "approved", ["customer service"]],
-  ["v5", "Curriculum writer", "project", "paid", "pending", ["education", "writing"]],
-  ["v2", "Data analyst", "early_hire", "paid", "approved", ["data science", "python"]],
-  ["v0", "Customer discovery sprint", "project", "unpaid", "rejected", ["customer discovery"]],
+  ["v0", "Technical co-founder", "co_founder", "equity", "approved", ["software", "react"], true,
+    "Tidewatch sends flood alerts to small coastal businesses before the water arrives. We have 14 paying pilot customers in Angus and Fife and a working alert engine, held together with scripts.\n\nYou'd own the product: rebuild the alert pipeline properly, ship the customer dashboard and decide what we build next. You'll work alongside the founder, who handles sales and partnerships.\n\nYou might be a computing student, a postdoc or a recent graduate. You care about building something people rely on."],
+  ["v1", "3D artist (part-time)", "early_hire", "paid", "approved", ["3d art", "unity"], true,
+    "Pixel Bothy is a four-person co-op game studio making a cosy farming game for Steam. We need a 3D artist for props and environments over the next six months, paid at a day rate.\n\nYou'll work from our art bible with the lead designer, two days a week, remote or in Dundee."],
+  ["v2", "Product designer", "co_founder", "equity", "approved", ["design", "ux"], true,
+    "Clinic Queue helps GP practices cut phone queues on Monday mornings. Two practices are trialling it. We need a designer to lead the patient-facing experience, accessibility and the practice dashboard.\n\nYou'd shape the product from the ground up with two co-founders: a developer and a former practice manager."],
+  ["v3", "Social media intern", "internship", "paid", "approved", ["social media", "marketing"], true,
+    "Thread Loop runs a repair-first clothing subscription from St Andrews. Paid internship, 8 hours a week for 12 weeks: run our Instagram and TikTok, film repair stories and test what brings in subscribers."],
+  ["v4", "Weekend barista and events help", "early_hire", "paid", "approved", ["customer service"], false,
+    "Saturday shifts at our pop-up and help at two tasting events a month."],
+  ["v5", "Curriculum writer", "project", "paid", "pending", ["education", "writing"], false,
+    "Write 12 story-led language lessons for teenagers."],
+  ["v2", "Data analyst", "early_hire", "paid", "approved", ["data science", "python"], true,
+    "Work with anonymised call-volume data from our pilot practices to show where the queues come from and prove the product works. 10 hours a week, paid, for a term."],
+  ["v0", "Customer discovery sprint", "project", "unpaid", "rejected", ["customer discovery"], false,
+    "Interview 20 harbour businesses."],
 ];
-roleDefs.forEach(([vk, title, type, pay, mod, skills], i) => {
+roleDefs.forEach(([vk, title, type, pay, mod, skills, pub, desc], i) => {
   const v = ventures[vk];
-  sql(`insert into public.roles_posts (id, venture_id, title, description, type, commitment, pay, skills, closes_on, moderation_status, created_by) values (${q(uuid(`role:${i}`))}, ${q(v.id)}, ${q(title)}, ${q(`Demo role at ${v.name}.`)}, ${q(type)}, '5-10 hours a week', ${q(pay)}, ${arr(skills)}, '2027-03-31', ${q(mod)}, ${q(v.ownerId)});`);
+  sql(`insert into public.roles_posts (id, venture_id, title, description, type, commitment, pay, skills, closes_on, moderation_status, created_by, show_publicly) values (${q(uuid(`role:${i}`))}, ${q(v.id)}, ${q(title)}, ${q(desc)}, ${q(type)}, ${q(type === "co_founder" ? "10 to 15 hours a week to start" : "5 to 10 hours a week")}, ${q(pay)}, ${arr(skills)}, '2027-03-31', ${q(mod)}, ${q(v.ownerId)}, ${pub});`);
 });
 sql(`insert into public.role_applications (role_post_id, user_id, note, status) values (${q(uuid("role:0"))}, ${q(people["member:8"])}, 'I build React apps (demo).', 'pending'), (${q(uuid("role:1"))}, ${q(people["member:10"])}, 'Portfolio attached (demo).', 'accepted');`);
 
@@ -266,13 +274,19 @@ const briefDefs = [
   { key: "b7", v: "v4", title: "Events and pop-up internship", type: "internship", hours: 30, status: "open", mod: "approved", module: "m4" },
   { key: "b8", v: "v6", title: "Regulatory pathway scan", type: "regulatory_pathway", hours: 40, status: "open", mod: "approved", module: "m3" },
   { key: "b9", v: "v7", title: "Clinician interviews", type: "other", hours: 30, status: "awaiting_ip_check", mod: "pending", module: null },
+  { key: "b10", v: "v0", title: "Model our pricing for harbour authorities", type: "financial_model", hours: 35, status: "open", mod: "approved", module: null, conf: "open", skills: ["finance", "modelling"],
+    problem: "We sell to single businesses today. Harbour authorities want one contract for everyone on their quay, and we don't know how to price it.", deliverable: "A pricing model with three options and a short recommendation." },
+  { key: "b11", v: "v1", title: "Steam store page and launch plan", type: "brand_ux", hours: 40, status: "open", mod: "approved", module: null, conf: "open", skills: ["design", "marketing"],
+    problem: "Our wishlist numbers are flat. We think the store page and trailer don't explain the game.", deliverable: "A redesigned store page, capsule art brief and a 6-week launch calendar." },
+  { key: "b12", v: "v3", title: "Is a repair subscription legal to run as we do?", type: "legal_research", hours: 25, status: "open", mod: "approved", module: null, conf: "open", skills: ["law", "research"],
+    problem: "We collect, repair and return clothes on subscription. We're not sure about consumer contract rules, cancellations and liability for damage.", deliverable: "A research memo for the founders, supervised by the module leader. Not legal advice." },
 ];
 const briefs = {};
 for (const b of briefDefs) {
   const v = ventures[b.v];
   const id = uuid(`brief:${b.key}`);
   briefs[b.key] = { ...b, id, venture: v };
-  sql(`insert into public.briefs (id, venture_id, title, problem, deliverable, brief_type, skills, hours, window_start, window_end, confidentiality, contact_user_id, status, moderation_status, created_by) values (${q(id)}, ${q(v.id)}, ${q(b.title)}, ${q(`Demo problem for ${v.name}.`)}, 'A short written deliverable (demo).', ${q(b.type)}, '{}', ${b.hours}, '2027-01-18', '2027-04-30', 'members', ${q(v.ownerId)}, ${q(b.status)}, ${q(b.mod)}, ${q(v.ownerId)});`);
+  sql(`insert into public.briefs (id, venture_id, title, problem, deliverable, brief_type, skills, hours, window_start, window_end, confidentiality, contact_user_id, status, moderation_status, created_by) values (${q(id)}, ${q(v.id)}, ${q(b.title)}, ${q(b.problem ?? `Demo problem for ${v.name}.`)}, ${q(b.deliverable ?? "A short written deliverable (demo).")}, ${q(b.type)}, ${arr(b.skills ?? [])}, ${b.hours}, '2027-01-18', '2027-04-30', ${q(b.conf ?? "members")}, ${q(v.ownerId)}, ${q(b.status)}, ${q(b.mod)}, ${q(v.ownerId)});`);
   if (b.module) {
     sql(`insert into public.match_suggestions (brief_id, module_id, score, reasons, status, decided_by, decided_at) values (${q(id)}, ${q(modules[b.module].id)}, ${70 + (b.hours % 20)}, ${arr(["Assessment type fits", "Timing fits Semester 2", "Hours fit the module"])}, 'approved', ${q(academics[modules[b.module].uni])}, now());`);
   }
@@ -334,21 +348,21 @@ const events = [
   ["e1", "founder_trek", "Founder trek: Edinburgh (demo)", "2027-03-11 08:30+00", "2027-03-11 18:00+00", "Departs Dundee station", 20, ["members"], "Founder treks", false, "tay-bridge", "", "2027-02-25 17:00+00",
     "A day meeting angel groups and early-stage funds in Edinburgh with a small group of network founders. It's about learning how funders think, not pitching on the day. Founders apply; places are limited."],
   ["e2", "demo_day", "Spring Demo Day (demo)", "2027-05-20 17:30+00", "2027-05-20 20:30+00", "Dundee (venue to be confirmed)", 150, ["members", "public", "funders"], "Demo Day", true, "audience", "", null,
-    "Founders from the Centre for Entrepreneurship cohort and students on placements for credit show what they've built this year. Open to everyone, including invited funder partners, practitioners and the university community."],
-  ["e3", "masterclass", "Agreeing equity splits before it gets awkward (demo)", "2027-02-18 17:00+00", "2027-02-18 18:00+00", "Online", null, ["members"], "Masterclasses", false, "presenting", "", null,
-    "A practitioner from the Legal Collaborative on founder agreements, vesting and splitting equity fairly. Most spinout teams get this wrong early; an hour now saves months later."],
+    "Student ventures, competition winners and students on placements for credit show what they've built this year. Open to everyone, including invited funder partners, practitioners and the university community."],
+  ["e3", "masterclass", "Agreeing equity splits before it gets awkward (demo)", "2027-02-18 17:00+00", "2027-02-18 18:30+00", "Queen Mother Building lecture theatre, Dundee", 120, ["members", "public"], "Masterclasses", false, "presenting", "", null,
+    "An early-evening masterclass from an Entrepreneur in Residence on founder agreements, vesting and splitting equity fairly. Most spinout teams get this wrong early; an hour now saves months later."],
   ["e4", "open_session", "Spark: bring an idea (demo)", "2027-01-27 12:30+00", "2027-01-27 13:30+00", "Dundee (venue to be confirmed)", null, ["members", "public"], "Spark", false, "stickies", "", null,
-    "The monthly open session for anyone with a half-formed idea. No application and no commitment. Leave with a next step and, if you want one, an Idea Surgery booking."],
+    "A proposed monthly open session for anyone with a half-formed idea, from the CfE operating model. No application and no commitment. Leave with a next step."],
   ["e5", "idea_surgery", "Idea Surgery: February (demo)", "2027-02-10 10:00+00", "2027-02-10 11:30+00", "Dundee (venue to be confirmed)", 8, ["members"], "Idea Surgery", false, "corkboard", "", "2027-02-05 17:00+00",
-    "A 90-minute group session run by the Centre for Entrepreneurship. Every founder leaves with a written needs assessment and a Service Map, which decides the right level of support."],
-  ["e6", "breakfast", "Business breakfast with the Chamber (demo)", "2027-03-03 08:00+00", "2027-03-03 09:30+00", "Dundee (venue to be confirmed)", 40, ["members", "public"], "Business breakfasts", false, "table", "", "2027-03-01 12:00+00",
-    "Meet local businesses, the Chamber and Industry Advisory Board members over breakfast. Good for finding first customers and early hires."],
-  ["e7", "competition", "VENTURE: applications close (demo)", "2027-03-31 23:00+00", null, "Online", null, ["members", "public"], "Competitions", false, "talk", "", null,
-    "The University of Dundee's venture competition. Finalists get Idea Surgery places with the Centre for Entrepreneurship. Check the entry rules before applying."],
+    "A proposed format from the CfE operating model: a 90-minute group session where each founder leaves with a written needs assessment and a Service Map."],
+  ["e6", "breakfast", "Business breakfast: AI in growing businesses (demo)", "2027-03-03 08:00+00", "2027-03-03 09:30+00", "G24, 1–3 Perth Road, Dundee", 40, ["members", "public"], "Business breakfasts", false, "table", "", "2027-03-01 12:00+00",
+    "Part of the business breakfast series on innovation, leadership, sustainability and AI. Open to staff, students, alumni and local businesses. Good for finding first customers and early hires."],
+  ["e7", "competition", "VENTURE: applications close (demo)", "2027-03-31 22:59+00", null, "Online", null, ["members", "public"], "Competitions", false, "talk", "", null,
+    "The University of Dundee's student venture competition, continued for 2027 with sponsorship found through the Industry Advisory Board. Winners are supported to enter Scottish EDGE. Check the entry rules before applying."],
   ["e8", "competition", "Scottish EDGE: round deadline (demo)", "2027-02-26 12:00+00", null, "Online", null, ["members", "public"], "Competitions", false, "podium", "https://www.scottishedge.com", null,
     "Scotland's competition for early-stage businesses, with awards from £10k to £100k. The Resource Map has tips on applying; ask for an expert to review your application."],
   ["e9", "innovation_forum", "Innovation Forum: digital health (demo)", "2027-04-14 14:00+00", "2027-04-14 16:30+00", "Dundee (venue to be confirmed)", 50, ["members", "public"], "Innovation Forums", false, "va-dundee", "", "2027-04-12 12:00+00",
-    "Researchers, clinicians and companies working on digital health. The aim is concrete projects: Knowledge Transfer Partnerships, Innovation Vouchers and joint bids."],
+    "Researchers, clinicians and companies working on digital health, around live funding calls. The aim is concrete projects at TRL 5 and above: Knowledge Transfer Partnerships, Innovation Vouchers and joint bids. Pillar 3 is still being shaped with the Portfolio of Innovation."],
   ["p0", "matching_night", "Founders and joiners: St Andrews (demo)", "2026-11-12 18:00+00", "2026-11-12 20:00+00", "St Andrews", 40, ["members"], "Founders and joiners", false, "laptops", "", null,
     "The first cross-campus matching night."],
   ["p1", "masterclass", "Your first hire, done properly (demo)", "2026-10-22 17:00+00", "2026-10-22 18:00+00", "Online", null, ["members"], "Masterclasses", false, "whiteboard", "", null,

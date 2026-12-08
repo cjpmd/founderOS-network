@@ -16,7 +16,7 @@ If you have an idea and don't know where to begin, go to [start here](/start).
 
 **4. Funders, at events.** Founder treks and showcases where founders meet angels and funds in person. We don't list ventures seeking investment, publish fundraising details or arrange investments.
 
-**5. Hands-on support.** For the work itself (forming a company, contracts, finance, IP), we route you to the University of Dundee Centre for Entrepreneurship and partner services. The Centre runs Spark open sessions, Idea Surgeries and an 18-month cohort. See [start here](/start).
+**5. Hands-on support.** For the work itself (forming a company, contracts, finance, IP), we route you to the University of Dundee Centre for Entrepreneurship and partner services. The Centre brings together enterprise modules, masterclasses, mentoring, competitions and support for spinouts. See [start here](/start).
 
 **6. Founder stories.** Episodes and clips about network founders: what they're building, what's working and what isn't. Founders approve every story before it's published.
 

@@ -46,6 +46,13 @@ export function RolePostForm({ ventures, defaultVenture }: { ventures: { id: str
       <Field label="Closing date (optional)" htmlFor="closesOn">
         <input id="closesOn" name="closesOn" type="date" className={inputClass} />
       </Field>
+      <label className="flex items-start gap-2">
+        <input type="checkbox" name="showPublicly" value="yes" defaultChecked className="mt-1 size-4 accent-[var(--color-accent)]" />
+        <span>
+          Also show it on the public jobs board, once it&apos;s approved. People will see your venture&apos;s name and
+          one-line description, but never your name or contact details. Untick to show it to network members only.
+        </span>
+      </label>
       {state.status === "error" ? <Notice tone="error">{state.message}</Notice> : null}
       <Button type="submit" disabled={pending}>{pending ? "Posting…" : "Send for checking"}</Button>
     </form>

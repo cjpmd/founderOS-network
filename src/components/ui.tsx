@@ -16,7 +16,7 @@ export function Container({
 const buttonBase =
   "inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors disabled:opacity-60";
 const variants = {
-  primary: "bg-accent text-accent-ink hover:bg-[#164a54]",
+  primary: "bg-accent text-accent-ink hover:bg-ink",
   secondary: "border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-canvas",
   quiet: "text-accent underline-offset-4 hover:underline",
   danger: "border border-line bg-surface text-danger hover:bg-[#fbeceb]",

@@ -17,6 +17,7 @@
   --color-accent-soft: #e2eff1;
   --color-jute: #e3b341;
   --color-jute-soft: #f8edcf;
+  --color-on-jute: #13222c;
   --color-estuary: #13222c;
   --color-warn: #8a4b08;
   --color-warn-soft: #fbf0e1;
@@ -146,4 +147,90 @@ body {
   border-left: 4px solid var(--color-accent);
   background: var(--color-accent-soft);
   padding: 0.9rem 1.1rem;
+}
+
+/* Marks ideas from the CfE operating model papers that aren't in the agreed relaunch proposal yet. */
+.proposed {
+  display: inline-block;
+  vertical-align: 0.15em;
+  margin-left: 0.4em;
+  border: 1.5px dashed currentColor;
+  border-radius: 999px;
+  padding: 0 0.55em;
+  font-size: 0.72rem;
+  font-weight: 650;
+  font-stretch: 100%;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/*
+ * Looks. Estuary is the default. The others can be tried on the demo site
+ * (the switcher in the banner) and made the default with SITE_LOOK.
+ */
+
+/* Valley: stark black and white, like the big Silicon Valley funds. */
+[data-look="valley"] {
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-ink: #000000;
+  --color-muted: #595959;
+  --color-line: #e4e4e4;
+  --color-mist: #f2f2f2;
+  --color-accent: #000000;
+  --color-accent-soft: #f2f2f2;
+  --color-jute: #ffffff;
+  --color-jute-soft: #f2f2f2;
+  --color-on-jute: #000000;
+  --color-estuary: #000000;
+}
+[data-look="valley"] .font-display {
+  font-stretch: 100%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+[data-look="valley"] .font-wide {
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+[data-look="valley"] .bg-jute {
+  box-shadow: inset 0 0 0 2px #000;
+}
+[data-look="valley"] .rounded-lg,
+[data-look="valley"] .rounded-md,
+[data-look="valley"] .rounded-full {
+  border-radius: 0;
+}
+[data-look="valley"] figure img {
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Launch: warm and energetic, like a startup accelerator. */
+[data-look="launch"] {
+  --color-canvas: #fbfaf6;
+  --color-surface: #ffffff;
+  --color-ink: #1c1b19;
+  --color-muted: #5a5850;
+  --color-line: #e7e4da;
+  --color-mist: #f1efe7;
+  --color-accent: #9a3412;
+  --color-accent-soft: #fcebe3;
+  --color-jute: #ff6a13;
+  --color-jute-soft: #ffe3d2;
+  --color-on-jute: #1c1b19;
+  --color-estuary: #1c1b19;
+}
+[data-look="launch"] .font-display {
+  font-stretch: 100%;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+[data-look="launch"] .font-wide {
+  font-stretch: 100%;
+  font-weight: 650;
+}
+[data-look="launch"] .rounded-lg {
+  border-radius: 14px;
 }
