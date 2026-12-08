@@ -346,11 +346,34 @@ const stories = [
 for (const [k, slug, title, type, vk, status] of stories) {
   const v = ventures[vk];
   const published = status === "published";
-  sql(`insert into public.stories (id, slug, title, type, venture_id, youtube_id, captions_confirmed, summary, body, tags, founder_signoff, founder_signoff_by, founder_signoff_at, status, published_at) values (${q(uuid(`story:${k}`))}, ${q(slug)}, ${q(title)}, ${q(type)}, ${q(v.id)}, ${type === "written" ? "null" : "'demo-video-id'"}, ${type === "written" ? "false" : "true"}, 'Demo story for local development.', 'Fictional demo content.', ${arr(["demo"])}, ${published ? "true" : "false"}, ${published ? q(v.ownerId) : "null"}, ${published ? "now()" : "null"}, ${q(status)}, ${published ? "now()" : "null"});`);
+  sql(`insert into public.stories (id, slug, title, type, venture_id, youtube_id, captions_confirmed, summary, body, tags, founder_signoff, founder_signoff_by, founder_signoff_at, status, published_at) values (${q(uuid(`story:${k}`))}, ${q(slug)}, ${q(title)}, ${q(type)}, ${q(v.id)}, null, ${type === "written" ? "false" : "true"}, 'Demo story for local development.', 'Fictional demo content.', ${arr(["demo"])}, ${published ? "true" : "false"}, ${published ? q(v.ownerId) : "null"}, ${published ? "now()" : "null"}, ${q(status)}, ${published ? "now()" : "null"});`);
 }
 
 sql(`insert into public.funder_interest (name, organisation, email, type, message) values ('Demo Person', 'Example Angels (demo)', 'angels@fund3.example', 'angel', 'Interested in the spring showcase (demo).');`);
 
 sql("commit;");
 writeFileSync(out, lines.join("\n") + "\n");
+
+// Personas for the demo site's one-click sign-in (DEMO_MODE). Fictional addresses only.
+const personaDefs = [
+  ["member:0", "Founder", "Student founder of Tidewatch. Post briefs and roles, find co-founders, ask for an expert.", "/app"],
+  ["member:9", "Student", "Business student who has finished a placement for credit and earned a credential.", "/app/projects"],
+  ["academic:dundee", "Module leader", "Leads modules at Dundee. Approves placements and sees check-ins. Does all the marking.", "/app/academic"],
+  ["uniadmin:dundee", "University contact", "Dundee's enterprise team. Approves staff and graduates, sees the register and figures.", "/app/university"],
+  ["expert:3", "Expert", "Solicitor at a partner law firm, giving a few hours a term.", "/app/expert"],
+  ["funder:0", "Funder partner", "Invited to funders' events. No access to founders' details.", "/events"],
+  ["admin", "Network team", "Runs the network: approvals, moderation, matching, events, stories, figures.", "/admin"],
+];
+const personaOut = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "config", "demo-personas.json");
+writeFileSync(
+  personaOut,
+  JSON.stringify(
+    personaDefs.map(([key, label, description, landing]) => {
+      const u = users.find((x) => x.key === key);
+      return { key, label, name: u.meta.display_name, email: u.email, description, landing };
+    }),
+    null,
+    2,
+  ) + "\n",
+);
 console.log(`Wrote ${out} (${lines.length} statements, ${users.length} demo users)`);

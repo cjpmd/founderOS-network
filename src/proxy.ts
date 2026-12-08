@@ -39,7 +39,7 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   if (!data?.claims && (path.startsWith("/app") || path.startsWith("/admin"))) {
     const to = request.nextUrl.clone();
-    to.pathname = "/join";
+    to.pathname = process.env.DEMO_MODE === "true" ? "/demo" : "/join";
     to.search = `?next=${encodeURIComponent(path)}`;
     return NextResponse.redirect(to);
   }

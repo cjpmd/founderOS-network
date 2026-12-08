@@ -70,6 +70,6 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
 export async function requireUser(next = "/app"): Promise<CurrentUser> {
   const user = await getCurrentUser();
-  if (!user) redirect(`/join?next=${encodeURIComponent(next)}`);
+  if (!user) redirect(`${process.env.DEMO_MODE === "true" ? "/demo" : "/join"}?next=${encodeURIComponent(next)}`);
   return user;
 }

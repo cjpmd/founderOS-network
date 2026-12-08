@@ -1,0 +1,58 @@
+[
+  {
+    "key": "member:0",
+    "label": "Founder",
+    "name": "Lewis Dummyson",
+    "email": "lewis.dummyson@students.dundee.example",
+    "description": "Student founder of Tidewatch. Post briefs and roles, find co-founders, ask for an expert.",
+    "landing": "/app"
+  },
+  {
+    "key": "member:9",
+    "label": "Student",
+    "name": "Skye Example",
+    "email": "skye.example@students.dundee.example",
+    "description": "Business student who has finished a placement for credit and earned a credential.",
+    "landing": "/app/projects"
+  },
+  {
+    "key": "academic:dundee",
+    "label": "Module leader",
+    "name": "Mei Testwell",
+    "email": "mei.testwell@dundee.example",
+    "description": "Leads modules at Dundee. Approves placements and sees check-ins. Does all the marking.",
+    "landing": "/app/academic"
+  },
+  {
+    "key": "uniadmin:dundee",
+    "label": "University contact",
+    "name": "Rory Sample",
+    "email": "rory.sample@dundee.example",
+    "description": "Dundee's enterprise team. Approves staff and graduates, sees the register and figures.",
+    "landing": "/app/university"
+  },
+  {
+    "key": "expert:3",
+    "label": "Expert",
+    "name": "Ailsa Sample",
+    "email": "ailsa@examplelaw.example",
+    "description": "Solicitor at a partner law firm, giving a few hours a term.",
+    "landing": "/app/expert"
+  },
+  {
+    "key": "funder:0",
+    "label": "Funder partner",
+    "name": "Callum Testwell",
+    "email": "callum@fund1.example",
+    "description": "Invited to funders' events. No access to founders' details.",
+    "landing": "/events"
+  },
+  {
+    "key": "admin",
+    "label": "Network team",
+    "name": "Ailsa Example",
+    "email": "ailsa.example@dundee.example",
+    "description": "Runs the network: approvals, moderation, matching, events, stories, figures.",
+    "landing": "/admin"
+  }
+]

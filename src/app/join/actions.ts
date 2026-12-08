@@ -51,6 +51,12 @@ export async function requestMagicLink(_prev: JoinState, form: FormData): Promis
   );
   if (!result.ok) return { status: "error", message: result.reason, email: input.email };
 
+  if (site.demoMode) {
+    return {
+      status: "error",
+      message: "This is a demo site, so sign-up is turned off. Your details passed the eligibility checks. Use the demo sign-in to try it as a founder, student, module leader and more.",
+    };
+  }
   if (!supabaseConfigured()) {
     return {
       status: "error",
