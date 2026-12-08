@@ -1,5 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { supabaseConfigured } from "./supabase/env";
 import { createClient } from "./supabase/server";
 
 export type Role = "expert" | "academic" | "university_admin" | "admin" | "funder_partner";
@@ -32,7 +33,13 @@ export type CurrentUser = {
 
 /** The signed-in user with their profile and roles, or null. RLS limits what comes back. */
 export async function getCurrentUser(): Promise<CurrentUser | null> {
-  const supabase = await createClient();
+  // Only swallow "not configured"; rethrow everything else, including Next's
+  // own signal that the page must render per request.
+  const supabase = await createClient().catch((err: unknown) => {
+    if (!supabaseConfigured() && err instanceof Error && err.message.startsWith("Supabase isn't configured")) return null;
+    throw err;
+  });
+  if (!supabase) return null;
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
   if (!claims?.sub) return null;

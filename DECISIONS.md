@@ -2,6 +2,17 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Phase 3–4 build choices
+- **Public copy lives in `content/pages/*.md`** (markdown with a title and intro), so the network team can edit it without touching code.
+- **Events and stories are read with an anonymous client**, so row-level security only returns what anyone may see.
+- **Role requests moved to `/app/request-role`**, freeing `/app/roles` for the roles board as the spec planned.
+- **Ranking is rules-based** (`src/lib/matching.ts`): complementary skills, other university, compatible goals, shared sectors. Every point has a reason shown to the member. No AI.
+- **Trial sprints can only include people you're connected to** (accepted introduction, or both registered for the same event). After creation only the outcome can change.
+- **Cancelling an event place deletes the registration**, so members can register again.
+- **The attendee sheet lists only visible profiles**; hidden attendees are counted, not named.
+- **Migrations were edited in place** to fix two bugs the flow tests found (a plpgsql field reference in the moderation guard, and a security-definer trigger that skipped its own check). Safe because nothing has been deployed. After the first deploy, fixes go in new migrations only.
+- **Browser tests of signed-in screens aren't possible in this build environment** (no Docker for Supabase). Each flow is tested at database level as the real users instead; signed-in browser tests are a handoff item.
+
 ## 2026-12-08 · Phase 1–2 build choices
 - **Stack confirmed:** Next.js 16 (App Router), TypeScript, Tailwind 4, Supabase. Approved by the owner with the spec.
 - **Cache Components turned off** in `next.config.ts`. Almost every members page reads the session, and classic dynamic rendering keeps that simple. Revisit for public pages later if speed needs it.

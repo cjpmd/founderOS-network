@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ButtonLink, Card, Notice, PageHeader } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { roleLabels } from "@/lib/labels";
@@ -50,15 +51,21 @@ export default async function Dashboard() {
             </ul>
           )}
           <div className="mt-4">
-            <ButtonLink href="/app/roles" variant="secondary">Request a role</ButtonLink>
+            <ButtonLink href="/app/request-role" variant="secondary">Request a role</ButtonLink>
           </div>
         </Card>
         <Card>
-          <h2 className="font-semibold">Coming next</h2>
-          <p className="mt-2 text-sm text-muted">
-            Your profile, co-founder matching, the roles board and projects for credit arrive in the next phases of the
-            build.
-          </p>
+          <h2 className="font-semibold">Get started</h2>
+          {user.isMember ? (
+            <ul className="mt-2 space-y-1 text-sm">
+              <li><Link className="text-accent underline" href="/app/profile">Complete your profile</Link> and choose whether to be visible</li>
+              <li><Link className="text-accent underline" href="/app/people">Find people</Link> who complement you</li>
+              <li><Link className="text-accent underline" href="/app/roles">Browse the roles board</Link></li>
+              <li><Link className="text-accent underline" href="/events">Come to a matching night</Link></li>
+            </ul>
+          ) : (
+            <p className="mt-2 text-sm text-muted">Member features open once your membership is confirmed.</p>
+          )}
         </Card>
       </div>
     </>

@@ -20,23 +20,23 @@ Status: **in progress** · Follows `SPEC-network.md`. ⏸ marks a review checkpo
 - [x] Magic-link sign-in, domain allow-list, 18+ confirmation, graduate route
 - [x] Role requests and approvals (academic, university admin, expert, funder)
 - [x] Seed data (fictional)
-- [ ] **Review: data model, RLS tests and sign-in** ← you are here
+- [x] **Review: data model, RLS tests and sign-in** (approved 2026-12-08)
 
 ## Phase 3: Public site
-- [ ] All public routes with markdown content
-- [ ] `/join` page (QR-friendly)
-- [ ] Policy pages with `TODO-LEGAL` placeholders
-- [ ] axe checks passing
+- [x] All public routes with markdown content
+- [x] `/join` page (QR-friendly)
+- [x] Policy pages with `TODO-LEGAL` placeholders
+- [x] axe checks passing
 
 ## Phase 4: Co-founders and roles board ⏸
-- [ ] Profile editor and visibility toggle
-- [ ] Browse with filters and ranking
-- [ ] Intro requests with rate limit, expiry and mutual reveal
-- [ ] Matching nights, attendee sheet, trial sprints and outcomes
-- [ ] Roles board with moderation, applications and notices
-- [ ] Reports and moderation queue
-- [ ] E2E tests for intros and roles
-- [ ] **Review: co-founder matching works end to end**
+- [x] Profile editor and visibility toggle
+- [x] Browse with filters and ranking
+- [x] Intro requests with rate limit, expiry and mutual reveal
+- [x] Matching nights, attendee sheet, trial sprints and outcomes
+- [x] Roles board with moderation, applications and notices
+- [x] Reports and moderation queue
+- [x] Flow tests for intros, sprints and roles (database level; browser tests need a running Supabase)
+- [ ] **Review: co-founder matching works end to end** ← you are here
 
 ## Phase 5: Credit-bearing projects and placements ⏸
 - [ ] Module registration (academic and university admin)

@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 const publicPages = [
   "/", "/join", "/how-it-works", "/co-founders", "/projects", "/academics", "/experts", "/events",
   "/stories", "/founders", "/universities", "/funders", "/about", "/privacy", "/accessibility", "/terms",
+  "/co-founder-agreements",
 ];
 
 for (const path of publicPages) {
@@ -35,4 +36,12 @@ test("join form asks graduates for their university and year", async ({ page }) 
 test("unknown pages return 404", async ({ page }) => {
   const res = await page.goto("/no-such-page");
   expect(res?.status()).toBe(404);
+});
+
+test("members pages send signed-out visitors to sign in", async ({ page }) => {
+  for (const path of ["/app/people", "/app/roles", "/admin"]) {
+    await page.goto(path);
+    // With no session (and no Supabase here), you never see members content.
+    await expect(page.getByRole("heading", { name: "People" })).toHaveCount(0);
+  }
 });

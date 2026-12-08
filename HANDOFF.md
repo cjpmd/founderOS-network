@@ -31,6 +31,14 @@ Claude doesn't do any of these (no real keys, emails or deployments). They're li
 
 9. Netlify (preferred) or Vercel: connect the repo, set the environment variables, add the domain. The build command is `npm run build`.
 
+## Scheduled jobs
+
+11. Run `select public.expire_intro_requests();` daily (Supabase cron) to expire unanswered introduction requests after 21 days.
+
+## Testing with real sign-in
+
+12. With Supabase running locally, click through: sign in as a demo student, edit your profile, request an introduction, accept it as the other demo user (check `/dev/outbox`), post a role as a founder, approve it as the admin, apply and accept. Add Playwright tests for these once a CI Supabase is available.
+
 ## App emails
 
 10. The app currently writes its own emails (introductions, approvals) to the `outbox` table instead of sending them. Before launch, a small job or Supabase Edge Function needs to send outbox rows through the email provider. This is planned for Phase 8.

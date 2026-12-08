@@ -1,0 +1,30 @@
+---
+title: How it works
+intro: One network shared by the University of Dundee, Abertay University and the University of St Andrews. Join once and you can use all of it.
+---
+
+## Six things the network does
+
+**1. Co-founders and roles.** Find people at any member university with the skills you don't have. You browse member profiles, ask for an introduction, and contact details are shared only when both of you say yes. Ventures also post roles for co-founders, early hires and paid internships.
+
+**2. Projects for credit.** Students on credit-bearing modules work on real briefs from network ventures. The module leader approves every placement and does all the marking. Founders get practical help; students get real work and a credential.
+
+**3. Experts across universities.** Staff and partner firms give a few hours a term in legal, finance, project management, HR and design. If your university doesn't have the expertise you need, another member might.
+
+**4. Funders, at events.** Founder treks and showcases where founders meet angels and funds in person. We don't list ventures seeking investment, publish fundraising details or arrange investments.
+
+**5. Hands-on support.** For the work itself (forming a company, contracts, finance, IP), we route you to the University of Dundee Centre for Entrepreneurship and partner services.
+
+**6. Founder stories.** Episodes and clips about network founders: what they're building, what's working and what isn't. Founders approve every story before it's published.
+
+## How a founder moves through the network
+
+1. **Join** with your university email (or apply as a recent graduate).
+2. **Build your profile** and choose whether other members can see you.
+3. **Meet people:** browse, come to a matching night, or try working together on a short trial sprint.
+4. **Get help:** post a brief for students on credit-bearing modules, ask for an expert, or get routed to hands-on support.
+5. **Meet funders** at treks and showcases when you're ready.
+
+## Who runs it
+
+The network is run jointly with its member universities. See [About and governance](/about).

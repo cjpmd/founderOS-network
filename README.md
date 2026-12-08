@@ -4,7 +4,7 @@ The website for an inter-university founder network (Dundee, Abertay, St Andrews
 
 Working name "Tayside Founder Network", set in `src/config/site.ts`. The site uses the network's own name and branding, not the founderOS product's.
 
-**Status:** Phases 1–2 built (skeleton, data model, privacy rules, sign-in, approvals). See `docs/network/PHASES-network.md`.
+**Status:** Phases 1–4 built (skeleton, data model, privacy rules, sign-in, approvals, public pages, profiles, co-founder matching, trial sprints, roles board, moderation). See `docs/network/PHASES-network.md`.
 
 ## Start here
 

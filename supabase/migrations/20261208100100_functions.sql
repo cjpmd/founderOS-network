@@ -324,8 +324,11 @@ begin
       if new.moderation_status is distinct from old.moderation_status then
         raise exception 'Moderation is done by the network team.' using errcode = '42501';
       end if;
-      if tg_table_name = 'briefs' and new.status is distinct from old.status then
-        raise exception 'Use the brief actions to change its status.' using errcode = '42501';
+      -- Nested on purpose: plpgsql can't reference new.status on tables without it.
+      if tg_table_name = 'briefs' then
+        if new.status is distinct from old.status then
+          raise exception 'Use the brief actions to change its status.' using errcode = '42501';
+        end if;
       end if;
       new.moderation_status := 'pending';
     end if;
