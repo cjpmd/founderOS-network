@@ -84,8 +84,8 @@ export function SiteFooter() {
         <div className="lg:col-span-2">
           <Wordmark inverse />
           <p className="mt-3 max-w-sm">
-            Founders, students, experts and funders across the University of Dundee, Abertay University and the
-            University of St Andrews. We don&apos;t list ventures seeking investment.
+            {site.promise} {site.name} is built and run by the University of Dundee&apos;s {cfe.name}, with our partners at
+            Abertay University and the University of St Andrews. We don&apos;t list ventures seeking investment.
           </p>
           <p className="mt-4">
             Contact the {cfe.name}:{" "}

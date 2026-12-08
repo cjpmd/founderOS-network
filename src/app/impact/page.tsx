@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, PageHeader } from "@/components/ui";
+import { Container } from "@/components/ui";
+import { PageHero } from "@/components/page-hero";
 import { Proposed, ProposedNote } from "@/components/proposed";
 import { publicCounters } from "@/lib/public-data";
 
@@ -45,11 +46,12 @@ export default async function Impact() {
   const counters = await publicCounters();
   const shown = counterLabels.filter(([k]) => k in counters);
   return (
-    <Container wide>
-      <PageHeader
+    <>
+      <PageHero tone="ink"
         title="What we measure"
         intro="What the network counts today, and the targets proposed for the Centre for Entrepreneurship's founder programme."
       />
+      <Container wide className="pt-12">
       <ProposedNote className="-mt-4 mb-8 text-muted" />
 
       {shown.length ? (
@@ -122,7 +124,7 @@ export default async function Impact() {
           ))}
         </ol>
         <p className="mt-8 text-white/90">
-          Success at phase 5: 200 or more ventures supported, 500 or more jobs in Tayside, three universities under one
+          Success at phase 5: 200 or more ventures supported, 500 or more jobs in Tayside, the University of Dundee and its partners under one
           brand, and &ldquo;Tay-backed&rdquo; as a signal people recognise.
         </p>
       </section>
@@ -132,5 +134,6 @@ export default async function Impact() {
         or read <Link href="/about" className="font-semibold text-accent underline underline-offset-4">about and governance</Link>.
       </p>
     </Container>
+    </>
   );
 }

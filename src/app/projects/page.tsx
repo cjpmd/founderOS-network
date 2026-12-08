@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroLink, PageHero } from "@/components/page-hero";
 import { BriefCard, Tag } from "@/components/jobs/cards";
-import { Photo } from "@/components/photo";
 import { ButtonLink, Container } from "@/components/ui";
 import { edpModules } from "@/config/edp-modules";
 import { photos } from "@/config/photos";
@@ -20,26 +20,16 @@ export default async function Projects() {
   const [briefs, modules] = await Promise.all([publicBriefs(), publicModules()]);
   return (
     <>
-      <section className="-mt-10 border-b-2 border-ink bg-accent text-white">
-        <Container wide className="grid gap-10 py-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div>
-            <h1 className="font-display text-[clamp(2.5rem,6vw,4.75rem)]">Real startup work. Real credit.</h1>
-            <p className="mt-5 max-w-xl text-xl text-[#dceef1]">
-              Take on a brief from a real venture as part of your course. Your module leader approves the placement and
-              does the marking. You leave with work to show and a credential for your CV.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#briefs" className="inline-flex min-h-11 items-center rounded-full bg-jute px-5 font-semibold text-on-jute hover:bg-white">
-                See open briefs
-              </Link>
-              <Link href="#modules" className="inline-flex min-h-11 items-center rounded-full border-2 border-white px-5 font-semibold hover:bg-white hover:text-on-jute">
-                Find a module
-              </Link>
-            </div>
-          </div>
-          <Photo photo={photos.stickies} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] rounded-lg" />
-        </Container>
-      </section>
+      <PageHero
+        tone="accent"
+        title="Real startup work. Real credit."
+        intro="Take on a brief from a real venture as part of your course. Your module leader approves the placement and does the marking. You leave with work to show and a credential for your CV."
+        photo={photos.stickies}
+        actions={<>
+          <HeroLink href="#briefs">See open briefs</HeroLink>
+          <HeroLink href="#modules" variant="secondary">Find a module</HeroLink>
+        </>}
+      />
 
       <Container wide>
         <section id="briefs" aria-labelledby="briefs-h" className="scroll-mt-6 py-14">

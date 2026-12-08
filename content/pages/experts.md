@@ -6,7 +6,7 @@ photo: whiteboard
 
 > <span class="proposed">Proposed</span> marks ideas from the Centre for Entrepreneurship operating model papers that aren't yet part of the agreed relaunch plan (27 July 2026).
 
-A founder who needs an IP audit gets an IP specialist. A founder who needs a financial model gets someone who has built one. Experts come from all three universities and from partner firms, so if your own university doesn't have the expertise, another member might.
+A founder who needs an IP audit gets an IP specialist. A founder who needs a financial model gets someone who has built one. Experts come from the University of Dundee, our partner universities and partner firms, so if the expertise isn't at your own university, a partner might have it.
 
 ## Five areas of help
 

@@ -14,9 +14,9 @@ What the city hasn't fully built is the connective tissue between world-class re
 
 > Founders have the ideas and the domain expertise. They fail because they lack the professional skills to keep going. The network and the Centre for Entrepreneurship provide those skills when they're needed, from people who have done it.
 
-## Members
+## Who's involved
 
-The University of Dundee, Abertay University and the University of St Andrews.
+We build it. We run it. fndr is built and run by the University of Dundee, through its Centre for Entrepreneurship. Our partners are Abertay University and the University of St Andrews: their students, staff and founders can use everything here, and their experts take part.
 
 | Sector | Strengths |
 |---|---|

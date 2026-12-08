@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/page-hero";
 import { notFound } from "next/navigation";
-import { DateBlock } from "@/components/events/date-block";
-import { Photo } from "@/components/photo";
 import { Button, ButtonLink, Container, Notice } from "@/components/ui";
 import { eventPhoto } from "@/config/photos";
 import { getCurrentUser } from "@/lib/auth";
@@ -56,19 +55,17 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
 
   return (
     <>
-      <div className="-mt-10">
-        <Photo photo={eventPhoto(event.type, event.image_key)} priority sizes="100vw" className="h-56 sm:h-72 lg:h-80" />
-      </div>
+      <PageHero
+        tone="ink"
+        size="md"
+        title={event.title}
+        photo={eventPhoto(event.type, event.image_key)}
+        above={<Link href={`/events?type=${event.type}`} className="label underline-offset-4 hover:underline">{kindLabel(event)}</Link>}
+        intro={<>{d.weekday} {d.day} {d.month} {d.year}, {timeRange(event)}{event.venue ? <>, {event.venue}</> : null}</>}
+      />
       <Container wide className="grid gap-10 pt-10 lg:grid-cols-[1fr_22rem]">
         <div>
-          <p className="font-semibold text-accent">
-            <Link href={`/events?type=${event.type}`} className="hover:underline">{kindLabel(event)}</Link>
-          </p>
-          <div className="mt-3 flex items-start gap-5">
-            <DateBlock iso={event.starts_at} size="lg" />
-            <h1 className="font-display text-4xl sm:text-5xl">{event.title}</h1>
-          </div>
-          <dl className="mt-8 grid max-w-xl grid-cols-[7rem_1fr] gap-y-2 border-t-2 border-ink pt-5">
+          <dl className="grid max-w-xl grid-cols-[7rem_1fr] gap-y-2 border-t-2 border-ink pt-5">
             <dt className="font-semibold">When</dt>
             <dd>{d.weekday} {d.day} {d.month} {d.year}, {timeRange(event)}</dd>
             <dt className="font-semibold">Where</dt>

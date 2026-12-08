@@ -1,6 +1,6 @@
 ---
 title: For funders
-intro: Meet founders from across Tayside's universities at founder treks and showcases.
+intro: Meet founders from the University of Dundee and our partner universities at founder treks and showcases.
 photo: audience
 ---
 

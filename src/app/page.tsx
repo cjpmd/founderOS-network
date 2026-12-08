@@ -48,9 +48,10 @@ export default async function Home() {
             We help Tayside&apos;s founders find their people and build what&apos;s next.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted">
-            Co-founders, students working for credit and expert help, across the University of Dundee, Abertay
-            University and the University of St Andrews.
+            Co-founders, students working for credit and expert help. Led by the University of Dundee, with our partners
+            at Abertay University and the University of St Andrews.
           </p>
+          <p className="label mt-5 text-ink">{site.promise}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href="/join">Join {site.name}</ButtonLink>
             <ButtonLink href="/start" variant="secondary">Start here</ButtonLink>
@@ -148,7 +149,7 @@ export default async function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 id="hiring-h" className="font-display text-4xl sm:text-5xl">Ventures are hiring</h2>
-              <p className="mt-3 max-w-2xl text-lg text-muted">Co-founders, first hires and paid internships at startups from all three universities.</p>
+              <p className="mt-3 max-w-2xl text-lg text-muted">Co-founders, first hires and paid internships at University of Dundee ventures and our partners.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/co-founders#roles">See all {roles.length || ""} roles</ButtonLink>
@@ -249,7 +250,7 @@ export default async function Home() {
             <h2 id="experts-h" className="font-display text-4xl">Help from people who&apos;ve done it</h2>
             <p className="mt-4 text-lg text-muted">
               Professors in Practice, Entrepreneurs in Residence, Industry Advisory Board members and practitioners from
-              all three universities and partner firms, matched to a specific problem. Five areas:
+              the University of Dundee, our partner universities and partner firms, matched to a specific problem. Five areas:
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {Object.values(pillarLabels).map((l) => (

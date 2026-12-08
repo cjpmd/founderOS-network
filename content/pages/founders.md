@@ -1,6 +1,6 @@
 ---
 title: For founders
-intro: Whether you have an idea, a team or a trading business, the network gives you people, practical help and introductions across three universities.
+intro: Whether you have an idea, a team or a trading business, the network gives you people, practical help and introductions across the University of Dundee and our partner universities.
 photo: talk
 ---
 

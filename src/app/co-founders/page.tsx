@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroLink, PageHero } from "@/components/page-hero";
 import { RoleCard } from "@/components/jobs/cards";
-import { Photo } from "@/components/photo";
 import { ButtonLink, Container } from "@/components/ui";
 import { photos } from "@/config/photos";
 import { roleTypeLabels } from "@/lib/format";
@@ -10,7 +10,7 @@ import { DateBlock } from "@/components/events/date-block";
 
 export const metadata: Metadata = {
   title: "Co-founders and roles",
-  description: "Open co-founder roles, early hires and paid internships at ventures across Tayside's universities.",
+  description: "Open co-founder roles, early hires and paid internships at University of Dundee ventures and our partners.",
 };
 
 function chip(active: boolean) {
@@ -34,26 +34,16 @@ export default async function CoFounders({ searchParams }: PageProps<"/co-founde
 
   return (
     <>
-      <section className="-mt-10 border-b-2 border-ink bg-estuary text-white">
-        <Container wide className="grid gap-10 py-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div>
-            <h1 className="font-display text-[clamp(2.5rem,6vw,4.75rem)]">Find the people to build it with.</h1>
-            <p className="mt-5 max-w-xl text-xl text-[#d7e1e4]">
-              Co-founders, first hires and paid internships at ventures across the University of Dundee, Abertay and
-              St Andrews. Or put yourself forward and let founders find you.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#roles" className="inline-flex min-h-11 items-center rounded-full bg-jute px-5 font-semibold text-on-jute hover:bg-white">
-                Browse {all.length ? `${all.length} open roles` : "open roles"}
-              </Link>
-              <Link href="/app/roles/new" className="inline-flex min-h-11 items-center rounded-full border-2 border-white px-5 font-semibold hover:bg-white hover:text-on-jute">
-                Post a role
-              </Link>
-            </div>
-          </div>
-          <Photo photo={photos.laptops} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] rounded-lg" />
-        </Container>
-      </section>
+      <PageHero
+        tone="estuary"
+        title="Find the people to build it with."
+        intro="Co-founders, first hires and paid internships at University of Dundee ventures and our partner universities. Or put yourself forward and let founders find you."
+        photo={photos.laptops}
+        actions={<>
+          <HeroLink href="#roles">Browse {all.length ? `${all.length} open roles` : "open roles"}</HeroLink>
+          <HeroLink href="/app/roles/new" variant="secondary">Post a role</HeroLink>
+        </>}
+      />
 
       <Container wide>
         <section id="roles" aria-labelledby="roles-h" className="scroll-mt-6 py-14">

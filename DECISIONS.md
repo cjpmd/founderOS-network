@@ -2,6 +2,11 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · One page header everywhere, and "University of Dundee and partners"
+- **Every public page except the home page opens with the same coloured band** as the co-founders page: big headline, intro, buttons and a photo where there is one (`PageHero` in `src/components/page-hero.tsx`). Colours rotate (dark green, green, blue, black) so neighbouring pages look different. Event, role and brief pages use a smaller headline for long titles. The members' area and admin pages keep their plain headers, because they're working tools, not pages to promote.
+- **Positioning: the University of Dundee leads, Abertay and St Andrews are partners.** Copy that gave the three universities equal billing now says "the University of Dundee and our partners". Eligibility wording still names all three, because their students and staff can all join.
+- **"We build it. We run it."** appears on the home page, in the footer, and on the About and How it works pages, stating that the University of Dundee builds and runs fndr through the CfE. It's set in `site.promise`.
+
 ## 2026-12-08 · One public contact address: the CfE's inbox
 - **entrepreneurship@dundee.ac.uk is the site's contact address everywhere** (footer, Start here, Resources, Experts, About, Programmes, Accessibility). It's the address the University publishes for the Centre for Entrepreneurship. It replaces the placeholder `hello@network.example` that the footer was showing. Main buttons still open the CfE's Microsoft Form; the address sits beside them for people who prefer email.
 - It's set once (`CFE_EMAIL` in `src/config/site.ts`) and a browser test checks every contact link uses it. Automated emails never use it (see HANDOFF).

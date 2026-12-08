@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroA, HeroLink, PageHero } from "@/components/page-hero";
 import { EventRow } from "@/components/events/event-row";
-import { Photo } from "@/components/photo";
-import { ButtonLink, Container } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { photos } from "@/config/photos";
-import { cfe } from "@/config/site";
+import { cfe, site } from "@/config/site";
 import { Proposed, ProposedNote } from "@/components/proposed";
 import { placesLeft, upcomingEvents } from "@/lib/public-data";
 
@@ -115,25 +115,18 @@ export default async function Start() {
   const left = await placesLeft(events);
   return (
     <>
-      <section className="-mt-10 border-b-2 border-ink">
-        <Container wide className="grid gap-10 py-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div>
-            <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)]">Start here</h1>
-            <p className="mt-5 max-w-xl text-xl text-ink/85">
-              Whether you want the skills, have an idea, hold research with commercial potential or run a growing
-              business, the {cfe.fullName} has a place for you. The network connects you to it, and to people at
-              Abertay and St Andrews too.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="#ways">Find your way in</ButtonLink>
-              <a href={cfe.contactFormUrl} rel="noopener" className="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-canvas">
-                Contact the CfE<span className="sr-only"> (opens a Microsoft Form)</span>
-              </a>
-            </div>
-          </div>
-          <Photo photo={photos.team} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] rounded-lg" />
-        </Container>
-      </section>
+      <PageHero
+        tone="estuary"
+        title="Start here"
+        intro={<>Whether you want the skills, have an idea, hold research with commercial potential or run a growing business, the {cfe.fullName} has a place for you. {site.name} connects you to it, and to our partners at Abertay and St Andrews.</>}
+        photo={photos.team}
+        actions={<>
+          <HeroLink href="#ways">Find your way in</HeroLink>
+          <HeroA href={cfe.contactFormUrl} rel="noopener" variant="secondary">
+            Contact the CfE<span className="sr-only"> (opens a Microsoft Form)</span>
+          </HeroA>
+        </>}
+      />
 
       <section id="ways" aria-labelledby="ways-h" className="scroll-mt-6 py-14">
         <Container wide>

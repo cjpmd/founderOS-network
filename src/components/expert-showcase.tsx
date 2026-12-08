@@ -39,7 +39,7 @@ export function ExpertShowcase() {
     <section aria-labelledby="showcase-h" className="mb-14">
       <h2 id="showcase-h" className="font-display text-4xl">Meet some of the experts</h2>
       <p className="mt-3 max-w-3xl text-lg text-muted">
-        Entrepreneurs in Residence, Professors in Practice and enterprise teams across the three universities.
+        Entrepreneurs in Residence, Professors in Practice and enterprise teams at the University of Dundee and our partners.
         Network members can ask for any of them through the CfE at{" "}
         <a className="text-accent underline underline-offset-4" href={`mailto:${cfe.email}`}>{cfe.email}</a>.
       </p>

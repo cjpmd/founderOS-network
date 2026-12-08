@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ButtonLink, Container, PageHeader } from "@/components/ui";
+import { ButtonLink, Container } from "@/components/ui";
+import { PageHero } from "@/components/page-hero";
 import { formatDate } from "@/lib/format";
 import { previewMode, previewStories } from "@/lib/preview-data";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -34,8 +35,9 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
   const videoId = story.youtube_id && /^[A-Za-z0-9_-]{6,20}$/.test(story.youtube_id) ? story.youtube_id : null;
 
   return (
-    <Container>
-      <PageHeader title={story.title} intro={story.summary} />
+    <>
+      <PageHero tone="sky" size="md" title={story.title} intro={story.summary} />
+      <Container className="pt-12">
       <p className="-mt-4 mb-6 text-sm text-muted">Published {formatDate(story.published_at)}</p>
       {videoId ? (
         <div className="aspect-video w-full max-w-3xl overflow-hidden rounded-xl border border-line bg-ink">
@@ -61,5 +63,6 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
         <ButtonLink href="/join">Join the network</ButtonLink>
       </div>
     </Container>
+    </>
   );
 }

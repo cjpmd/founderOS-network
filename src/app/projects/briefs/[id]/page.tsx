@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/page-hero";
 import { notFound } from "next/navigation";
 import { BriefCard, Tag, VentureMark } from "@/components/jobs/cards";
 import { ButtonLink, Container } from "@/components/ui";
@@ -19,21 +20,25 @@ export default async function BriefPage({ params }: PageProps<"/projects/briefs/
   if (!b) notFound();
   const more = (await publicBriefs()).filter((x) => x.id !== b.id).slice(0, 4);
   return (
-    <Container wide>
-      <p className="text-sm"><Link href="/projects#briefs" className="font-semibold text-accent underline underline-offset-4">All open briefs</Link></p>
-      <header className="mt-6 flex flex-wrap items-start gap-5 border-b-2 border-ink pb-8">
+    <>
+    <PageHero
+      tone="sky"
+      size="md"
+      title={b.title}
+      above={<Link href="/projects#briefs" className="label underline underline-offset-4">All open briefs</Link>}
+    >
+      <div className="mt-5 flex items-center gap-4">
         <VentureMark name={b.venture_name} size="lg" />
-        <div className="min-w-0 flex-1">
-          <h1 className="font-display text-4xl sm:text-5xl">{b.title}</h1>
-          <p className="mt-2 text-lg">A brief from {b.venture_name}{b.university ? `, ${b.university}` : ""}</p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
+        <p className="text-lg text-white/90">A brief from {b.venture_name}{b.university ? `, ${b.university}` : ""}</p>
+      </div>
+      <div className="mt-5 flex flex-wrap gap-1.5">
             <Tag strong>{briefTypeLabels[b.brief_type] ?? b.brief_type}</Tag>
             <Tag>{b.hours} hours</Tag>
             <Tag>{fmt(b.window_start)} to {fmt(b.window_end)}</Tag>
             <Tag>From level {b.min_level}</Tag>
-          </div>
-        </div>
-      </header>
+      </div>
+    </PageHero>
+    <Container wide>
       <div className="grid gap-10 py-10 lg:grid-cols-[1fr_22rem]">
         <div className="max-w-2xl space-y-8">
           <section aria-labelledby="v-h">
@@ -76,5 +81,6 @@ export default async function BriefPage({ params }: PageProps<"/projects/briefs/
         </section>
       ) : null}
     </Container>
+    </>
   );
 }

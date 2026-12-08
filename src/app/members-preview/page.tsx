@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ButtonLink, Card, Container, PageHeader } from "@/components/ui";
+import { ButtonLink, Card, Container } from "@/components/ui";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = { title: "Members area", robots: { index: false } };
 
@@ -14,11 +15,12 @@ const features: [string, string][] = [
 
 export default function MembersPreview() {
   return (
-    <Container>
-      <PageHeader
+    <>
+      <PageHero tone="ink"
         title="The members area isn't in this preview"
         intro="Signing in and everything behind it is built and tested, and opens when the network launches. Here's what members will be able to do."
       />
+      <Container className="pt-12">
       <ul className="grid gap-4 sm:grid-cols-2">
         {features.map(([who, what]) => (
           <li key={who}>
@@ -31,5 +33,6 @@ export default function MembersPreview() {
       </ul>
       <div className="mt-8"><ButtonLink href="/how-it-works">How it works</ButtonLink></div>
     </Container>
+    </>
   );
 }

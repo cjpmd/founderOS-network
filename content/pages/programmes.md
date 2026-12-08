@@ -42,7 +42,7 @@ With the Portfolio of Innovation and Research and Innovation Services: making th
 - **Innovation Forums** bring disciplines and external partners together around live funding calls and shared challenges. They identify expertise and needs, test early ideas, raise IP questions early, and link ideas to Knowledge Transfer Partnerships, Accelerated Knowledge Transfer, Innovation Vouchers and EPSRC Prosperity Partnerships, aiming at technology readiness level 5 and above. Promising ideas get follow-up support in a "Living Lab" approach.
 - **A longer-term ambition** for a Scottish Catapult for Business Innovation.
 
-**Through the network:** [Innovation Forums](/events?type=innovation_forum), and experts from all three universities.
+**Through the network:** [Innovation Forums](/events?type=innovation_forum), and experts from the University of Dundee and our partners.
 
 ## 4. Spin-out Academy
 

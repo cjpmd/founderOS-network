@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Card, Container, Notice, PageHeader } from "@/components/ui";
+import { Card, Container, Notice } from "@/components/ui";
+import { PageHero } from "@/components/page-hero";
 import { formatDate } from "@/lib/format";
 import { previewMode, previewStories } from "@/lib/preview-data";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -25,11 +26,12 @@ export default async function StoriesPage() {
     : { data: (previewMode() ? previewStories : []) as StoryRow[] };
 
   return (
-    <Container>
-      <PageHeader
+    <>
+      <PageHero tone="sky"
         title="Founder stories"
         intro="What network founders are building, what's working and what isn't. Every founder approves their story before it's published."
       />
+      <Container className="pt-12">
       {(data ?? []).length === 0 ? <Notice>No stories published yet.</Notice> : null}
       <ul className="grid gap-4 sm:grid-cols-2">
         {(data ?? []).map((s) => (
@@ -46,5 +48,6 @@ export default async function StoriesPage() {
         ))}
       </ul>
     </Container>
+    </>
   );
 }

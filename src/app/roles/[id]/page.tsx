@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/page-hero";
 import { notFound } from "next/navigation";
 import { RoleCard, Tag, VentureMark } from "@/components/jobs/cards";
 import { ButtonLink, Container } from "@/components/ui";
@@ -19,21 +20,25 @@ export default async function RolePage({ params }: PageProps<"/roles/[id]">) {
   if (!r) notFound();
   const more = (await publicRoles()).filter((x) => x.id !== r.id).slice(0, 4);
   return (
-    <Container wide>
-      <p className="text-sm"><Link href="/co-founders#roles" className="font-semibold text-accent underline underline-offset-4">All open roles</Link></p>
-      <header className="mt-6 flex flex-wrap items-start gap-5 border-b-2 border-ink pb-8">
+    <>
+    <PageHero
+      tone="estuary"
+      size="md"
+      title={r.title}
+      above={<Link href="/co-founders#roles" className="label underline underline-offset-4">All open roles</Link>}
+    >
+      <div className="mt-5 flex items-center gap-4">
         <VentureMark name={r.venture_name} size="lg" />
-        <div className="min-w-0 flex-1">
-          <h1 className="font-display text-4xl sm:text-5xl">{r.title}</h1>
-          <p className="mt-2 text-lg">{r.venture_name}{r.university ? `, ${r.university}` : ""}</p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
+        <p className="text-lg text-white/90">{r.venture_name}{r.university ? `, ${r.university}` : ""}</p>
+      </div>
+      <div className="mt-5 flex flex-wrap gap-1.5">
             <Tag strong>{roleTypeLabels[r.type] ?? r.type}</Tag>
             <Tag>{payLabels[r.pay] ?? r.pay}</Tag>
             {r.commitment ? <Tag>{r.commitment}</Tag> : null}
             <Tag>Stage: {stageLabels[r.venture_stage] ?? r.venture_stage}</Tag>
-          </div>
-        </div>
-      </header>
+      </div>
+    </PageHero>
+    <Container wide>
       <div className="grid gap-10 py-10 lg:grid-cols-[1fr_22rem]">
         <div className="max-w-2xl">
           <section aria-labelledby="about-h">
@@ -79,5 +84,6 @@ export default async function RolePage({ params }: PageProps<"/roles/[id]">) {
         </section>
       ) : null}
     </Container>
+    </>
   );
 }

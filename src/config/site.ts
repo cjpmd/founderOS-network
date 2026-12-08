@@ -10,7 +10,10 @@ export const site = {
   /** Shown under the wordmark and in page titles. */
   subtitle: "Tayside Founder Network",
   shortName: "fndr",
-  tagline: "Find co-founders, real projects and the right expert, across Tayside's universities.",
+  tagline: "Find co-founders, real projects and the right expert. Built and run by the University of Dundee, with our partners.",
+  /** The University of Dundee builds and runs fndr; Abertay and St Andrews take part as partners. */
+  lead: "University of Dundee",
+  promise: "We build it. We run it.",
   /** Public contact for the network: the CfE runs it day to day. */
   contactEmail: CFE_EMAIL,
   /** Mirrors FOUNDEROS_INTEGRATION_ENABLED. Off by default. */

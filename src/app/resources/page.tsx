@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, PageHeader } from "@/components/ui";
+import { Container } from "@/components/ui";
+import { PageHero } from "@/components/page-hero";
 import { resourceGroups, stageLabels } from "@/config/resources";
 import { cfe } from "@/config/site";
 
@@ -19,11 +20,12 @@ export default async function Resources({ searchParams }: PageProps<"/resources"
   const { stage } = await searchParams;
   const s = typeof stage === "string" && stage in stageLabels ? (stage as keyof typeof stageLabels) : null;
   return (
-    <Container wide>
-      <PageHeader
+    <>
+      <PageHero tone="accent"
         title="The Resource Map"
         intro="Most founders leave money on the table because nobody tells them it exists. Here's what Tayside founders can claim, from grants and competitions to free cloud credits."
       />
+      <Container wide className="pt-12">
       <nav aria-label="Filter by stage" className="mb-8 flex flex-wrap items-center gap-2">
         <span className="mr-1 font-semibold">Where are you?</span>
         <Link href="/resources" className={chip(!s)} aria-current={!s ? "page" : undefined}>Everything</Link>
@@ -84,5 +86,6 @@ export default async function Resources({ searchParams }: PageProps<"/resources"
       </section>
       <p className="mt-6 text-sm text-muted">Amounts and rules change. Each name links to the programme&apos;s own website: check it before applying. Links checked December 2026.</p>
     </Container>
+    </>
   );
 }

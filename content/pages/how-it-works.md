@@ -1,6 +1,6 @@
 ---
 title: How it works
-intro: One network shared by the University of Dundee, Abertay University and the University of St Andrews. Join once and you can use all of it.
+intro: Built and run by the University of Dundee, with our partners at Abertay University and the University of St Andrews. Join once and you can use all of it.
 photo: laptops
 ---
 
@@ -31,4 +31,4 @@ If you have an idea and don't know where to begin, go to [start here](/start).
 
 ## Who runs it
 
-The network is run jointly with its member universities. See [About and governance](/about).
+We build it. We run it. The University of Dundee Centre for Entrepreneurship runs the network day to day, and our partner universities take part through named contacts. See [About and governance](/about).

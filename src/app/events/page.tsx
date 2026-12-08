@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroA, HeroLink, PageHero } from "@/components/page-hero";
 import { DateBlock } from "@/components/events/date-block";
 import { EventRow } from "@/components/events/event-row";
 import { Photo } from "@/components/photo";
 import { Container } from "@/components/ui";
-import { eventPhoto } from "@/config/photos";
+import { eventPhoto, photos } from "@/config/photos";
 import { audienceText, dateParts, kindLabel, timeRange } from "@/lib/events";
 import { eventTypeLabels } from "@/lib/format";
 import { placesLeft, upcomingEvents } from "@/lib/public-data";
 
 export const metadata: Metadata = {
   title: "What's on",
-  description: "Matching nights, open sessions, Idea Surgeries, masterclasses, founder treks, competitions and Demo Day across Tayside's universities.",
+  description: "Matching nights, open sessions, Idea Surgeries, masterclasses, founder treks, competitions and Demo Day, led by the University of Dundee with our partners.",
 };
 
 const audiences: Record<string, string> = { public: "Open to everyone", members: "For members", funders: "For funders" };
@@ -51,20 +52,18 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
   };
 
   return (
-    <Container wide>
-      <header className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-ink pb-8">
-        <div>
-          <h1 className="font-display text-5xl sm:text-6xl">What&apos;s on</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted">
-            Meet co-founders, learn from practitioners, get your idea looked at and show what you&apos;ve built. Most
-            events are free.
-          </p>
-        </div>
-        <div className="flex flex-col gap-2 text-[0.95rem] font-semibold">
-          <a href="/events/feed.ics" className="text-accent underline underline-offset-4">Add every event to your calendar</a>
-          <Link href="/events/past" className="text-accent underline underline-offset-4">Past events and recordings</Link>
-        </div>
-      </header>
+    <>
+    <PageHero
+      tone="ink"
+      title="What's on"
+      intro="Meet co-founders, learn from practitioners, get your idea looked at and show what you've built. Most events are free."
+      photo={photos.audience}
+      actions={<>
+        <HeroA href="/events/feed.ics">Add every event to your calendar</HeroA>
+        <HeroLink href="/events/past" variant="secondary">Past events and recordings</HeroLink>
+      </>}
+    />
+    <Container wide className="pt-2">
 
       {featured ? (
         <Link href={`/events/${featured.id}`} className="group mt-10 grid overflow-hidden rounded-lg bg-estuary text-white md:grid-cols-2">
@@ -113,5 +112,6 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
         )}
       </div>
     </Container>
+    </>
   );
 }
