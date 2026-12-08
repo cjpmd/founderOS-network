@@ -14,5 +14,5 @@ TODO-LEGAL: full privacy notice to be supplied before launch, following the data
 - If you register interest as a funder, we keep your name, organisation, email and message so the network team can contact you. We don't share them.
 - If you ask for support, we pass your request to the team you're referred to.
 - We don't collect your date of birth, home address or sensitive personal information.
-- Inactive profiles are deleted after 12 months, after two reminders. You can delete your account and download your data at any time.
+- If you don't sign in for 12 months, we email you twice, two weeks apart, then delete your account. You can download your data or delete your account at any time from "Account and data" in the members area.
 - We don't use advertising or tracking cookies.

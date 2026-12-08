@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { Container } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function MembersLayout({ children }: LayoutProps<"/app">) {
   const user = await requireUser();
+  // Keeps the account from being treated as inactive. Writes at most once a day.
+  await (await createClient()).rpc("touch_activity");
   const canApprove = user.isAdmin || user.universityAdminFor.length > 0;
   const links: [string, string][] = [
     ["/app", "Dashboard"],
@@ -23,6 +26,7 @@ export default async function MembersLayout({ children }: LayoutProps<"/app">) {
     ...(user.universityAdminFor.length ? ([["/app/university", "My university"]] as [string, string][]) : []),
     ["/app/expert", "Offer expertise"],
     ["/app/request-role", "Request a role"],
+    ["/app/account", "Account and data"],
     ...(canApprove ? ([["/app/approvals", "Approvals"]] as [string, string][]) : []),
     ...(user.isAdmin ? ([["/admin", "Network admin"]] as [string, string][]) : []),
   ];

@@ -2,6 +2,20 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-08 · Phase 7 build choices (admin, figures, privacy tools)
+- **Small numbers are hidden in the database**, not on the page: any count or total from 1 to 4 comes back as "fewer than 5", and rates and averages need at least 5 behind them. So the CSV and any future screen can't leak them. University contacts can ask only for their own university's figures. Zero is shown.
+- **Account deletion happens straight away**, after typing "delete my account". The spec allows up to 30 days. Immediate deletion is simpler to explain and to prove. Alternative considered: a 14-day grace period with cancel, which adds a state to every query.
+- **What deletion does:**
+  - Records other people rely on are kept without the link to the person: briefs, check-ins, feedback, role posts, decisions. The foreign keys were changed to "set null" so deletion can never be blocked.
+  - Shared ventures pass to the longest-standing teammate; solo ventures are deleted.
+  - The person's own placements are deleted with them. The university keeps the official record of credit and marks.
+  - Alternative considered: anonymising placements to keep completion figures. Revisit with the universities (see data-map `TODO-LEGAL`).
+- **The last network admin can't delete their account or lose the role**, so the network can't be left without an admin.
+- **Inactivity:** a first warning at 12 months, a second two weeks later, deletion two weeks after that. Any visit to the members area resets it. The update is written at most once a day. Admins are excluded.
+- **Suspension** hides the profile and removes member access. Reinstating restores membership for students, staff and graduates, and "account only" for partners.
+- **Data export** is one JSON file built by a database function, so it covers every table in one place.
+- **The audit log page filters by action prefix and pages by ID.** Details are shown as stored. No personal data is written to the log's details, only IDs.
+
 ## 2026-12-08 · Phase 6 build choices (experts, events, stories, funders, support)
 - **People from outside the universities can create an account** ("An expert or funder from outside the universities" on the join page). They aren't members: they can't see profiles, ventures or the roles board. Experts apply through `/app/expert`; funders register interest on `/funders` and the network team grants the funder partner role. Alternative considered: invite-only accounts for partners, which needs real email sending first.
 - **Experts are matched by hand.** The network team assigns each founder request to an approved expert, with experts who list that area shown first. Once assigned, the expert and the venture team can see each other's email and the expert can see the venture. No automatic matching yet: the pool will be small.

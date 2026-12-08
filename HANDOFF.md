@@ -37,6 +37,7 @@ Claude doesn't do any of these (no real keys, emails or deployments). They're li
 
 13. Run `select public.flag_overdue_checkins();` daily to flag placements with overdue check-ins.
 17. Run `select public.send_event_reminders();` hourly (or at least daily) to email reminders the day before each event.
+21. Run `select public.process_inactive_accounts();` daily to warn and then delete accounts inactive for 12 months. Turn this on only after the privacy notice is live, and after a dry run: count who would be affected with `select count(*) from public.profiles where last_active_at < now() - interval '12 months';`.
 
 ## Credentials
 
@@ -60,3 +61,8 @@ Claude doesn't do any of these (no real keys, emails or deployments). They're li
 18. Agree the support routes with the Centre for Entrepreneurship, the Legal Collaborative and Business Gateway (who receives referrals, and how). The list is in `src/app/admin/support/page.tsx`.
 19. The funder interest form is public. Before launch, add rate limiting (for example in the hosting platform or a Supabase Edge Function) and, if spam appears, a CAPTCHA that respects privacy and accessibility.
 20. Agree the expert code of conduct and conflict-of-interest wording with the CfE (`src/app/app/expert/expert-form.tsx`).
+
+## Data protection
+
+22. Complete `docs/network/dpia-outline.md` with the data protection officer, and settle the `TODO-LEGAL` items in `docs/network/data-map.md`: the controller arrangement, and retention for placements, guests, funder interest, the outbox and the audit log.
+23. If someone asks by email to be deleted, an admin runs `select public.delete_user_account('<user id>', 'request by email');` in the Supabase SQL editor. Find the ID on the Members admin page or in `auth.users`.

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { MetricsTables } from "@/components/metrics-table";
 import { ButtonLink, Card, PageHeader } from "@/components/ui";
+import type { MetricRow } from "@/lib/metrics";
 import { requireUser } from "@/lib/auth";
 import { credentialLabels, formatDate, placementStatusLabels } from "@/lib/format";
 import { suppress, type RegisterRow } from "@/lib/register";
@@ -16,15 +18,18 @@ export default async function UniversityPage() {
 
   const registers = await Promise.all(
     (unis ?? []).map(async (u) => {
-      const { data } = await supabase.rpc("applied_learning_register", { p_university: u.id });
-      return { uni: u, rows: (data ?? []) as RegisterRow[] };
+      const [{ data }, { data: m }] = await Promise.all([
+        supabase.rpc("applied_learning_register", { p_university: u.id }),
+        supabase.rpc("network_metrics", { p_university: u.id }),
+      ]);
+      return { uni: u, rows: (data ?? []) as RegisterRow[], metrics: (m ?? []) as MetricRow[] };
     }),
   );
 
   return (
     <>
       <PageHeader title="My university" intro="Your applied-learning register: every placement on your university's modules. Useful evidence for accreditation, such as AACSB." />
-      {registers.map(({ uni, rows }) => {
+      {registers.map(({ uni, rows, metrics }) => {
         const by = (s: string) => rows.filter((r) => r.status === s).length;
         const credits = rows.filter((r) => r.status === "completed").reduce((t, r) => t + r.credits, 0);
         const rated = rows.filter((r) => r.founder_rating != null);
@@ -72,6 +77,12 @@ export default async function UniversityPage() {
                 </tbody>
               </table>
             </div>
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-lg font-semibold">Figures for {uni.name}</h3>
+              <ButtonLink href={`/metrics-csv?university=${uni.id}`} variant="secondary" prefetch={false}>Download figures (CSV)</ButtonLink>
+            </div>
+            <p className="mb-4 mt-1 text-sm text-muted">Numbers from 1 to 4 are hidden so individuals can&apos;t be identified.</p>
+            <MetricsTables rows={metrics} level={4} idPrefix={`m-${uni.id}`} />
           </section>
         );
       })}

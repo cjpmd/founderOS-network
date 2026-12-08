@@ -55,7 +55,7 @@ test("unknown pages return 404", async ({ page }) => {
 });
 
 test("members pages send signed-out visitors to sign in", async ({ page }) => {
-  for (const path of ["/app/people", "/app/roles", "/app/expert", "/app/support", "/admin", "/admin/experts", "/admin/stories"]) {
+  for (const path of ["/app/people", "/app/roles", "/app/expert", "/app/support", "/app/account", "/admin", "/admin/experts", "/admin/stories", "/admin/metrics", "/admin/audit", "/admin/members"]) {
     await page.goto(path);
     // With no session (and no Supabase here), you never see members content.
     await expect(page.getByRole("heading", { name: "People" })).toHaveCount(0);

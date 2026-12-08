@@ -52,19 +52,20 @@ Status: **in progress** · Follows `SPEC-network.md`. ⏸ marks a review checkpo
 - [x] Flow test for the whole placement journey (database level; browser tests need a running Supabase)
 - [x] **Review: placements work end to end** (approved 2026-12-08)
 
-## Phase 6: Skills exchange, events, stories, funders, support
+## Phase 6: Skills exchange, events, stories, funders, support ✅
 - [x] Expert application, approval, requests, manual matching, hours ledger
 - [x] Events with registration, waitlist, `.ics`, mocked reminders
 - [x] Stories with sign-off and IP gates, YouTube (nocookie) embeds, captions check
 - [x] Funder interest form and event-only access
 - [x] Support referral form routing to the CfE
-- [ ] **Review: Phase 6** ← you are here
+- [x] **Review: Phase 6** (approved 2026-12-08)
 
 ## Phase 7: Admin, metrics, privacy tools
-- [ ] Admin console, audit log
-- [ ] Metrics pages with suppression and CSV export (admin and university admin)
-- [ ] Data export and account deletion; inactivity job (mocked emails)
-- [ ] `data-map.md` and `dpia-outline.md`
+- [x] Admin console, audit log
+- [x] Metrics pages with suppression and CSV export (admin and university admin)
+- [x] Data export and account deletion; inactivity job (mocked emails)
+- [x] `data-map.md` and `dpia-outline.md`
+- [ ] **Review: Phase 7** ← you are here
 
 ## Phase 8: Hardening and handoff ⏸
 - [ ] Full test suite green; accessibility pass; mobile pass

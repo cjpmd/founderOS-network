@@ -36,7 +36,7 @@ export default async function AdminHome() {
   ];
   return (
     <>
-      <PageHeader title="Network admin" intro="What needs attention. Full metrics arrive in Phase 7." />
+      <PageHeader title="Network admin" intro="What needs attention. See Figures for the network's numbers." />
       <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {tiles.map(([label, n, href]) => (
           <li key={label}>

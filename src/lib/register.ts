@@ -12,7 +12,7 @@ export function suppress(n: number): string {
   return n > 0 && n < 5 ? "fewer than 5" : String(n);
 }
 
-function csvCell(value: unknown): string {
+export function csvCell(value: unknown): string {
   let s = value == null ? "" : String(value);
   // Stop spreadsheet apps treating a cell as a formula.
   if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;

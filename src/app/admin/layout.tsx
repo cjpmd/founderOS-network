@@ -16,6 +16,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
           <li><Link href="/admin/funders" className="hover:text-accent">Funders</Link></li>
           <li><Link href="/admin/support" className="hover:text-accent">Support</Link></li>
           <li><Link href="/app/approvals" className="hover:text-accent">Approvals</Link></li>
+          <li><Link href="/admin/members" className="hover:text-accent">Members</Link></li>
+          <li><Link href="/admin/metrics" className="hover:text-accent">Figures</Link></li>
+          <li><Link href="/admin/audit" className="hover:text-accent">Audit log</Link></li>
           <li><Link href="/app" className="hover:text-accent">Back to members area</Link></li>
         </ul>
       </nav>
