@@ -4,21 +4,25 @@ import { Button, Card, PageHeader } from "@/components/ui";
 import { formatDate } from "@/lib/format";
 import { requireMember } from "@/lib/members";
 import { createClient } from "@/lib/supabase/server";
-import { answerIntro } from "./actions";
+import { answerIntro, recordCheckin } from "./actions";
+import { checkinsDue, type Checkin } from "@/lib/checkins";
 
 export const metadata: Metadata = { title: "Introductions" };
 
-type Intro = { id: string; from_user: string; to_user: string; note: string; status: string; created_at: string; expires_at: string };
+type Intro = { id: string; from_user: string; to_user: string; note: string; status: string; created_at: string; expires_at: string; responded_at: string | null };
 
 export default async function IntrosPage() {
   const user = await requireMember("/app/intros");
   const supabase = await createClient();
   const { data } = await supabase
     .from("intro_requests")
-    .select("id, from_user, to_user, note, status, created_at, expires_at")
+    .select("id, from_user, to_user, note, status, created_at, expires_at, responded_at")
     .order("created_at", { ascending: false })
     .returns<Intro[]>();
   const intros = data ?? [];
+  const { data: checkins } = await supabase.from("intro_checkins").select("intro_id, outcome, updated_at").eq("user_id", user.id).returns<Checkin[]>();
+  const due = checkinsDue(intros, checkins ?? []);
+  const outcomeOf = (id: string) => checkins?.find((c) => c.intro_id === id)?.outcome;
   const nowIso = new Date().toISOString();
   const isLive = (i: Intro) => i.status === "pending" && i.expires_at > nowIso;
 
@@ -46,6 +50,29 @@ export default async function IntrosPage() {
   return (
     <>
       <PageHeader title="Introductions" intro="Requests expire after 21 days. Email addresses are shared only when the other person accepts." />
+
+      {due.length ? (
+        <section aria-labelledby="checkin-h" className="mb-10 rounded-lg border-2 border-ink bg-jute/25 p-5">
+          <h2 id="checkin-h" className="text-xl font-semibold">Did you meet?</h2>
+          <p className="mt-1 text-sm text-muted">A quick check-in a week after you connect. It helps us improve matching. Only you see your answer.</p>
+          <ul className="mt-4 space-y-3">
+            {due.map((i) => {
+              const other = i.from_user === user.id ? i.to_user : i.from_user;
+              return (
+                <li key={i.id} className="flex flex-wrap items-center gap-3">
+                  <span className="font-semibold">{name(other)}</span>
+                  <form action={recordCheckin} className="flex flex-wrap gap-2">
+                    <input type="hidden" name="id" value={i.id} />
+                    <Button name="outcome" value="met" type="submit">Yes, we met</Button>
+                    <Button name="outcome" value="not_yet" type="submit" variant="secondary">Not yet</Button>
+                    <Button name="outcome" value="not_a_fit" type="submit" variant="secondary">Not a fit</Button>
+                  </form>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
 
       <section aria-labelledby="received-h">
         <h2 id="received-h" className="text-xl font-semibold">Waiting for you ({received.length})</h2>
@@ -80,6 +107,8 @@ export default async function IntrosPage() {
               <li key={i.id} className="flex flex-wrap gap-x-3">
                 <Link href={`/app/people/${other}`} className="font-semibold hover:text-accent">{name(other)}</Link>
                 {emailFor[i.id] ? <a href={`mailto:${emailFor[i.id]}`} className="text-accent underline">{emailFor[i.id]}</a> : null}
+                {outcomeOf(i.id) === "met" ? <span className="text-sm text-muted">Met</span> : null}
+                {outcomeOf(i.id) === "not_a_fit" ? <span className="text-sm text-muted">Not a fit</span> : null}
               </li>
             );
           })}

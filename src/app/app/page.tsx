@@ -8,6 +8,9 @@ import { requireUser } from "@/lib/auth";
 import { roleLabels } from "@/lib/labels";
 import { upcomingEvents } from "@/lib/public-data";
 import { createClient } from "@/lib/supabase/server";
+import { checkinsDue, type Checkin } from "@/lib/checkins";
+import { matchingGaps, rankProfiles } from "@/lib/matching";
+import { PROFILE_COLUMNS, type MemberProfile } from "@/lib/members";
 
 export const metadata: Metadata = { title: "Home" };
 
@@ -31,6 +34,27 @@ export default async function Dashboard() {
     upcomingEvents(3),
   ]);
   const p = profileRes.data;
+
+  // Co-founder matching: check-ins due and this week's top suggestions.
+  let checkinCount = 0;
+  let topMatches: { user_id: string; display_name: string; reasons: string[] }[] = [];
+  let gaps: string[] = [];
+  if (user.isMember) {
+    const [{ data: me }, { data: intros }, { data: checkins }, { data: others }] = await Promise.all([
+      supabase.from("profiles").select(PROFILE_COLUMNS).eq("user_id", user.id).maybeSingle<MemberProfile>(),
+      supabase.from("intro_requests").select("id, from_user, to_user, status, responded_at, created_at")
+        .returns<{ id: string; from_user: string; to_user: string; status: string; responded_at: string | null; created_at: string }[]>(),
+      supabase.from("intro_checkins").select("intro_id, outcome, updated_at").eq("user_id", user.id).returns<Checkin[]>(),
+      supabase.from("profiles").select(PROFILE_COLUMNS).eq("visible_in_browse", true).eq("membership_status", "approved")
+        .neq("user_id", user.id).limit(300).returns<MemberProfile[]>(),
+    ]);
+    checkinCount = checkinsDue(intros ?? [], checkins ?? []).length;
+    if (me) {
+      gaps = matchingGaps(me);
+      const known = new Set((intros ?? []).flatMap((i) => [i.from_user, i.to_user]));
+      topMatches = rankProfiles(me, others ?? []).filter((o) => !known.has(o.user_id) && !o.blocked && o.score >= 20).slice(0, 3);
+    }
+  }
   const ventures = (ventureRes.data ?? []).flatMap((r) => (r.ventures ? [r.ventures] : []));
 
   const checklist: [boolean, string, string][] = [
@@ -45,6 +69,7 @@ export default async function Dashboard() {
   const todo: [number, string, string][] = (
     [
       [introsWaiting, introsWaiting === 1 ? "introduction request waiting for you" : "introduction requests waiting for you", "/app/intros"],
+      [checkinCount, checkinCount === 1 ? "introduction to check in on: did you meet?" : "introductions to check in on: did you meet?", "/app/intros#checkin-h"],
       [applicationsWaiting, applicationsWaiting === 1 ? "application to one of your roles" : "applications to your roles", "/app/ventures"],
       [placementsActive, placementsActive === 1 ? "placement in progress" : "placements in progress", "/app/projects"],
       [approvalsWaiting, approvalsWaiting === 1 ? "role request to approve" : "role requests to approve", "/app/approvals"],
@@ -120,6 +145,33 @@ export default async function Dashboard() {
           ))}
         </ul>
       </section>
+
+      {user.isMember && (topMatches.length || gaps.length) ? (
+        <section aria-labelledby="match-h" className="mt-10">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 id="match-h" className="font-wide text-xl">Your best matches this week</h2>
+            <Link href="/app/people" className="text-sm font-semibold text-accent underline">All people</Link>
+          </div>
+          {gaps.length ? (
+            <p className="mt-2 text-muted">
+              Add {gaps.join(", ")} for better suggestions.{" "}
+              <Link href="/app/profile#matching" className="font-semibold text-accent underline">Matching preferences</Link>
+            </p>
+          ) : null}
+          {topMatches.length ? (
+            <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+              {topMatches.map((m) => (
+                <li key={m.user_id}>
+                  <Link href={`/app/people/${m.user_id}`} className="flex h-full flex-col rounded-lg border-2 border-line bg-surface p-4 hover:border-ink">
+                    <span className="font-wide text-lg">{m.display_name || "Member"}</span>
+                    <span className="mt-1 text-sm text-muted">{m.reasons[0]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
 
       <div className="mt-10 grid gap-8 xl:grid-cols-2">
         {user.isMember ? (

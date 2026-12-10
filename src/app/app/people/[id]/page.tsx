@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card, Notice, PageHeader } from "@/components/ui";
 import { lookingForLabels } from "@/lib/format";
-import { scoreMatch } from "@/lib/matching";
+import { requestById } from "@/config/requests";
+import { founderStageLabels, scoreMatch, skillAreaLabels } from "@/lib/matching";
 import { PROFILE_COLUMNS, isUuid, requireMember, type MemberProfile } from "@/lib/members";
 import { createClient } from "@/lib/supabase/server";
 import { IntroForm } from "./intro-form";
@@ -45,6 +46,10 @@ export default async function PersonPage({ params }: PageProps<"/app/people/[id]
           <p className="font-semibold">{lookingForLabels[person.looking_for]}</p>
           {person.bio ? <p className="mt-3 whitespace-pre-line">{person.bio}</p> : null}
           <dl className="mt-4 grid grid-cols-[8rem_1fr] gap-y-2 text-sm">
+            {person.skill_areas?.length ? (<><dt className="font-semibold">Brings</dt><dd>{person.skill_areas.map((a) => skillAreaLabels[a]).join(", ")}</dd></>) : null}
+            {person.wants_skill_areas?.length ? (<><dt className="font-semibold">Looking for</dt><dd>{person.wants_skill_areas.map((a) => skillAreaLabels[a]).join(", ")}</dd></>) : null}
+            {person.founder_stage ? (<><dt className="font-semibold">Idea</dt><dd>{founderStageLabels[person.founder_stage]}</dd></>) : null}
+            {person.request_ids?.length ? (<><dt className="font-semibold">Requests</dt><dd>{person.request_ids.map((r) => requestById(r)?.title).filter(Boolean).join("; ")}</dd></>) : null}
             {person.skills.length ? (<><dt className="font-semibold">Skills</dt><dd>{person.skills.join(", ")}</dd></>) : null}
             {person.sectors.length ? (<><dt className="font-semibold">Interested in</dt><dd>{person.sectors.join(", ")}</dd></>) : null}
             {person.hours_per_week != null ? (<><dt className="font-semibold">Hours a week</dt><dd>{person.hours_per_week}</dd></>) : null}

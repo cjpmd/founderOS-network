@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 const publicPages = [
   "/", "/join", "/how-it-works", "/co-founders", "/projects", "/academics", "/experts", "/events",
   "/stories", "/founders", "/universities", "/funders", "/about", "/privacy", "/accessibility", "/terms",
-  "/co-founder-agreements", "/account-deleted", "/start", "/resources", "/impact", "/programmes",
+  "/co-founder-agreements", "/account-deleted", "/start", "/requests", "/resources", "/impact", "/programmes",
   "/credentials", "/events/past", "/competitions",
 ];
 
@@ -196,4 +196,12 @@ test("no page mentions the July proposal or marks things as proposed", async ({ 
     await page.goto(path);
     await expect(page.locator("main")).not.toContainText(/relaunch proposal|operating model|Proposed/);
   }
+});
+
+test("Requests for Startups lists every request and links to matching", async ({ page }) => {
+  await page.goto("/requests");
+  await expect(page.getByRole("heading", { level: 1, name: "Requests for Startups" })).toBeVisible();
+  const finders = page.getByRole("link", { name: "Find people for this" });
+  expect(await finders.count()).toBeGreaterThanOrEqual(8);
+  await expect(finders.first()).toHaveAttribute("href", /\/app\/people\?request=/);
 });

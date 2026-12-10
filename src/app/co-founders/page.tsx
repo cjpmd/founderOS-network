@@ -84,11 +84,15 @@ export default async function CoFounders({ searchParams }: PageProps<"/co-founde
       <section aria-labelledby="how-h" className="border-y-2 border-ink bg-surface py-14">
         <Container wide>
           <h2 id="how-h" className="font-display text-4xl">Looking for a co-founder?</h2>
+          <p className="mt-3 max-w-2xl text-lg text-muted">
+            Matching works like Y Combinator&apos;s: tell us what you bring, what you need and how much time you have,
+            and we suggest the best fits each week.
+          </p>
           <ol className="mt-8 grid gap-8 md:grid-cols-4">
             {[
-              ["Make a profile", "Your skills, what you're looking for and your hours. It stays hidden until you choose to show it to members. Never public, never on search engines."],
-              ["Browse people", "People who complement you come first: a designer sees developers. People at other universities get a boost, because that's who you haven't met."],
-              ["Ask for an introduction", "Add a short note. Only if they say yes do you both see each other's email."],
+              ["Set your preferences", "What you bring, what you're looking for, your hours and the hours you need from a co-founder. Hidden until you choose to show it."],
+              ["Get weekly matches", "The best fits come first, with the reasons: a salesperson with an idea sees engineers who want to join one. Other universities get a boost."],
+              ["Ask for an introduction", "Add a short note. Only if they say yes do you both see each other's email. We check in a week later."],
               ["Try a sprint first", "Work together for two to four weeks before committing. Then agree roles and equity in writing."],
             ].map(([t, d], i) => (
               <li key={t} className="border-t-2 border-ink pt-3">
@@ -100,6 +104,7 @@ export default async function CoFounders({ searchParams }: PageProps<"/co-founde
           </ol>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/join">Make your profile</ButtonLink>
+            <ButtonLink href="/requests" variant="secondary">No idea yet? Requests for Startups</ButtonLink>
             <ButtonLink href="/co-founder-agreements" variant="secondary">How to agree it in writing</ButtonLink>
           </div>
         </Container>

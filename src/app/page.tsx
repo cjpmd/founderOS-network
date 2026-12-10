@@ -13,6 +13,7 @@ import { courses } from "@/config/courses";
 import { SeriesSpotlight } from "@/components/events/spotlight";
 import { PerksCarousel } from "@/components/perks";
 import { perks } from "@/config/perks";
+import { requestsSeason, startupRequests } from "@/config/requests";
 import { placesLeft, publicBriefs, publicCounters, publicRoles, publishedStories, upcomingEvents } from "@/lib/public-data";
 
 const ways = [
@@ -143,6 +144,30 @@ export default async function Home() {
               )}
             </div>
           </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="rfs-h" className="border-t-2 border-ink py-16">
+        <Container wide>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="label text-accent">Requests for Startups · {requestsSeason}</p>
+              <h2 id="rfs-h" className="font-display mt-2 text-4xl sm:text-5xl">What we&apos;d love you to build</h2>
+              <p className="mt-3 text-lg text-muted">Ventures drawn from Tayside&apos;s strengths. Pick one and we&apos;ll help you find the people.</p>
+            </div>
+            <ButtonLink href="/requests" variant="secondary">All {startupRequests.length} requests</ButtonLink>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {startupRequests.slice(0, 4).map((r) => (
+              <li key={r.id}>
+                <Link href={`/requests#${r.id}`} className="group flex h-full flex-col rounded-lg border-2 border-ink bg-surface p-5 hover:bg-ink hover:text-canvas">
+                  <span className="label text-sm text-accent group-hover:text-jute">{r.sector}</span>
+                  <span className="font-wide mt-2 text-xl leading-snug">{r.title}</span>
+                  <span className="mt-2 text-[0.95rem] opacity-80">{r.pitch}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
