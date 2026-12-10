@@ -21,7 +21,7 @@ export default async function NewBriefPage({ searchParams }: PageProps<"/app/bri
     <>
       <PageHeader
         title="Post a brief for students"
-        intro="Students on credit-bearing modules can work on it as part of their degree. Module leaders decide whether it fits their module, and nobody contacts you until they approve."
+        intro="Students take it on as part of a course and earn credit for it. Three short steps. Nobody contacts you until a module leader approves."
       />
       {ventures.length === 0 ? (
         <>

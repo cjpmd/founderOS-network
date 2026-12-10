@@ -1,8 +1,7 @@
 /**
- * The Resource Map: grants, competitions, credits and support founders are
- * eligible for. From the CfE operating model (Appendix A) and the signposting in
- * the CfE relaunch proposal (27 July 2026). Figures change: always check the
- * programme's own site.
+ * The Resource Map: grants, competitions and support founders are eligible for,
+ * maintained by the Centre for Entrepreneurship. Free tools and cloud credits
+ * are in perks.ts. Figures change: always check the programme's own site.
  */
 export type Resource = { name: string; url: string; value: string; who: string; stage: ("idea" | "foundation" | "scale")[] };
 
@@ -23,13 +22,10 @@ export const resourceGroups: { id: string; title: string; intro: string; items: 
     ],
   },
   {
-    id: "credits",
-    title: "Credits and tools",
-    intro: "Free credits and services that most founders never claim.",
+    id: "setup",
+    title: "Setting up your company",
+    intro: "Forming the company, shares and options.",
     items: [
-      { name: "Microsoft for Startups Founders Hub", url: "https://www.microsoft.com/en-us/startups", value: "Up to $120k Azure credits, plus GitHub and LinkedIn Premium", who: "No investor backing needed.", stage: ["idea", "foundation"] },
-      { name: "Google for Startups Cloud", url: "https://cloud.google.com/startup", value: "Up to $140k Google Cloud credits", who: "Early-stage startups, seed to Series A.", stage: ["foundation", "scale"] },
-      { name: "AWS Activate", url: "https://aws.amazon.com/activate/", value: "Up to $100k AWS credits", who: "Usually through an accelerator nomination.", stage: ["foundation", "scale"] },
       { name: "SeedLegals", url: "https://seedlegals.com", value: "UK legal documents, funding rounds and share options", who: "Recommended at the Foundations stage.", stage: ["foundation"] },
       { name: "Vestd", url: "https://www.vestd.com", value: "Share management and employee share schemes", who: "An alternative to SeedLegals for cap tables and options.", stage: ["foundation"] },
       { name: "Companies House", url: "https://www.gov.uk/limited-company-formation", value: "Company formation", who: "The coordinator can help you through it.", stage: ["foundation"] },

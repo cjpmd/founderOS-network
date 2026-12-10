@@ -1,58 +1,23 @@
 ---
 title: Credentials
-intro: Recognition for real work. Each credential is awarded for a defined task with something to show for it, not for turning up to a session.
+intro: Recognition for real work. Each credential is for a defined task with something to show for it, not for turning up.
 photo: corkboard
 ---
 
-> <span class="proposed">Proposed</span> marks ideas from the Centre for Entrepreneurship operating model papers that aren't yet part of the agreed relaunch plan (27 July 2026).
-
-Taking part creates real learning that usually goes unrecognised.
-
 ## The Enterprise Development Programme certificate
 
-Students build an individual portfolio across modules, masterclasses, mentoring, competitions and enterprise activities, towards progressive levels of a certificated Enterprise Development Programme. It's formal evidence of entrepreneurial capability alongside your degree, and of the University's "innovative and collaborative" Graduate Attribute.
+Build a portfolio across courses, masterclasses, mentoring and competitions, through progressive levels. It's evidence of entrepreneurial skill alongside your degree, and of the University's "innovative and collaborative" Graduate Attribute.
 
-## Three proposed tracks of credentials <span class="proposed">Proposed</span>
+## Three tracks
 
-The CfE operating model proposes credentials for specific pieces of work, in three tracks.
+| Track | Who | Credentials |
+|---|---|---|
+| Student | Business, law, design, computing students | Startup Financial Analysis, Market Research in Practice, Legal Research for Business, Design Thinking in Practice, Startup Consulting, Entrepreneurship Placement |
+| Founder | Founders in the cohort | Company Formation, IP Protection, Financial Infrastructure, Grant Management, Investor Readiness, First Sale, First Hire, Go-to-Market |
+| Expert | The expert pool | Enterprise Expert Contributor, Enterprise Expert Senior (count towards CPD) |
 
-## Founder track
-
-For founders in the cohort, working towards Help to Grow or a certificate.
-
-- Company Formation
-- IP Protection Foundations
-- Financial Infrastructure
-- Grant Management
-- Investor Readiness
-- First Commercial Sale
-- First Hire
-- Go-to-Market Execution
-
-## Student track
-
-For students in business, law, design and computing, working towards a university-badged Certificate in Entrepreneurship Practice.
-
-- Startup Financial Analysis
-- Market Research in Practice
-- Legal Research for Business
-- Design Thinking in Practice
-- Startup Consulting (MBA and MSc)
-- Entrepreneurship Placement
-
-Students earn these through [projects for credit](/projects). The module leader approves the placement and does the marking. The credential records the work; it isn't the grade.
-
-## Expert track
-
-For people in the expert pool, counting towards CPD revalidation.
-
-- Enterprise Expert Contributor
-- Enterprise Expert, Senior
+Students earn theirs through [projects for credit](/projects). The module leader marks the work; the credential records it.
 
 ## How they work
 
-Credentials use the Open Badge 2.0 standard. They're portable and verifiable, so they can be shared on LinkedIn, added to a CV or included in due diligence packs.
-
-Each university issues badges through its own tool, such as Credly or Canvas Credentials. The network records what was earned and exports it in the right format. Scottish universities are working together on micro-credential frameworks, and this is the University of Dundee's pilot.
-
-Founder track credentials can count towards Help to Grow: Management, which the School of Business already delivers.
+Credentials follow the Open Badge 2.0 standard, so you can add them to LinkedIn, a CV or a due diligence pack. Each university issues them through its own badge tool, and founder credentials count towards Help to Grow: Management.

@@ -4,6 +4,9 @@ import { PageHero } from "@/components/page-hero";
 import { notFound } from "next/navigation";
 import { BriefCard, Tag, VentureMark } from "@/components/jobs/cards";
 import { ButtonLink, Container } from "@/components/ui";
+import { CourseCard } from "@/components/courses";
+import { ShareBar } from "@/components/share";
+import { courseByCode, coursesFor } from "@/config/courses";
 import { briefTypeLabels } from "@/lib/format";
 import { publicBrief, publicBriefs } from "@/lib/public-data";
 
@@ -19,6 +22,10 @@ export default async function BriefPage({ params }: PageProps<"/projects/briefs/
   const b = await publicBrief(id);
   if (!b) notFound();
   const more = (await publicBriefs()).filter((x) => x.id !== b.id).slice(0, 4);
+  const linked = (b.course_codes ?? []).map(courseByCode).filter((c) => c != null);
+  // Older briefs have no courses linked: suggest ones that suit the type of work.
+  const shown = linked.length ? linked : coursesFor(b.brief_type).slice(0, 3);
+  const url = `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/projects/briefs/${b.id}`;
   return (
     <>
     <PageHero
@@ -53,6 +60,16 @@ export default async function BriefPage({ params }: PageProps<"/projects/briefs/
             <h2 id="d-h" className="font-wide text-xl">What you&apos;d deliver</h2>
             <p className="prose mt-2 whitespace-pre-line">{b.deliverable}</p>
           </section>
+          {shown.length ? (
+            <section aria-labelledby="c-h">
+              <h2 id="c-h" className="font-wide text-xl">{linked.length ? "Earn credit with this brief" : "Courses this kind of brief suits"}</h2>
+              <p className="mt-2 text-muted">Your module leader decides whether it counts and marks the work.</p>
+              {b.credit_note ? <p className="mt-3 rounded-lg bg-accent-soft p-4">{b.venture_name}: {b.credit_note}</p> : null}
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                {shown.map((c) => <li key={c.code} className="flex"><CourseCard c={c} note={c.howBriefHelps} /></li>)}
+              </ul>
+            </section>
+          ) : null}
           {b.skills.length ? (
             <section aria-labelledby="s-h">
               <h2 id="s-h" className="font-wide text-xl">Skills that help</h2>
@@ -71,6 +88,7 @@ export default async function BriefPage({ params }: PageProps<"/projects/briefs/
               <ButtonLink href="/app/projects">See briefs for my modules</ButtonLink>
               <ButtonLink href="/academics" variant="secondary">I&apos;m a module leader</ButtonLink>
             </div>
+            <ShareBar url={url} title={`${b.title}: a brief from ${b.venture_name}`} kind="brief" className="mt-6 border-t border-line pt-4" />
           </div>
         </aside>
       </div>

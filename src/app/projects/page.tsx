@@ -1,20 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroLink, PageHero } from "@/components/page-hero";
-import { BriefCard, Tag } from "@/components/jobs/cards";
+import { BriefCard } from "@/components/jobs/cards";
+import { CourseCard } from "@/components/courses";
 import { ButtonLink, Container } from "@/components/ui";
-import { edpModules } from "@/config/edp-modules";
+import { courses } from "@/config/courses";
 import { photos } from "@/config/photos";
 import { publicBriefs, publicModules } from "@/lib/public-data";
 
 export const metadata: Metadata = {
   title: "Projects for credit",
-  description: "Real startup briefs for students on credit-bearing modules, and the Enterprise Development Programme modules open to every student.",
+  description: "Real startup briefs that count towards your degree, and the courses for credit open to every University of Dundee student.",
 };
 
 const assessment: Record<string, string> = {
   report: "Report", consultancy: "Consultancy", design_output: "Design work", reflective_log: "Reflective log", software: "Software", other: "Other",
 };
+
+const steps = [
+  ["Pick a course", "Take one of the courses below for credit, or check whether your own module takes venture briefs."],
+  ["Pick a brief", "Each brief shows which courses it counts towards and how."],
+  ["Do the work, earn the credit", "Your module leader approves the placement and marks it. You keep a credential and work to show."],
+] as const;
 
 export default async function Projects() {
   const [briefs, modules] = await Promise.all([publicBriefs(), publicModules()]);
@@ -23,54 +30,56 @@ export default async function Projects() {
       <PageHero
         tone="accent"
         title="Real startup work. Real credit."
-        intro="Take on a real venture's brief as part of your course. Your module leader approves it and does the marking, and you leave with work to show."
+        intro="Work on a real venture's problem as part of your degree. Your module leader approves it and marks it."
         photo={photos.stickies}
         actions={<>
           <HeroLink href="#briefs">See open briefs</HeroLink>
-          <HeroLink href="#modules" variant="secondary">Find a module</HeroLink>
+          <HeroLink href="#courses" variant="secondary">Courses for credit</HeroLink>
         </>}
       />
 
       <Container wide>
-        <section id="briefs" aria-labelledby="briefs-h" className="scroll-mt-6 py-14">
+        <ol className="grid gap-6 py-12 md:grid-cols-3" aria-label="How it works">
+          {steps.map(([t, d], i) => (
+            <li key={t} className="border-t-2 border-ink pt-3">
+              <p className="font-display text-4xl text-accent">{i + 1}</p>
+              <h2 className="font-wide mt-1 text-xl">{t}</h2>
+              <p className="mt-1 text-muted">{d}</p>
+            </li>
+          ))}
+        </ol>
+
+        <section id="briefs" aria-labelledby="briefs-h" className="scroll-mt-6 border-t-2 border-ink py-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="briefs-h" className="font-display text-4xl">Open briefs</h2>
-            <p className="text-muted">Briefs founders have chosen to show publicly. Members see every brief that fits their module.</p>
+            <ButtonLink href="/app/briefs/new" variant="secondary">Post a brief</ButtonLink>
           </div>
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             {briefs.length ? briefs.map((b) => <BriefCard key={b.id} b={b} />) : (
-              <p className="text-lg text-muted lg:col-span-2">New briefs appear at the start of each semester. Ask your module leader whether your module takes them.</p>
+              <p className="text-lg text-muted lg:col-span-2">New briefs arrive at the start of each semester. Members see every brief that fits their course.</p>
             )}
           </div>
         </section>
 
-        <section id="modules" aria-labelledby="modules-h" className="scroll-mt-6 border-t-2 border-ink py-14">
-          <h2 id="modules-h" className="font-display text-4xl">The Enterprise Development Programme</h2>
+        <section id="courses" aria-labelledby="courses-h" className="scroll-mt-6 border-t-2 border-ink py-12">
+          <h2 id="courses-h" className="font-display text-4xl">Courses for credit</h2>
           <p className="mt-3 max-w-3xl text-lg text-muted">
-            Eight University of Dundee School of Business modules, open to students across the University. Take one for
-            credit in place of the former Centre for Entrepreneurship modules on your programme, or join without
-            credit through the audit route. Taught face to face, online or hybrid.
+            The School of Business Enterprise Development Programme. Open to every University of Dundee student: take
+            one for credit on your programme, or join without credit through the audit route.
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {edpModules.map((m) => (
-              <li key={m.code} className="flex flex-col rounded-lg border-2 border-ink bg-surface p-5">
-                <p className="font-wide tabular text-sm text-accent">{m.code}</p>
-                <h3 className="font-wide mt-1 text-lg leading-snug">{m.title}</h3>
-                {m.note ? <p className="mt-2 text-[0.95rem] text-muted">{m.note}</p> : null}
-              </li>
-            ))}
+            {courses.map((c) => <li key={c.code} className="flex"><CourseCard c={c} /></li>)}
           </ul>
           <p className="mt-6 max-w-3xl">
-            Taking part in modules, masterclasses, mentoring and competitions builds towards a <strong>certificated
-            Enterprise Development Programme</strong>: evidence of entrepreneurial capability alongside your degree,
-            and of the &ldquo;innovative and collaborative&rdquo; Graduate Attribute.
+            Courses, masterclasses, mentoring and competitions all count towards a <strong>certificated Enterprise
+            Development Programme</strong> alongside your degree.{" "}
+            <Link href="/credentials" className="text-accent underline underline-offset-4">How credentials work</Link>
           </p>
         </section>
 
         {modules.length ? (
-          <section aria-labelledby="taking-h" className="border-t-2 border-ink py-14">
-            <h2 id="taking-h" className="font-display text-4xl">Modules taking venture briefs this term</h2>
-            <p className="mt-3 max-w-3xl text-lg text-muted">Modules across the network with live projects, consultancy briefs or placements registered for venture work.</p>
+          <section aria-labelledby="taking-h" className="border-t-2 border-ink py-12">
+            <h2 id="taking-h" className="font-display text-3xl">Other modules taking briefs this term</h2>
             <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label="Modules taking briefs">
               <table className="w-full min-w-[48rem] border-collapse text-left">
                 <thead>
@@ -104,64 +113,28 @@ export default async function Projects() {
         ) : null}
       </Container>
 
-      <section aria-labelledby="who-h" className="border-y-2 border-ink bg-surface py-14">
+      <section aria-labelledby="who-h" className="border-y-2 border-ink bg-surface py-12">
         <Container wide>
-          <h2 id="who-h" className="sr-only">How it works for each person</h2>
+          <h2 id="who-h" className="sr-only">For each person</h2>
           <div className="grid gap-10 md:grid-cols-3">
-            <div>
-              <h3 className="font-display text-3xl">Students</h3>
-              <ul className="mt-4 space-y-2">
-                <li>Real problems for real ventures, inside your module&apos;s rules.</li>
-                <li>Your module leader sets the assessment and marks it.</li>
-                <li>You own what you create; the venture gets a free licence to use it.</li>
-                <li>Claim a <Link href="/credentials" className="text-accent underline">credential</Link> when you finish.</li>
-              </ul>
-              <div className="mt-5"><ButtonLink href="/join">Join with your university email</ButtonLink></div>
-            </div>
-            <div>
-              <h3 className="font-display text-3xl">Founders</h3>
-              <ul className="mt-4 space-y-2">
-                <li>Post a bounded brief: market sizing, a financial model review, a brand refresh, a prototype.</li>
-                <li>We suggest modules that fit; module leaders decide.</li>
-                <li>Up to two placements a term, so students get proper attention.</li>
-                <li>Your feedback helps the module leader. It isn&apos;t a grade.</li>
-              </ul>
-              <div className="mt-5"><ButtonLink href="/app/briefs/new" variant="secondary">Post a brief</ButtonLink></div>
-            </div>
-            <div>
-              <h3 className="font-display text-3xl">Module leaders</h3>
-              <ul className="mt-4 space-y-2">
-                <li>Register a module with live projects or placements.</li>
-                <li>Approve every match. Nobody is contacted before you do.</li>
-                <li>Check-ins flag problems to you straight away.</li>
-                <li>An applied-learning register for AACSB evidence.</li>
-              </ul>
-              <div className="mt-5"><ButtonLink href="/academics" variant="secondary">For module leaders</ButtonLink></div>
-            </div>
+            {[
+              ["Students", ["Real problems, inside your course's rules", "You own what you make", "Claim a credential at the end"], "/join", "Join with your university email"],
+              ["Founders", ["Post one bounded piece of work", "Link it to the courses it suits", "Up to two placements at a time"], "/app/briefs/new", "Post a brief"],
+              ["Module leaders", ["Approve every match", "Mark the work as normal", "Export an applied-learning register"], "/academics", "For module leaders"],
+            ].map(([who, items, href, cta]) => (
+              <div key={who as string}>
+                <h3 className="font-display text-3xl">{who}</h3>
+                <ul className="mt-3 space-y-1.5">{(items as string[]).map((t) => <li key={t}>{t}</li>)}</ul>
+                <div className="mt-4"><ButtonLink href={href as string} variant="secondary">{cta}</ButtonLink></div>
+              </div>
+            ))}
           </div>
+          <p className="mt-8 text-sm text-muted">
+            Assessed work is unpaid and limited to the course&apos;s hours. Extra work goes through the{" "}
+            <Link href="/co-founders#roles" className="underline">roles board</Link> as a paid role.
+          </p>
         </Container>
       </section>
-
-      <Container wide className="py-14">
-        <h2 className="font-display text-3xl">How a placement works</h2>
-        <ol className="mt-6 grid gap-6 md:grid-cols-4">
-          {[
-            "The module leader registers the module, and a founder posts a brief.",
-            "The network suggests matches, with the reasons. The module leader approves one.",
-            "Students apply or are allocated. Student, founder and module leader all accept a learning agreement.",
-            "Check-ins at the start, middle and end. The module leader marks the work; the student claims a credential.",
-          ].map((t, i) => (
-            <li key={t} className="border-t-2 border-ink pt-3">
-              <p className="font-display text-3xl text-accent">{i + 1}</p>
-              <p className="mt-1">{t}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-6 text-sm text-muted">
-          Assessed work is unpaid and limited to the hours the module sets. Extra work goes through the <Link href="/co-founders#roles" className="underline">roles board</Link> as a paid role.
-        </p>
-        <div className="mt-2"><Tag>Every placement is approved by a module leader</Tag></div>
-      </Container>
     </>
   );
 }

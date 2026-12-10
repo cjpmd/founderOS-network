@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink, Container } from "@/components/ui";
+import { ShareBar } from "@/components/share";
 import { PageHero } from "@/components/page-hero";
 import { formatDate } from "@/lib/format";
 import { previewMode, previewStories } from "@/lib/preview-data";
@@ -59,7 +60,8 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
           <div className="prose mt-3 whitespace-pre-line">{story.transcript}</div>
         </details>
       ) : null}
-      <div className="mt-10">
+      <ShareBar url={`${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/stories/${story.slug}`} title={story.title} kind="story" className="mt-10" />
+      <div className="mt-8">
         <ButtonLink href="/join">Join the network</ButtonLink>
       </div>
     </Container>

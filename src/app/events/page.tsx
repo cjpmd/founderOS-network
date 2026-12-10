@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HeroA, HeroLink, PageHero } from "@/components/page-hero";
 import { DateBlock } from "@/components/events/date-block";
 import { EventRow } from "@/components/events/event-row";
+import { SeriesSpotlight } from "@/components/events/spotlight";
 import { Photo } from "@/components/photo";
 import { Container } from "@/components/ui";
 import { eventPhoto, photos } from "@/config/photos";
@@ -54,15 +55,16 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
   return (
     <>
     <PageHero
-      tone="ink"
+      tone="estuary"
       title="What's on"
-      intro="Meet co-founders, learn from practitioners, get your idea looked at and show what you've built. Most events are free."
+      intro="Masterclasses, matching nights, competitions and Demo Day. Most events are free."
       photo={photos.audience}
       actions={<>
         <HeroA href="/events/feed.ics">Add every event to your calendar</HeroA>
         <HeroLink href="/events/past" variant="secondary">Past events and recordings</HeroLink>
       </>}
     />
+    {filtered ? null : <SeriesSpotlight />}
     <Container wide className="pt-2">
 
       {featured ? (

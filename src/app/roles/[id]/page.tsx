@@ -4,6 +4,7 @@ import { PageHero } from "@/components/page-hero";
 import { notFound } from "next/navigation";
 import { RoleCard, Tag, VentureMark } from "@/components/jobs/cards";
 import { ButtonLink, Container } from "@/components/ui";
+import { ShareBar } from "@/components/share";
 import { payLabels, roleTypeLabels, stageLabels } from "@/lib/format";
 import { publicRole, publicRoles } from "@/lib/public-data";
 
@@ -74,6 +75,7 @@ export default async function RolePage({ params }: PageProps<"/roles/[id]">) {
               <ButtonLink href="/join" variant="secondary">New here? Join first</ButtonLink>
             </div>
             <p className="mt-4 text-sm text-muted">{r.closes_on ? `Closes ${fmt(r.closes_on)}` : `Posted ${fmt(r.created_at)}`}</p>
+            <ShareBar url={`${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/roles/${r.id}`} title={`${r.title} at ${r.venture_name}`} kind="role" hint={false} className="mt-5 border-t border-line pt-4" />
           </div>
         </aside>
       </div>

@@ -1,34 +1,25 @@
 ---
 title: How it works
-intro: Built and run by the University of Dundee, with our partners at Abertay University and the University of St Andrews. Join once and you can use all of it.
+intro: Join once with your university email and use all of it. Built and run by the University of Dundee, with our partners.
 photo: laptops
 ---
 
-If you have an idea and don't know where to begin, go to [start here](/start).
+New here with an idea? Go to [start here](/start).
 
-## Six things the network does
+## What co-fndr does
 
-**1. Co-founders and roles.** Find people at any member university with the skills you don't have. You browse member profiles, ask for an introduction, and contact details are shared only when both of you say yes. Ventures also post roles for co-founders, early hires and paid internships.
+1. **Co-founders and roles.** Browse members, ask for an introduction, and swap contact details only when both say yes. Ventures post co-founder, early hire and paid internship roles.
+2. **Projects for credit.** Students work on real venture briefs as part of a course. Module leaders approve and mark.
+3. **Experts.** Legal, finance, project, HR and design help, from any partner university or firm.
+4. **Funders, at events.** Treks, showcases and Demo Day. We never list ventures seeking investment.
+5. **Hands-on support** from the University of Dundee Centre for Entrepreneurship.
+6. **Free tools and funding.** Student and startup offers from big tech, plus Scottish grants. See [resources](/resources).
+7. **Founder stories.** Short films about network founders, approved by them first.
 
-**2. Projects for credit.** Students on credit-bearing modules work on real briefs from network ventures. The module leader approves every placement and does all the marking. Founders get practical help; students get real work and a credential.
+## Your first month
 
-**3. Experts across universities.** Staff and partner firms give a few hours a term in legal, finance, project management, HR and design. If your university doesn't have the expertise you need, another member might.
-
-**4. Funders, at events.** Founder treks and showcases where founders meet angels and funds in person. We don't list ventures seeking investment, publish fundraising details or arrange investments.
-
-**5. Hands-on support.** For the work itself (forming a company, contracts, finance, IP), we route you to the University of Dundee Centre for Entrepreneurship and partner services. The Centre brings together enterprise modules, masterclasses, mentoring, competitions and support for spinouts. See [start here](/start).
-
-**6. Founder stories.** Episodes and clips about network founders: what they're building, what's working and what isn't. Founders approve every story before it's published.
-
-## How a founder moves through the network
-
-1. **Join** with your university email (or apply as a recent graduate).
-2. **Build your profile** and choose whether other members can see you.
-3. **Meet people:** browse, come to a matching night, or try working together on a short trial sprint.
-4. **Get help:** post a brief for students on credit-bearing modules, ask for an expert, or get routed to hands-on support.
-5. **Find money you're missing** in the [Resource Map](/resources): grants, competitions and free credits.
-6. **Meet funders** at treks, showcases and Demo Day when you're ready.
-
-## Who runs it
-
-We build it. We run it. The University of Dundee Centre for Entrepreneurship runs the network day to day, and our partner universities take part through named contacts. See [About and governance](/about).
+1. **Join** with your university email.
+2. **Build your profile** and choose whether members can see you.
+3. **Meet people** at a matching night or through the people search.
+4. **Get help:** post a brief, ask an expert, claim free tools.
+5. **Meet funders** at treks and Demo Day when you're ready.

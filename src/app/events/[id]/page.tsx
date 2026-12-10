@@ -9,6 +9,9 @@ import { audienceText, calendarLinks, dateParts, hasPassed, kindLabel, timeRange
 import { findEvent, placesLeft } from "@/lib/public-data";
 import { createClient } from "@/lib/supabase/server";
 import { cancelRegistration, registerForEvent } from "./actions";
+import { ShareBar } from "@/components/share";
+import { CopyButton } from "@/components/copy-button";
+import { postText } from "@/config/social";
 
 export async function generateMetadata({ params }: PageProps<"/events/[id]">): Promise<Metadata> {
   const event = await findEvent((await params).id);
@@ -98,14 +101,19 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
             </section>
           ) : null}
 
-          <section aria-labelledby="share-h" className="mt-8">
-            <h2 id="share-h" className="font-wide text-lg">Share it</h2>
-            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-semibold text-accent">
-              <li><a className="underline underline-offset-4" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}>LinkedIn</a></li>
-              <li><a className="underline underline-offset-4" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`}>X</a></li>
-              <li><a className="underline underline-offset-4" href={`mailto:?subject=${encodeURIComponent(event.title)}&body=${encodeURIComponent(`${shareText}\n${url}`)}`}>Email</a></li>
-            </ul>
-          </section>
+          <ShareBar url={url} title={shareText} kind="event" className="mt-8" />
+
+          {user?.isAdmin ? (
+            <section aria-labelledby="kit-h" className="mt-8 rounded-lg border-2 border-dashed border-ink p-5">
+              <h2 id="kit-h" className="font-wide text-lg">Post kit for the CfE&apos;s channels</h2>
+              <p className="mt-1 text-sm text-muted">Only the network team sees this. Copy the post, attach the image, and send it to the University&apos;s social media team to share too.</p>
+              <pre className="mt-3 whitespace-pre-wrap rounded bg-surface p-3 text-sm">{postText("event", `${shareText}, ${timeRange(event)}, ${event.venue}`, url)}{"\n"}@University of Dundee</pre>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <CopyButton text={`${postText("event", `${shareText}, ${timeRange(event)}, ${event.venue}`, url)}\n@University of Dundee`} label="Copy the post" />
+                <a href={`/events/${id}/opengraph-image`} download className="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-4 text-sm font-semibold hover:bg-ink hover:text-canvas">Download the image</a>
+              </div>
+            </section>
+          ) : null}
         </div>
 
         <aside className="lg:pt-10" aria-label="Take part">

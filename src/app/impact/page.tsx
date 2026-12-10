@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui";
 import { PageHero } from "@/components/page-hero";
-import { Proposed, ProposedNote } from "@/components/proposed";
 import { publicCounters } from "@/lib/public-data";
 
 export const metadata: Metadata = {
@@ -28,18 +27,10 @@ const counterLabels: [string, string][] = [
 ];
 
 const phases = [
-  ["Prove the model", "Year 1", "A university-embedded programme with no new budget. The first cohort of 6–8 ventures and an expert pool of 15–25. Demo Day. The evidence base for everything after."],
-  ["Build the partnership", "Years 1–2", "A formal partnership between Dundee, Abertay and St Andrews, with a shared expert pool, cross-referral and a joint Demo Day. Matched funding from Scottish Enterprise and the Tay Cities Deal, and a funded coordinator."],
-  ["A physical home", "Years 2–3", "A permanent space with co-working, meeting rooms and residency for Scale-stage ventures, through UKRI or Scottish Government capital."],
-  ["Equity participation", "Years 3–4", "A small stake (3–5%) in Scale-stage ventures in return for the intensive support package, so the programme does well when founders do. This would need a fund vehicle and FCA registration first."],
-  ["An independent hub", "Years 4–5 and after", "A Tayside accelerator with its own brand, team, fund and space. Two batches a year across 20–30 ventures, and an alumni network of 200 or more founders."],
-];
-
-const quarters = [
-  ["Setup", "Secure the mandate. Identify a coordinator. Recruit the first 12 experts. Develop the Idea Surgery format, Service Map template and Resource Map. Draft the Legal Collaborative proposal for two local law firms."],
-  ["Launch", "Idea Surgeries with VENTURE finalists. A first cohort of four to six ventures. First expert sessions, the Resource Navigator and six-weekly check-ins."],
-  ["Build", "Grow the expert pool past 20 and the cohort to six to eight. Open referral routes through module leaders and Research and Innovation Services. Formalise the Legal Collaborative and the Bell Street Ventures cross-referral. The first Spark sessions."],
-  ["Review", "The first advisory review and Demo Day. A pilot report on survival, funding secured and the value of resource navigation, as the case for year two."],
+  ["Prove it", "Year 1", "The first cohorts, the expert pool and Demo Day."],
+  ["Partnership", "Years 1–2", "Dundee, Abertay and St Andrews share experts, referrals and a joint Demo Day."],
+  ["A home", "Years 2–3", "A permanent space with co-working and residency for Scale ventures."],
+  ["An independent hub", "Year 4 onwards", "A Tayside accelerator with its own brand, team and space: two batches a year."],
 ];
 
 export default async function Impact() {
@@ -49,10 +40,9 @@ export default async function Impact() {
     <>
       <PageHero tone="ink"
         title="What we measure"
-        intro="What the network counts today, and the targets proposed for the Centre for Entrepreneurship's founder programme."
+        intro="One measure matters most: ventures still trading 18 months on."
       />
       <Container wide className="pt-12">
-      <ProposedNote className="-mt-4 mb-8 text-muted" />
 
       {shown.length ? (
         <section aria-labelledby="live-h" className="mb-14">
@@ -72,11 +62,7 @@ export default async function Impact() {
       ) : null}
 
       <section aria-labelledby="targets-h">
-        <h2 id="targets-h" className="font-display mb-2 text-3xl">Proposed targets <Proposed /></h2>
-        <p className="mb-6 max-w-3xl text-muted">
-          The CfE operating model proposes one primary measure, set before any cohort starts: the share of ventures
-          still trading at 18 months.
-        </p>
+        <h2 id="targets-h" className="font-display mb-6 text-3xl">Our targets</h2>
         <dl className="grid gap-px overflow-hidden rounded-lg border-2 border-ink bg-ink sm:grid-cols-2 lg:grid-cols-4">
           {targets.map(([n, l, d], i) => (
             <div key={l} className={i === 0 ? "bg-jute p-6 text-on-jute" : "bg-surface p-6"}>
@@ -89,31 +75,10 @@ export default async function Impact() {
       </section>
 
 
-      <section aria-labelledby="year-h" className="mt-16">
-        <h2 id="year-h" className="font-display text-3xl">A year-one pilot, quarter by quarter <Proposed /></h2>
-        <ol className="mt-6 grid gap-6 md:grid-cols-4">
-          {quarters.map(([t, d], i) => (
-            <li key={t} className="border-t-2 border-ink pt-3">
-              <p className="text-sm font-semibold text-accent">Quarter {i + 1}</p>
-              <h3 className="font-wide text-xl">{t}</h3>
-              <p className="mt-2 text-[0.95rem] text-muted">{d}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-6 max-w-3xl">
-          A 70% survival rate, with the investment secured and jobs created in Tayside, is the case to Scottish
-          Enterprise, the Tay Cities Deal and UKRI for a funded Tayside Innovation Hub.
-        </p>
-      </section>
-
       <section aria-labelledby="road-h" className="mt-16 rounded-lg bg-estuary p-6 text-white sm:p-10">
-        <h2 id="road-h" className="font-display text-3xl sm:text-4xl">Building Tayside&apos;s Y Combinator <Proposed /></h2>
-        <p className="mt-3 max-w-3xl text-white/90">
-          Y Combinator started in 2005 with eight companies in one batch, funded by its founders. Within five years it
-          had produced Dropbox, Airbnb and Stripe. The question isn&apos;t whether Tayside can build something like it,
-          but what it takes to get there.
-        </p>
-        <ol className="mt-8 grid gap-px overflow-hidden rounded-lg bg-white/15 md:grid-cols-5">
+        <h2 id="road-h" className="font-display text-3xl sm:text-4xl">Where we&apos;re heading</h2>
+        <p className="mt-3 max-w-3xl text-white/90">Y Combinator started with eight companies. We&apos;re building Tayside&apos;s version.</p>
+        <ol className="mt-8 grid gap-px overflow-hidden rounded-lg bg-white/15 md:grid-cols-4">
           {phases.map(([t, when, d], i) => (
             <li key={t} className="bg-estuary p-5">
               <p className="font-display text-3xl text-jute">{i + 1}</p>
@@ -123,10 +88,6 @@ export default async function Impact() {
             </li>
           ))}
         </ol>
-        <p className="mt-8 text-white/90">
-          Success at phase 5: 200 or more ventures supported, 500 or more jobs in Tayside, the University of Dundee and its partners under one
-          brand, and &ldquo;Tay-backed&rdquo; as a signal people recognise.
-        </p>
       </section>
 
       <p className="mt-10">

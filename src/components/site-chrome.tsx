@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Look } from "@/config/looks";
 import { cfe, nav, site } from "@/config/site";
+import { ownChannels, partnerChannels } from "@/config/social";
+import { SocialIcon } from "./brand-icon";
 import { LookSwitcher } from "./look-switcher";
 import { Container } from "./ui";
 
@@ -73,8 +75,8 @@ export function SiteHeader() {
 
 const footerLinks: [string, [string, string][]][] = [
   ["The network", [["/start", "Start here"], ["/how-it-works", "How it works"], ["/programmes", "Programmes and pillars"], ["/impact", "What we measure"], ["/about", "About and governance"]]],
-  ["Get involved", [["/events", "What's on"], ["/competitions", "Competitions"], ["/resources", "Funding and resources"], ["/credentials", "Credentials"], ["/experts", "Offer expertise"], ["/funders", "For funders"]]],
-  ["For universities", [["/universities", "Universities"], ["/academics", "Module leaders"], ["/projects", "Projects for credit"], ["/stories", "Founder stories"]]],
+  ["Get involved", [["/events", "What's on"], ["/competitions", "Competitions"], ["/resources", "Free tools and funding"], ["/credentials", "Credentials"], ["/experts", "Offer expertise"], ["/funders", "For funders"]]],
+  ["For universities", [["/universities", "Plug in your programme"], ["/academics", "Module leaders"], ["/projects", "Courses for credit"], ["/stories", "Founder stories"]]],
 ];
 
 export function SiteFooter() {
@@ -84,14 +86,36 @@ export function SiteFooter() {
         <div className="lg:col-span-2">
           <Wordmark inverse />
           <p className="mt-3 max-w-sm">
-            {site.promise} {site.name} is built and run by the University of Dundee&apos;s {cfe.name}, with our partners at
-            Abertay University and the University of St Andrews. We don&apos;t list ventures seeking investment.
+            {site.promise} {site.name} is built and run by the University of Dundee&apos;s {cfe.name}, with Abertay
+            University, the University of St Andrews and any university that plugs in. We don&apos;t list ventures seeking investment.
           </p>
           <p className="mt-4">
             Contact the {cfe.name}:{" "}
             <a className="underline underline-offset-4 hover:text-white" href={`mailto:${cfe.email}`}>{cfe.email}</a>{" "}
             or <a className="underline underline-offset-4 hover:text-white" href={cfe.contactFormUrl} rel="noopener">tell us about your idea</a>.
           </p>
+          <div className="mt-6">
+            <h2 className="label text-sm text-white">Follow</h2>
+            <ul className="mt-3 space-y-2">
+              {ownChannels.map((c) => (
+                <li key={c.url}>
+                  <a href={c.url} rel="noopener" className="inline-flex items-center gap-2 hover:text-white hover:underline">
+                    <SocialIcon network={c.network} className="size-4" /> {c.label}
+                  </a>
+                </li>
+              ))}
+              {partnerChannels.map((p) => (
+                <li key={p.name} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span>{p.name}</span>
+                  {p.channels.map((c) => (
+                    <a key={c.url} href={c.url} rel="noopener" title={c.label} className="inline-flex size-9 items-center justify-center rounded-full border border-white/30 hover:bg-white hover:text-estuary">
+                      <SocialIcon network={c.network} className="size-4" /><span className="sr-only">{c.label}</span>
+                    </a>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         {footerLinks.map(([heading, links]) => (
           <nav key={heading} aria-label={heading}>

@@ -9,24 +9,27 @@ import { cfe, site } from "@/config/site";
 import { audienceText, kindLabel, timeRange } from "@/lib/events";
 import { pillarLabels } from "@/lib/format";
 import { BriefCard, RoleCard } from "@/components/jobs/cards";
-import { edpModules } from "@/config/edp-modules";
+import { courses } from "@/config/courses";
+import { SeriesSpotlight } from "@/components/events/spotlight";
+import { PerksCarousel } from "@/components/perks";
+import { perks } from "@/config/perks";
 import { placesLeft, publicBriefs, publicCounters, publicRoles, publishedStories, upcomingEvents } from "@/lib/public-data";
 
 const ways = [
-  ["Find a co-founder", "Meet people on other campuses with the skills you don't have. Introductions happen only when both of you say yes.", "/co-founders"],
-  ["Get real work done for credit", "Students on credit-bearing modules take on your brief. Their module leader approves the placement and does the marking.", "/projects"],
-  ["Ask an expert", "Legal, finance, HR, project management and design help from the universities and partner firms, matched to one specific problem.", "/experts"],
-  ["Meet funders in person", "Founder treks, showcases and Demo Day. Funders meet founders at events, never through listings.", "/funders"],
-  ["Get hands-on support", `The ${cfe.name} connects you to mentoring, competitions and the right specialist support.`, "/start"],
-  ["Find money you're missing", "Grants, competitions and free credits that most founders never claim, mapped in one place.", "/resources"],
+  ["Find a co-founder", "Meet people on other campuses with the skills you lack. Introductions only when both say yes.", "/co-founders"],
+  ["Get work done for credit", "Students take on your brief as part of a course. Their module leader approves and marks it.", "/projects"],
+  ["Ask an expert", "Legal, finance, HR, project and design help, matched to one specific problem.", "/experts"],
+  ["Meet funders in person", "Founder treks, showcases and Demo Day. Never investment listings.", "/funders"],
+  ["Get hands-on support", `The ${cfe.name} connects you to mentoring, competitions and specialists.`, "/start"],
+  ["Claim free tools and funding", "GitHub, Microsoft, Google, AWS and more give students and startups tools for free. Plus Scottish grants.", "/resources"],
 ] as const;
 
 const journey = [
-  ["Learn", "Student Enterprise Lab", "Enterprise Development Programme modules, early-evening masterclasses, and mentoring from Professors in Practice and Entrepreneurs in Residence."],
-  ["Compete", "Venture Creation and Acceleration", "VENTURE, the GSF Enterprise Challenge, Enactus and Scottish EDGE, with mentoring and pitching support."],
-  ["Accelerate", "Venture Creation and Acceleration", "Each year a few high-potential ventures get more intensive business development, mentoring and investor readiness support."],
-  ["Commercialise", "Research, Impact and Innovation", "Innovation Forums turn research and industry conversations into Knowledge Transfer Partnerships and joint bids."],
-  ["Spin out", "Spin-out Academy", "Strategy, new markets and supply chains for spinouts and staff ventures, with Entrepreneurs in Residence and advisory boards."],
+  ["Learn", "Student Enterprise Lab", "Courses for credit, masterclasses and mentoring."],
+  ["Compete", "Venture Creation and Acceleration", "VENTURE, GSF, Enactus and Scottish EDGE, with pitching support."],
+  ["Accelerate", "Venture Creation and Acceleration", "Intensive support and investor readiness for the strongest ventures."],
+  ["Commercialise", "Research, Impact and Innovation", "Innovation Forums, Knowledge Transfer Partnerships and joint bids."],
+  ["Spin out", "Spin-out Academy", "Strategy, markets and supply chains for spinouts and staff ventures."],
 ] as const;
 
 export default async function Home() {
@@ -48,8 +51,8 @@ export default async function Home() {
             We help Tayside&apos;s founders find their people and build what&apos;s next.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted">
-            Co-founders, students working for credit and expert help. Led by the University of Dundee, with our partners
-            at Abertay University and the University of St Andrews.
+            Co-founders, students working for credit, expert help and free tools. Run by the University of Dundee&apos;s
+            Centre for Entrepreneurship, with Abertay and St Andrews.
           </p>
           <p className="label mt-5 text-ink">{site.promise}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -91,7 +94,7 @@ export default async function Home() {
               byline="Practical help with one specific problem"
               photo={photos.whiteboard}
             />
-            <Tile href="/resources" label="Resource Map" title="Grants, credits and partners you can claim" byline="Every programme linked to its own site" tone="ink" />
+            <Tile href="/resources" label="Free tools and funding" title="GitHub, Azure, Google Cloud, Figma and Scottish grants" byline="Free for students and startups" tone="ink" />
             <Tile href="/stories" label="Founder stories" title="Behind the scenes with founders from the network" byline="Short films and write-ups" tone="sky" />
           </div>
         </Container>
@@ -104,7 +107,7 @@ export default async function Home() {
             Three universities.{" "}
             {n("members") ? <>{n("members")} members. </> : null}
             {n("experts") ? <>{n("experts")} experts across five areas. </> : <>Experts across five areas. </>}
-            Four pillars, from first idea to spin-out.{" "}
+            {courses.length} courses for credit. Four pillars, from first idea to spin-out.{" "}
             <Link href="/programmes" className="text-accent underline underline-offset-4">How they fit together</Link>
           </p>
         </Container>
@@ -143,6 +146,8 @@ export default async function Home() {
         </Container>
       </section>
 
+      <SeriesSpotlight compact />
+
       {/* Recruitment: co-founders and roles, then projects for credit. */}
       <section aria-labelledby="hiring-h" className="border-t-2 border-ink bg-surface py-16">
         <Container wide>
@@ -169,19 +174,19 @@ export default async function Home() {
           <div>
             <h2 id="credit-h" className="font-display text-4xl sm:text-5xl">Students: real work, real credit</h2>
             <p className="mt-4 text-lg text-muted">
-              Take on a startup&apos;s brief as part of your course, or join one of eight Enterprise Development
-              Programme modules open to every student.
+              Work on a startup&apos;s brief as part of one of {courses.length} courses for credit, open to every student.
             </p>
             <ul className="mt-6 divide-y divide-line border-y-2 border-ink">
-              {edpModules.slice(0, 5).map((m) => (
-                <li key={m.code} className="flex gap-4 py-2.5">
+              {courses.slice(0, 5).map((m) => (
+                <li key={m.code} className="flex items-baseline gap-4 py-2.5">
                   <span className="font-wide tabular w-20 shrink-0 text-sm text-accent">{m.code}</span>
-                  <span>{m.title}</span>
+                  <a href={m.url} rel="noopener" className="flex-1 hover:underline hover:underline-offset-4">{m.title}<span className="sr-only"> (course page on dundee.ac.uk)</span></a>
+                  <span className="tabular shrink-0 text-sm text-muted">{m.credits} credits</span>
                 </li>
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href="/projects#modules">All eight modules</ButtonLink>
+              <ButtonLink href="/projects#courses">All {courses.length} courses</ButtonLink>
               <ButtonLink href="/projects#briefs" variant="secondary">Open briefs</ButtonLink>
             </div>
           </div>
@@ -191,7 +196,20 @@ export default async function Home() {
         </Container>
       </section>
 
-      {/* The CfE pathway from the relaunch proposal: a real sequence, so it's numbered. */}
+      <section aria-labelledby="perks-h" className="border-t-2 border-ink py-16">
+        <Container wide>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 id="perks-h" className="font-display text-4xl sm:text-5xl">Free tools you can claim today</h2>
+              <p className="mt-3 max-w-2xl text-lg text-muted">Student and startup programmes from GitHub, Microsoft, Google, AWS and more.</p>
+            </div>
+            <ButtonLink href="/resources#tools" variant="secondary">See all {perks.length}</ButtonLink>
+          </div>
+          <PerksCarousel perks={perks.filter((p) => p.featured)} />
+        </Container>
+      </section>
+
+      {/* The CfE pathway: a real sequence, so it is numbered. */}
       <section aria-labelledby="journey-h" className="bg-accent py-16 text-white">
         <Container wide>
           <div className="space-y-10">
@@ -199,8 +217,7 @@ export default async function Home() {
               <div>
                 <h2 id="journey-h" className="font-display text-4xl sm:text-5xl">From first idea to spin-out</h2>
                 <p className="mt-4 max-w-2xl text-lg text-[#d8eaed]">
-                  The {cfe.fullName} brings the University&apos;s enterprise teaching, competitions, mentoring and
-                  commercialisation support together in four pillars. The network connects you to each step.
+                  The {cfe.fullName}&apos;s four pillars, with co-fndr connecting you to each step.
                 </p>
               </div>
               <Link href="/start" className="inline-flex min-h-11 items-center rounded-full bg-jute px-5 font-semibold text-on-jute hover:bg-white">
@@ -218,7 +235,6 @@ export default async function Home() {
               ))}
             </ol>
             <p className="text-sm text-white/90">
-              Pillars 3 and 4 are still being shaped with the Portfolio of Innovation.{" "}
               <Link href="/programmes" className="font-semibold text-white underline underline-offset-4">The four pillars in detail</Link>
             </p>
           </div>
@@ -249,8 +265,7 @@ export default async function Home() {
           <div>
             <h2 id="experts-h" className="font-display text-4xl">Help from people who&apos;ve done it</h2>
             <p className="mt-4 text-lg text-muted">
-              Professors in Practice, Entrepreneurs in Residence, Industry Advisory Board members and practitioners from
-              the University of Dundee, our partner universities and partner firms, matched to a specific problem. Five areas:
+              Professors in Practice, Entrepreneurs in Residence and partner firms, matched to a specific problem. Five areas:
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {Object.values(pillarLabels).map((l) => (
@@ -262,6 +277,37 @@ export default async function Home() {
               <ButtonLink href="/app/expert" variant="secondary">Offer your expertise</ButtonLink>
             </div>
           </div>
+        </Container>
+      </section>
+
+      {/* Open to other universities: the infrastructure is shared. */}
+      <section aria-labelledby="unis-h" className="py-16">
+        <Container wide className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+          <div>
+            <p className="label text-accent">For universities</p>
+            <h2 id="unis-h" className="font-display mt-2 text-4xl sm:text-5xl">Bring your programme. Keep your name on it.</h2>
+            <p className="mt-4 text-lg text-muted">
+              co-fndr runs on the University of Dundee&apos;s Centre for Entrepreneurship. Universities with their own
+              centre, pillars or enterprise team plug in and their students get the whole network.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href="/universities">How partners plug in</ButtonLink>
+              <ButtonLink href="/academics" variant="secondary">For module leaders</ButtonLink>
+            </div>
+          </div>
+          <ul className="grid gap-px overflow-hidden rounded-lg border-2 border-ink bg-ink sm:grid-cols-2">
+            {[
+              ["Your courses for credit", "List your modules and founders link briefs to them."],
+              ["Your events in What's on", "Masterclasses and competitions, under your name."],
+              ["Your experts, shared", "Hours logged so you see what you give and get."],
+              ["Your students, connected", "Co-founders and roles across every campus."],
+            ].map(([t, d]) => (
+              <li key={t} className="bg-surface p-5">
+                <h3 className="font-wide text-lg">{t}</h3>
+                <p className="mt-1 text-muted">{d}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

@@ -83,6 +83,7 @@ export type PublicRole = {
 export type PublicBrief = {
   id: string; title: string; problem: string; deliverable: string; brief_type: string; skills: string[]; min_level: string;
   hours: number; window_start: string; window_end: string; venture_name: string; venture_one_liner: string; university: string | null;
+  course_codes?: string[]; credit_note?: string;
 };
 export type PublicModule = {
   id: string; code: string; title: string; university: string; credits: number; level: string; semester: string;

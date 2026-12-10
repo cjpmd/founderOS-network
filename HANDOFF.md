@@ -49,6 +49,8 @@ Everything that has to be done by people before the site goes live. Claude didn'
     - Set the environment variables from `.env.example`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `SUPABASE_SECRET_KEY` (server-only), `CRON_SECRET` (at least 32 random characters: `openssl rand -hex 32`), and the email variables.
     - Keep `FOUNDEROS_INTEGRATION_ENABLED=false` and `SHOW_PARTNER_LOGOS=false`.
     - Add the domain and turn on HTTPS. The site sends HSTS, so serve it only over HTTPS.
+15a. **Social media accounts.** Create co-fndr's own LinkedIn page and Instagram (and YouTube/TikTok for founder stories if wanted), with the University's social media team, following its social media guidance note. Then set `NEXT_PUBLIC_SOCIAL_LINKEDIN`, `NEXT_PUBLIC_SOCIAL_INSTAGRAM`, `NEXT_PUBLIC_SOCIAL_YOUTUBE`, `NEXT_PUBLIC_SOCIAL_TIKTOK` on the host. Each channel appears in the footer only once its variable is set. Ask the University's and School of Business's social teams to reshare event posts (the "Post kit" on each event page, visible to admins, gives copy and an image).
+15b. **Courses and spotlight upkeep.** Courses for credit are in `src/config/courses.ts` (check each term against dundee.ac.uk). Seminar series are in `src/config/spotlight.ts`: add times and rooms for the Business Seminar Series when confirmed. Free tools are in `src/config/perks.ts`: offers change often, so re-check each link termly.
 15. **Rate limiting.** The funder interest form and the sign-in form are public. Turn on the host's rate limiting or firewall rules for `POST` requests to `/funders` and `/join`. If spam appears, add a CAPTCHA that respects privacy and accessibility.
 
 ## C. Scheduled jobs

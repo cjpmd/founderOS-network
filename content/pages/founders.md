@@ -10,6 +10,7 @@ photo: talk
 - **Practical help:** students working on your briefs as part of their degree, and experts matched to a specific need.
 - **Hands-on support:** routes into the University of Dundee Centre for Entrepreneurship and partner services for legal, finance, HR and IP work.
 - **Funders, in person:** founder treks and showcases.
+- **Free tools:** student and startup offers from GitHub, Microsoft, Google, AWS and more. See [resources](/resources).
 - **Visibility:** the chance to feature in a founder story, if you want to.
 
 ## Who can join

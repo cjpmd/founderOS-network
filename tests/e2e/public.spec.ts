@@ -111,8 +111,8 @@ test("members pages send signed-out visitors to sign in", async ({ page }) => {
 
 test("every Resource Map programme links to its own website", async ({ page }) => {
   await page.goto("/resources");
-  const links = page.locator("tbody th a");
-  expect(await links.count()).toBeGreaterThan(20);
+  const links = page.locator("tbody th a, #tools h3 a");
+  expect(await links.count()).toBeGreaterThan(30);
   for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))) {
     expect(href).toMatch(/^https:\/\//);
   }
@@ -167,4 +167,33 @@ test("the four ways in on Start here are all the same size", async ({ page }) =>
   expect(new Set(heights).size).toBe(1);
   await expect(page.getByRole("link", { name: "Find a co-founder or post a role" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Post a project for credit" })).toBeVisible();
+});
+
+test("every course for credit links to its page on dundee.ac.uk", async ({ page }) => {
+  await page.goto("/projects");
+  const links = page.locator("#courses a", { hasText: "Course page on dundee.ac.uk" });
+  expect(await links.count()).toBe(8);
+  for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))) {
+    expect(href).toMatch(/^https:\/\/www\.dundee\.ac\.uk\/module\/[a-z]{2}\d{5}$/);
+  }
+});
+
+test("What's on spotlights the Business Seminar Series", async ({ page }) => {
+  await page.goto("/events");
+  await expect(page.getByRole("heading", { name: "Business Seminar Series" })).toBeVisible();
+});
+
+test("the free tools carousel can be paused and stepped through", async ({ page }) => {
+  await page.goto("/resources");
+  const carousel = page.getByRole("region", { name: "Free tools and credits" });
+  await carousel.getByRole("button", { name: /Pause|Play/ }).first().click();
+  await carousel.getByRole("button", { name: "Next" }).click();
+  await expect(carousel.getByText(/Showing 2 of/)).toBeAttached();
+});
+
+test("no page mentions the July proposal or marks things as proposed", async ({ page }) => {
+  for (const path of ["/", "/start", "/programmes", "/universities", "/about", "/experts", "/impact", "/credentials", "/resources"]) {
+    await page.goto(path);
+    await expect(page.locator("main")).not.toContainText(/relaunch proposal|operating model|Proposed/);
+  }
 });
