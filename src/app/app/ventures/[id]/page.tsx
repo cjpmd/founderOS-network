@@ -121,7 +121,10 @@ export default async function VenturePage({ params, searchParams }: PageProps<"/
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-semibold">Briefs for students</h2>
-        <ButtonLink href={`/app/briefs/new?venture=${id}`}>Post a brief</ButtonLink>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href="/studio" variant="secondary">Start from a pod</ButtonLink>
+          <ButtonLink href={`/app/briefs/new?venture=${id}`}>Post a brief</ButtonLink>
+        </div>
       </div>
       {(briefs ?? []).length === 0 ? (
         <p className="mt-2 text-muted">No briefs yet. Students on credit-bearing modules can help with bounded pieces of work.</p>

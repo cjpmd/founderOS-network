@@ -82,6 +82,7 @@ export default async function Dashboard() {
         ["/app/roles", "Browse roles", "Paid roles and internships"],
         ["/app/projects", "Projects for credit", "Briefs that fit your course"],
         [ventures.length ? `/app/briefs/new?venture=${ventures[0].id}` : "/app/ventures", "Post a brief", "Students work on it for credit"],
+        ["/studio", "Request a pod", "A fixed package of supervised student work"],
         [ventures.length ? `/app/roles/new` : "/app/ventures", "Post a role", "Hire or find a co-founder"],
         ["/app/support", "Ask for support", "An expert for one problem"],
       ]

@@ -2,6 +2,12 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-11 · Making the studio, Founder wanted and playbooks easier to find
+- **Home page:** a "What we build" section after "Students: real work, real credit" (four pods, "All 8 pods" and "Request a pod"); "Or found a university venture" beside the Requests for Startups button; "Read the playbooks" in the For universities section; two new entries in "What you can do here".
+- **Start here:** "See competitions" and "Ask an expert" are back as second buttons; "See what we build" and "Find a founder for your research" are now third buttons, so nothing was lost. Cards accept an optional third link.
+- **Requests, For universities, members' area:** Requests links to Founder wanted; For universities links to the playbooks, Founder wanted and studio pods; the members' dashboard has "Request a pod", the Build menu has "Studio pods", and each venture page has "Start from a pod" beside "Post a brief".
+- Still not in the main menu, for the reason below. Alternative considered: a "More" dropdown, rejected as hiding the existing items.
+
 ## 2026-12-11 · Studio pods, Founder wanted and playbooks (venture-builder ideas)
 Borrowed from venture builders such as Rocket Internet, at the owner's request: shared specialist services, a repeatable process, ventures that start from an idea needing a founder, and closeness to funders. Built as config-driven pages first; database changes come next. On branch `feat/venture-studio` for review before merging.
 - **What we build (/studio).** Eight fixed-scope pods in `src/config/pods.ts` (customer discovery, market sizing, financial model, brand and landing page, MVP build, user testing, grant application, launch content), each with deliverables, length, team, a named supervisor role, the courses it counts towards and the brief type it starts from. "Request this pod" opens the brief form with the type, deliverables, skills and courses filled in (`/app/briefs/new?pod=<id>`). The pod id isn't stored on the brief yet (needs a migration). Free for network ventures; outside startups and spinouts "ask for a quote", with no prices shown until the legal checks in HANDOFF A9g are done. Alternative considered: publishing prices now, rejected because charging clients for student work needs the unpaid-work and IP terms settled first.

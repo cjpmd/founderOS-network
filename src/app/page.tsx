@@ -10,6 +10,7 @@ import { audienceText, kindLabel, timeRange } from "@/lib/events";
 import { pillarLabels } from "@/lib/format";
 import { BriefCard, RoleCard } from "@/components/jobs/cards";
 import { courses } from "@/config/courses";
+import { pods } from "@/config/pods";
 import { SeriesSpotlight } from "@/components/events/spotlight";
 import { PerksCarousel } from "@/components/perks";
 import { perks } from "@/config/perks";
@@ -19,6 +20,8 @@ import { placesLeft, publicBriefs, publicCounters, publicRoles, publishedStories
 const ways = [
   ["Find a co-founder", "Meet people on other campuses with the skills you lack. Introductions only when both say yes.", "/co-founders"],
   ["Get work done for credit", "Students take on your brief as part of a course. Their module leader approves and marks it.", "/projects"],
+  ["Pick a studio pod", "Fixed packages of supervised student work: customer discovery, a financial model, a prototype and more.", "/studio"],
+  ["Found a university venture", "Research and staff ventures with the technology ready, looking for a founder to build the company.", "/founder-wanted"],
   ["Ask an expert", "Legal, finance, HR, project and design help, matched to one specific problem.", "/experts"],
   ["Meet funders in person", "Founder treks, showcases and Demo Day. Never investment listings.", "/funders"],
   ["Get hands-on support", `The ${cfe.name} connects you to mentoring, competitions and specialists.`, "/start"],
@@ -155,7 +158,10 @@ export default async function Home() {
               <h2 id="rfs-h" className="font-display mt-2 text-4xl sm:text-5xl">What we&apos;d love you to build</h2>
               <p className="mt-3 text-lg text-muted">Ventures drawn from Tayside&apos;s strengths. Pick one and we&apos;ll help you find the people.</p>
             </div>
-            <ButtonLink href="/requests" variant="secondary">All {startupRequests.length} requests</ButtonLink>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href="/requests" variant="secondary">All {startupRequests.length} requests</ButtonLink>
+              <ButtonLink href="/founder-wanted" variant="secondary">Or found a university venture</ButtonLink>
+            </div>
           </div>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {startupRequests.slice(0, 4).map((r) => (
@@ -218,6 +224,33 @@ export default async function Home() {
           <div className="grid content-start gap-4">
             {briefs.slice(0, 3).map((b) => <BriefCard key={b.id} b={b} />)}
           </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="studio-h" className="border-t-2 border-ink bg-surface py-16">
+        <Container wide>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="label text-accent">{site.promise}</p>
+              <h2 id="studio-h" className="font-display mt-2 text-4xl sm:text-5xl">What we build</h2>
+              <p className="mt-3 text-lg text-muted">Fixed packages of supervised student work for ventures, with a known scope, length and team. Free for ventures in the network.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href="/studio">All {pods.length} pods</ButtonLink>
+              <ButtonLink href="/app/briefs/new" variant="secondary">Request a pod</ButtonLink>
+            </div>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {pods.slice(0, 4).map((p) => (
+              <li key={p.id}>
+                <Link href={`/studio#${p.id}`} className="group flex h-full flex-col rounded-lg border-2 border-ink bg-canvas p-5 hover:bg-ink hover:text-canvas">
+                  <span className="label text-sm text-accent group-hover:text-jute">{p.weeks} · {p.team}</span>
+                  <span className="font-wide mt-2 text-xl leading-snug">{p.name}</span>
+                  <span className="mt-2 text-[0.95rem] opacity-80">{p.outcome}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -317,6 +350,7 @@ export default async function Home() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href="/universities">How partners plug in</ButtonLink>
+              <ButtonLink href="/playbook" variant="secondary">Read the playbooks</ButtonLink>
               <ButtonLink href="/academics" variant="secondary">For module leaders</ButtonLink>
             </div>
           </div>

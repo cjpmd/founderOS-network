@@ -39,8 +39,10 @@ const ways = [
     ],
     href: "/co-founders",
     cta: "Find a co-founder or post a role",
-    href2: "/studio",
-    cta2: "See what we build",
+    href2: "/competitions",
+    cta2: "See competitions",
+    href3: "/studio",
+    cta3: "See what we build",
   },
   {
     who: "I'm a researcher or staff member",
@@ -53,8 +55,10 @@ const ways = [
     ],
     href: "/programmes",
     cta: "How pillars 3 and 4 work",
-    href2: "/founder-wanted",
-    cta2: "Find a founder for your research",
+    href2: "/experts",
+    cta2: "Ask an expert",
+    href3: "/founder-wanted",
+    cta3: "Find a founder for your research",
   },
   {
     who: "I run a growing business",
@@ -138,6 +142,11 @@ export default async function Start() {
                   <Link href={w.href2} className={`inline-flex min-h-11 items-center rounded-full border-2 px-5 font-semibold ${i === 1 ? "border-white hover:bg-white hover:text-on-jute" : "border-ink hover:bg-ink hover:text-canvas"}`}>
                     {w.cta2}
                   </Link>
+                  {"href3" in w && w.href3 ? (
+                    <Link href={w.href3} className={`inline-flex min-h-11 items-center rounded-full border-2 px-5 font-semibold ${i === 1 ? "border-white hover:bg-white hover:text-on-jute" : "border-ink hover:bg-ink hover:text-canvas"}`}>
+                      {w.cta3}
+                    </Link>
+                  ) : null}
                 </div>
               </section>
             ))}

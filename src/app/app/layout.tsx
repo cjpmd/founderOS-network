@@ -15,7 +15,7 @@ export default async function MembersLayout({ children }: LayoutProps<"/app">) {
     ...(user.isMember
       ? [
           { title: "Find", links: [["/app/people", "People"], ["/app/roles", "Roles board"], ["/app/projects", "Projects for credit"]] as [string, string][] },
-          { title: "Build", links: [["/app/ventures", "My ventures"], ["/app/briefs/new", "Post a brief"], ["/app/roles/new", "Post a role"], ["/app/sprints", "Trial sprints"]] as [string, string][] },
+          { title: "Build", links: [["/app/ventures", "My ventures"], ["/app/briefs/new", "Post a brief"], ["/studio", "Studio pods"], ["/app/roles/new", "Post a role"], ["/app/sprints", "Trial sprints"]] as [string, string][] },
           { title: "Get help", links: [["/app/support", "Ask for support"], ["/resources", "Free tools"], ["/events", "What's on"]] as [string, string][] },
         ]
       : []),

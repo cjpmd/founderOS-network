@@ -8,7 +8,7 @@ photo: va-dundee
 
 The University of Dundee built co-fndr and its Centre for Entrepreneurship runs it every day. Abertay University and the University of St Andrews are partners. Any university with its own entrepreneurship centre, enterprise team or programme can plug in the same way.
 
-You don't have to change how you work. Your programmes stay yours, under your brand. co-fndr connects them.
+You don't have to change how you work. Your programmes stay yours, under your brand. co-fndr connects them. The [playbooks](/playbook) set out how each stage runs, so you can run the same steps under your own names.
 
 ## What you plug in
 
@@ -18,11 +18,12 @@ You don't have to change how you work. Your programmes stay yours, under your br
 | Masterclasses, seminar series and competitions | Listings in [What's on](/events), under your university's name |
 | Entrepreneurs in Residence, Professors in Practice, enterprise staff | The shared [expert](/experts) pool, with hours logged |
 | Your own centre, pillars or accelerator | A "way in" on [Start here](/start) that sends founders to you |
+| Research and staff ventures that need a founder | Listings on [Founder wanted](/founder-wanted), approved by your own research and innovation team |
 
 ## What your students and founders get
 
 - Co-founders and roles from every partner campus.
-- Real briefs that count towards their courses.
+- Real briefs that count towards their courses, and [studio pods](/studio) for their ventures.
 - Experts your university doesn't have.
 - Free tools, credits and funding in one [Resource Map](/resources).
 - A place at founder treks, showcases and Demo Day.

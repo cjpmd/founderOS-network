@@ -23,6 +23,7 @@ export default function Requests() {
         actions={<>
           <HeroLink href="#list">See the requests</HeroLink>
           <HeroLink href="/app/profile#matching" variant="secondary">Find people for one</HeroLink>
+          <HeroLink href="/founder-wanted" variant="secondary">Found a university venture</HeroLink>
         </>}
       />
       <Container wide className="py-12">
