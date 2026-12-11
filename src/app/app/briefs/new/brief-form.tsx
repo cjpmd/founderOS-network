@@ -3,6 +3,8 @@
 import { useActionState, useState } from "react";
 import { Button, Field, Notice, inputClass } from "@/components/ui";
 import { courses } from "@/config/courses";
+import type { Pod } from "@/config/pods";
+import { skillAreaLabels } from "@/lib/matching";
 import { briefTypeLabels, levelLabels } from "@/lib/format";
 import { postBrief, type BriefState } from "../actions";
 
@@ -20,11 +22,20 @@ function Step({ n, title, intro, children }: { n: number; title: string; intro?:
   );
 }
 
-export function BriefForm({ ventures, defaultVenture }: { ventures: { id: string; name: string }[]; defaultVenture: string }) {
+export function BriefForm({
+  ventures,
+  defaultVenture,
+  pod,
+}: {
+  ventures: { id: string; name: string }[];
+  defaultVenture: string;
+  /** A studio pod to start from: fills in the type, deliverables, skills and courses. */
+  pod?: Pod | null;
+}) {
   const [state, action, pending] = useActionState<BriefState, FormData>(postBrief, { status: "idle" });
   const [ip, setIp] = useState("default_licence");
-  const [type, setType] = useState("market_sizing");
-  const [picked, setPicked] = useState<string[]>([]);
+  const [type, setType] = useState(pod?.briefType ?? "market_sizing");
+  const [picked, setPicked] = useState<string[]>(pod?.courseCodes ?? []);
   const toggle = (code: string) => setPicked((p) => (p.includes(code) ? p.filter((c) => c !== code) : [...p, code]));
   // Suggested courses first, then the rest, so every course is always visible.
   const ordered = [...courses.filter((c) => c.fits.includes(type)), ...courses.filter((c) => !c.fits.includes(type))];
@@ -32,6 +43,13 @@ export function BriefForm({ ventures, defaultVenture }: { ventures: { id: string
 
   return (
     <form action={action} className="max-w-3xl space-y-10">
+      {pod ? (
+        <Notice>
+          Starting from the <strong>{pod.name}</strong> pod ({pod.weeks}, {pod.team}, supervised by{" "}
+          {pod.supervisor.charAt(0).toLowerCase() + pod.supervisor.slice(1)}). We&apos;ve filled in what we can: add your
+          title and problem, and change anything that doesn&apos;t fit.
+        </Notice>
+      ) : null}
       <Step n={1} title="What you need" intro="Keep it to one clear piece of work a student can finish in a term.">
         <Field label="Venture" htmlFor="ventureId">
           <select id="ventureId" name="ventureId" defaultValue={defaultVenture} className={inputClass}>
@@ -50,10 +68,10 @@ export function BriefForm({ ventures, defaultVenture }: { ventures: { id: string
           <textarea id="problem" name="problem" rows={4} required maxLength={2000} aria-describedby="problem-hint" className={inputClass} />
         </Field>
         <Field label="What the student hands over" htmlFor="deliverable" hint="For example a 10-page report or a clickable prototype.">
-          <textarea id="deliverable" name="deliverable" rows={2} required maxLength={600} aria-describedby="deliverable-hint" className={inputClass} />
+          <textarea id="deliverable" name="deliverable" rows={pod ? 4 : 2} required maxLength={600} defaultValue={pod ? pod.deliverables.join("; ") : undefined} aria-describedby="deliverable-hint" className={inputClass} />
         </Field>
         <Field label="Skills it needs" htmlFor="skills" hint="Separate with commas: market sizing, research, excel.">
-          <input id="skills" name="skills" aria-describedby="skills-hint" className={inputClass} />
+          <input id="skills" name="skills" defaultValue={pod ? pod.skillAreas.map((a) => skillAreaLabels[a].toLowerCase()).join(", ") : undefined} aria-describedby="skills-hint" className={inputClass} />
         </Field>
       </Step>
 

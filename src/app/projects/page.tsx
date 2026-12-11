@@ -35,6 +35,7 @@ export default async function Projects() {
         actions={<>
           <HeroLink href="#briefs">See open briefs</HeroLink>
           <HeroLink href="#courses" variant="secondary">Courses for credit</HeroLink>
+          <HeroLink href="/studio" variant="secondary">Studio pods</HeroLink>
         </>}
       />
 

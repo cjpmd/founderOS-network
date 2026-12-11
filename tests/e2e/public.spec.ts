@@ -5,7 +5,7 @@ const publicPages = [
   "/", "/join", "/how-it-works", "/co-founders", "/projects", "/academics", "/experts", "/events",
   "/stories", "/founders", "/universities", "/funders", "/about", "/privacy", "/accessibility", "/terms",
   "/co-founder-agreements", "/account-deleted", "/start", "/requests", "/resources", "/impact", "/programmes",
-  "/credentials", "/events/past", "/competitions",
+  "/credentials", "/events/past", "/competitions", "/studio", "/founder-wanted", "/playbook", "/playbook/foundation",
 ];
 
 // Stock photos come from Unsplash. Block them so tests don't depend on the network.

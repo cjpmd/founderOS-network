@@ -74,9 +74,9 @@ export function SiteHeader() {
 }
 
 const footerLinks: [string, [string, string][]][] = [
-  ["The network", [["/start", "Start here"], ["/requests", "Requests for Startups"], ["/how-it-works", "How it works"], ["/programmes", "Programmes and pillars"], ["/impact", "What we measure"], ["/about", "About and governance"]]],
+  ["The network", [["/start", "Start here"], ["/requests", "Requests for Startups"], ["/founder-wanted", "Founder wanted"], ["/studio", "What we build"], ["/how-it-works", "How it works"], ["/programmes", "Programmes and pillars"], ["/impact", "What we measure"], ["/about", "About and governance"]]],
   ["Get involved", [["/events", "What's on"], ["/competitions", "Competitions"], ["/resources", "Free tools and funding"], ["/credentials", "Credentials"], ["/experts", "Offer expertise"], ["/funders", "For funders"]]],
-  ["For universities", [["/universities", "Plug in your programme"], ["/academics", "Module leaders"], ["/projects", "Courses for credit"], ["/stories", "Founder stories"]]],
+  ["For universities", [["/universities", "Plug in your programme"], ["/playbook", "Playbooks"], ["/academics", "Module leaders"], ["/projects", "Courses for credit"], ["/stories", "Founder stories"]]],
 ];
 
 export function SiteFooter() {

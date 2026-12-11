@@ -30,6 +30,9 @@ Everything that has to be done by people before the site goes live. Claude didn'
 9f. **CfE contact form.** "Contact the CfE" buttons go to the Microsoft Form in `cfe.contactFormUrl`. If the form is replaced, change it there.
 9d. **Proposed items.** Once the CfE decides on the operating-model ideas marked "Proposed", remove the markers from what's adopted and delete what isn't (search for `proposed` in `content/` and `src/`).
 9e. **Look and name.** Grove is now the default; set `SITE_LOOK` only to choose another. Before launch, check "co-fndr" is clear to use (Companies House, a trade mark search and a domain), and commission a logo to replace the typed wordmark if wanted.
+9g. **Studio pods.** Before quoting any outside startup or spinout for a pod: agree the fee model with the CfE and Finance, confirm with each module leader which pods their course accepts (`courseCodes` in `src/config/pods.ts`), and have the learning agreement and IP default checked for work done for a paying client (see A5). Students must earn credit or be paid; never unpaid work for a paying client.
+9h. **Founder wanted.** Agree the listing and application process with Research and Innovation Services: who approves listings, the confidentiality agreement candidates sign, and how founder equity and licences are explained. Remove the three `example: true` listings in `src/config/founder-wanted.ts` before launch, and replace the "Apply to found this" link (the CfE form) with a proper application once one exists.
+9i. **Playbooks.** Ask the CfE to check every step, timing and measure in `src/config/playbooks.ts` against how the programme actually runs, and to own updates (bump `playbookVersion`).
 9b. **Photos.** The site uses credited Unsplash stock photos (`src/config/photos.ts`). Replace them with the network's own photos of real events and founders, with consent, as soon as there are some.
 
 ## B. Accounts and services
