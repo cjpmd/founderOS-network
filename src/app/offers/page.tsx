@@ -4,18 +4,14 @@ import { HeroLink, PageHero } from "@/components/page-hero";
 import { ButtonLink, Container } from "@/components/ui";
 import { offerFormatLabels, offerKinds, stageLabels, type OfferKind } from "@/config/give";
 import { pillarLabels } from "@/lib/format";
-import { publicOffers, type PublicOffer } from "@/lib/public-data";
+import { giverLine } from "@/lib/offers";
+import { publicOffers } from "@/lib/public-data";
 
 export const metadata: Metadata = {
   title: "Free help from professionals",
   description: "Office hours, mentoring, masterclasses and pro bono work for founders, given free by professionals and firms, many of them alumni.",
 };
 
-function giverLine(o: PublicOffer) {
-  const who = o.giver_name ? [o.giver_name, o.giver_title].filter(Boolean).join(", ") : null;
-  const alum = o.alumni_of ? `${o.alumni_of} alumni${o.graduation_year ? `, ${o.graduation_year}` : ""}` : null;
-  return [who, o.org_name ?? o.organisation, alum].filter(Boolean).join(" · ");
-}
 
 export default async function Offers({ searchParams }: PageProps<"/offers">) {
   const { kind, area } = await searchParams;

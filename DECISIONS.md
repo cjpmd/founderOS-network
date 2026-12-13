@@ -2,6 +2,9 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-13 · Give back on the home page
+At the owner's request, made free help and giving back prominent on the home page: a dark band straight after What's on, with three live offers (ones with places left first), "See all offers", and a "Give back" panel for alumni and firms naming supporting organisations. The hero line now mentions free help from alumni and professionals, the Experts tile in the hero became "Free help from professionals" (to /offers), and the numbers strip shows hours of free help given when there are any. Alternative considered: a fourth hero button, rejected to keep the hero to one clear action.
+
 ## 2026-12-13 · Give back: pro bono help from alumni, professionals and firms
 At the owner's request: professionals (mostly alumni, not only) and their organisations offer free help to founders.
 - **Format.** Modelled on the MIT Venture Mentoring Service (screened volunteers, a strict code: no selling, no backing ventures you advise, confidentiality) and university office hours (LBS, Oxford, LSE). Five kinds of offer: office hours, mentoring, private masterclass, pro bono project, clinic. Givers set places per term (terms start 1 Sep, 1 Jan, 1 May); founders ask with a short note; the giver accepts or declines; contact details are revealed on acceptance; the giver marks it done and logs hours; the founder rates it.

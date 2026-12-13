@@ -15,7 +15,9 @@ import { SeriesSpotlight } from "@/components/events/spotlight";
 import { PerksCarousel } from "@/components/perks";
 import { perks } from "@/config/perks";
 import { requestsSeason, startupRequests } from "@/config/requests";
-import { placesLeft, publicBriefs, publicCounters, publicRoles, publishedStories, upcomingEvents } from "@/lib/public-data";
+import { offerKindLabels, type OfferKind } from "@/config/give";
+import { giverLine } from "@/lib/offers";
+import { placesLeft, publicBriefs, publicCounters, publicOffers, publicRoles, publicSupporters, publishedStories, upcomingEvents } from "@/lib/public-data";
 
 const ways = [
   ["Find a co-founder", "Meet people on other campuses with the skills you lack. Introductions only when both say yes.", "/co-founders"],
@@ -38,9 +40,17 @@ const journey = [
 ] as const;
 
 export default async function Home() {
-  const [events, stories, counters, roles, briefs] = await Promise.all([
-    upcomingEvents(8), publishedStories(3), publicCounters(), publicRoles(), publicBriefs(),
+  const [events, stories, counters, roles, briefs, offers, supporters] = await Promise.all([
+    upcomingEvents(8), publishedStories(3), publicCounters(), publicRoles(), publicBriefs(), publicOffers(), publicSupporters(),
   ]);
+  const openOffers = offers.filter((o) => o.places_left > 0);
+  const helpOffers = (openOffers.length >= 3 ? openOffers : offers).slice(0, 3);
+  const supporterOrgs = supporters.filter((s) => s.kind === "organisation");
+  const alumniUnis = new Set(offers.flatMap((o) => (o.alumni_of ? [o.alumni_of] : []))).size;
+  const givingLine = [
+    supporterOrgs.length ? `${supporterOrgs.length} supporting ${supporterOrgs.length === 1 ? "organisation" : "organisations"}` : null,
+    alumniUnis ? `alumni of ${alumniUnis} ${alumniUnis === 1 ? "university" : "universities"}` : null,
+  ].filter(Boolean).join(" and ");
   const featured = events.find((e) => e.featured) ?? null;
   const list = events.filter((e) => e.id !== featured?.id).slice(0, 4);
   const left = await placesLeft(list);
@@ -56,7 +66,7 @@ export default async function Home() {
             We help Tayside&apos;s founders find their people and build what&apos;s next.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted">
-            Co-founders, students working for credit, expert help and free tools. Run by the University of Dundee&apos;s
+            Co-founders, students working for credit, free help from alumni and professionals, and free tools. Run by the University of Dundee&apos;s
             Centre for Entrepreneurship, with Abertay and St Andrews.
           </p>
           <p className="label mt-5 text-ink">{site.promise}</p>
@@ -93,10 +103,10 @@ export default async function Home() {
               tone="jute"
             />
             <Tile
-              href="/experts"
-              label="Experts"
-              title="Entrepreneurs in Residence and Professors in Practice"
-              byline="Practical help with one specific problem"
+              href="/offers"
+              label="Free help from professionals"
+              title="Office hours, mentoring and pro bono work from alumni and firms"
+              byline={offers.length ? `${offers.length} offers this term. Pick one and ask.` : "Lawyers, accountants and founders giving their time"}
               photo={photos.whiteboard}
             />
             <Tile href="/resources" label="Free tools and funding" title="GitHub, Azure, Google Cloud, Figma and Scottish grants" byline="Free for students and startups" tone="ink" />
@@ -112,7 +122,9 @@ export default async function Home() {
             Three universities.{" "}
             {n("members") ? <>{n("members")} members. </> : null}
             {n("experts") ? <>{n("experts")} experts across five areas. </> : <>Experts across five areas. </>}
-            {courses.length} courses for credit. Four pillars, from first idea to spin-out.{" "}
+            {courses.length} courses for credit.{" "}
+            {n("expert_hours") ? <>{n("expert_hours")} hours of free help given by professionals. </> : null}
+            Four pillars, from first idea to spin-out.{" "}
             <Link href="/programmes" className="text-accent underline underline-offset-4">How they fit together</Link>
           </p>
         </Container>
@@ -147,6 +159,65 @@ export default async function Home() {
                 <p className="text-muted">New events are added every month. <a href="/events/feed.ics" className="text-accent underline">Subscribe to the calendar</a> to hear first.</p>
               )}
             </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Free help from professionals, and the invitation to give it. */}
+      <section aria-labelledby="help-h" className="bg-ink py-16 text-canvas">
+        <Container wide>
+          <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+            <div>
+              <p className="label text-jute">Free help from professionals</p>
+              <h2 id="help-h" className="font-display mt-2 text-4xl sm:text-5xl">Ask someone who&apos;s done it</h2>
+              <p className="mt-3 max-w-2xl text-lg text-canvas/80">
+                Lawyers, accountants, founders and specialists, many of them alumni, give their time free: office hours,
+                mentoring, masterclasses and pro bono work. Pick one and ask.
+              </p>
+              {helpOffers.length ? (
+                <ul className="mt-8 grid gap-4 md:grid-cols-3">
+                  {helpOffers.map((o) => (
+                    <li key={o.id}>
+                      <Link href={`/offers#${o.id}`} className="group flex h-full flex-col rounded-lg border-2 border-canvas/30 p-5 hover:border-jute hover:bg-canvas hover:text-ink">
+                        <span className="label text-sm text-jute group-hover:text-accent">{offerKindLabels[o.kind as OfferKind] ?? o.kind}</span>
+                        <span className="font-wide mt-2 text-xl leading-snug">{o.title}</span>
+                        <span className="mt-2 text-[0.95rem] opacity-80">{giverLine(o)}</span>
+                        <span className="mt-auto pt-4 text-sm font-semibold">
+                          {o.places_left > 0 ? `${o.places_left} ${o.places_left === 1 ? "place" : "places"} left this term` : "Full this term"}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/offers" className="inline-flex min-h-11 items-center rounded-full bg-jute px-5 font-semibold text-on-jute hover:bg-canvas">
+                  {offers.length ? `See all ${offers.length} offers` : "See what's on offer"}
+                </Link>
+                <Link href="/experts" className="inline-flex min-h-11 items-center rounded-full border-2 border-canvas px-5 font-semibold hover:bg-canvas hover:text-ink">
+                  Need something else? Ask for an expert
+                </Link>
+              </div>
+            </div>
+
+            <aside aria-labelledby="give-h" className="flex flex-col rounded-lg bg-jute p-6 text-on-jute sm:p-8">
+              <p className="label">Alumni, professionals and firms</p>
+              <h2 id="give-h" className="font-display mt-2 text-4xl">Give back</h2>
+              <p className="mt-3 text-lg">
+                A few hours a term changes what a founder can do. You choose what you offer and how many places. We do the matching.
+              </p>
+              {givingLine ? (
+                <p className="mt-4 font-semibold">
+                  Giving now: {givingLine}{supporterOrgs.length ? `, including ${supporterOrgs.slice(0, 2).map((s) => s.name).join(" and ")}` : ""}.
+                </p>
+              ) : null}
+              <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                <ButtonLink href="/app/give">Make an offer</ButtonLink>
+                <Link href="/give" className="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-canvas">
+                  How giving works
+                </Link>
+              </div>
+            </aside>
           </div>
         </Container>
       </section>
