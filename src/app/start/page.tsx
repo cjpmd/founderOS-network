@@ -35,6 +35,7 @@ const ways = [
       "Competitions: VENTURE, GSF, Enactus and Scottish EDGE",
       "Co-founders, paid roles and students working for credit",
       "Studio pods: customer discovery, financial models, prototypes and more",
+      "Free office hours and mentoring from alumni and firms",
       "Free tools and credits from GitHub, Microsoft, Google and AWS",
     ],
     href: "/co-founders",
@@ -73,6 +74,8 @@ const ways = [
     cta: "Post a project for credit",
     href2: "/events?type=breakfast",
     cta2: "Business breakfasts",
+    href3: "/give",
+    cta3: "Give your team's time",
   },
 ];
 

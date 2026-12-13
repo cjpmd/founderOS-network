@@ -22,11 +22,11 @@ Need an IP audit? You get an IP specialist. A financial model? Someone who's bui
 2. **Expert Sessions.** One-to-one with a briefed practitioner, on one task.
 3. **Venture Mentoring.** For committed founders, up to two practitioners for as long as needed.
 
-Members can also ask for an expert from their venture's page.
+Members can also ask for an expert from their venture's page, or pick from the [free help on offer](/offers): office hours, mentoring, masterclasses and pro bono work posted by alumni and firms.
 
 ## The Legal Collaborative
 
-Dundee law and accounting firms give structured pro bono support to founders in the cohort, in return for profile, CPD and early client relationships.
+Dundee law and accounting firms give structured pro bono support to founders in the cohort, in return for profile, CPD and getting to know tomorrow's clients. They follow the [giver code](/give#code): no selling while helping, and any later engagement starts with the founder.
 
 ## Recognition
 
@@ -40,3 +40,7 @@ Experts earn **Enterprise Expert** credentials that count towards CPD. Founders 
 4. Log your hours. They count towards your university's contribution.
 
 [Offer your expertise](/app/expert)
+
+## Give back as an alumnus or a firm
+
+Prefer to set your own terms? Post an offer: office hours, mentoring, a private masterclass, a clinic or a piece of pro bono work, with the number of places you can give each term. Firms can pledge hours as an organisation. See [Give back](/give).

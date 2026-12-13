@@ -85,8 +85,9 @@ export default async function Dashboard() {
         ["/studio", "Request a pod", "A fixed package of supervised student work"],
         [ventures.length ? `/app/roles/new` : "/app/ventures", "Post a role", "Hire or find a co-founder"],
         ["/app/support", "Ask for support", "An expert for one problem"],
+        ["/offers", "Free help", "Office hours and mentoring from professionals"],
       ]
-    : [["/app/expert", "Offer expertise", "Help founders with one problem"], ["/events", "What's on", "Masterclasses and events"], ["/resources", "Free tools", "Credits and funding"]];
+    : [["/app/give", "Give back", "Office hours, mentoring or pro bono work"], ["/app/expert", "Offer expertise", "Help founders with one problem"], ["/events", "What's on", "Masterclasses and events"], ["/resources", "Free tools", "Credits and funding"]];
 
   const forMe = perks.filter((x) => (user.profile?.affiliation === "student" ? x.for === "students" : x.for === "startups" || ventures.length === 0)).slice(0, 4);
 

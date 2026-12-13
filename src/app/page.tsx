@@ -23,6 +23,7 @@ const ways = [
   ["Pick a studio pod", "Fixed packages of supervised student work: customer discovery, a financial model, a prototype and more.", "/studio"],
   ["Found a university venture", "Research and staff ventures with the technology ready, looking for a founder to build the company.", "/founder-wanted"],
   ["Ask an expert", "Legal, finance, HR, project and design help, matched to one specific problem.", "/experts"],
+  ["Get free help from professionals", "Office hours, mentoring, masterclasses and pro bono work from alumni and firms.", "/offers"],
   ["Meet funders in person", "Founder treks, showcases and Demo Day. Never investment listings.", "/funders"],
   ["Get hands-on support", `The ${cfe.name} connects you to mentoring, competitions and specialists.`, "/start"],
   ["Claim free tools and funding", "GitHub, Microsoft, Google, AWS and more give students and startups tools for free. Plus Scottish grants.", "/resources"],
@@ -331,8 +332,9 @@ export default async function Home() {
               ))}
             </ul>
             <div className="mt-7 flex flex-wrap gap-3">
-              <ButtonLink href="/experts">How expert help works</ButtonLink>
-              <ButtonLink href="/app/expert" variant="secondary">Offer your expertise</ButtonLink>
+              <ButtonLink href="/offers">Free help on offer</ButtonLink>
+              <ButtonLink href="/experts" variant="secondary">How expert help works</ButtonLink>
+              <ButtonLink href="/give" variant="secondary">Give back</ButtonLink>
             </div>
           </div>
         </Container>

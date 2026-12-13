@@ -33,11 +33,11 @@
   },
   {
     "key": "expert:3",
-    "label": "Expert",
+    "label": "Alumni giver",
     "name": "Ailsa Sample",
     "email": "ailsa@examplelaw.example",
-    "description": "Solicitor at a partner law firm, giving a few hours a term.",
-    "landing": "/app/expert"
+    "description": "Dundee alumna and partner at a law firm. Runs office hours and a clinic for founders.",
+    "landing": "/app/give"
   },
   {
     "key": "funder:0",

@@ -1,6 +1,6 @@
 import "server-only";
 import { EVENT_COLUMNS, type EventItem } from "./events";
-import { previewEvents, previewMode, previewStories } from "./preview-data";
+import { previewEvents, previewMode, previewOffers, previewStories, previewSupporters } from "./preview-data";
 import { createPublicClient } from "./supabase/public";
 
 export type StoryCard = { slug: string; title: string; type: string; summary: string; published_at: string };
@@ -109,4 +109,34 @@ export async function publicRole(id: string): Promise<PublicRole | null> {
 export async function publicBrief(id: string): Promise<PublicBrief | null> {
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   return (await rpcList<PublicBrief>("public_briefs", { p_id: id }))[0] ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// Give back: pro bono offers and the supporters wall
+// ---------------------------------------------------------------------------
+export type PublicOffer = {
+  id: string; kind: string; title: string; description: string; pillar: string; stages: string[]; format: string;
+  location: string; session_length: string; places_per_term: number; places_left: number;
+  giver_name: string | null; giver_title: string | null; organisation: string; alumni_of: string | null;
+  graduation_year: number | null; org_name: string | null;
+};
+export type PublicSupporter = { kind: "organisation" | "person"; name: string; detail: string; hours: number };
+
+export async function publicOffers(): Promise<PublicOffer[]> {
+  const supabase = await createPublicClient();
+  if (!supabase) return previewMode() ? previewOffers : [];
+  return rpcList<PublicOffer>("public_offers");
+}
+
+export async function publicOffer(id: string): Promise<PublicOffer | null> {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return null;
+  const supabase = await createPublicClient();
+  if (!supabase) return (previewMode() ? previewOffers : []).find((o) => o.id === id) ?? null;
+  return (await rpcList<PublicOffer>("public_offers", { p_id: id }))[0] ?? null;
+}
+
+export async function publicSupporters(): Promise<PublicSupporter[]> {
+  const supabase = await createPublicClient();
+  if (!supabase) return previewMode() ? previewSupporters : [];
+  return (await rpcList<PublicSupporter>("public_supporters")).map((s) => ({ ...s, hours: Number(s.hours) }));
 }

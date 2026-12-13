@@ -349,6 +349,35 @@ sql(`insert into public.expert_hours (expert_id, request_id, hours, giver_univer
   (${q(uuid("expert:3"))}, ${q(uuid("xr:0"))}, 2, null, ${q(uniBy.dundee.id)}),
   (${q(uuid("expert:2"))}, ${q(uuid("xr:1"))}, 1.5, ${q(uniBy["st-andrews"].id)}, ${q(uniBy.abertay.id)});`);
 
+// Give back: alumni givers, supporting organisations, offers and requests (all fictional)
+sql(`update public.experts set alumni_university_id = ${q(uniBy.dundee.id)}, graduation_year = 2009, job_title = 'Partner', show_on_wall = true where id = ${q(uuid("expert:3"))};`);
+sql(`update public.experts set alumni_university_id = ${q(uniBy.abertay.id)}, graduation_year = 2004, job_title = 'Director', show_on_wall = true where id = ${q(uuid("expert:4"))};`);
+sql(`update public.experts set alumni_university_id = ${q(uniBy["st-andrews"].id)}, graduation_year = 2012, job_title = 'Head of Growth', show_on_wall = true where id = ${q(uuid("expert:5"))};`);
+sql(`insert into public.supporter_orgs (id, name, website, sector, pledge_hours_per_year, pledge_note, alumni_led, contact_expert_id, show_on_wall, status) values
+  (${q(uuid("org:law"))}, 'Example Law LLP (demo)', 'https://examplelaw.example', 'legal', 40, 'A legal clinic each term and two partners giving office hours (demo).', true, ${q(uuid("expert:3"))}, true, 'approved'),
+  (${q(uuid("org:acct"))}, 'Sample Accountants (demo)', 'https://sampleaccountants.example', 'accounting', 20, 'Year-one set-up for three ventures a term (demo).', false, ${q(uuid("expert:4"))}, true, 'approved'),
+  (${q(uuid("org:consult"))}, 'Demo Consulting (demo)', 'https://democonsulting.example', 'consulting', 12, 'A pricing masterclass twice a year (demo).', true, ${q(uuid("expert:5"))}, true, 'pending');`);
+sql(`update public.experts set supporter_org_id = ${q(uuid("org:law"))} where id = ${q(uuid("expert:3"))};`);
+sql(`update public.experts set supporter_org_id = ${q(uuid("org:acct"))} where id = ${q(uuid("expert:4"))};`);
+sql(`update public.experts set supporter_org_id = ${q(uuid("org:consult"))} where id = ${q(uuid("expert:5"))};`);
+const offerDefs = [
+  ["offer:0", "expert:3", "org:law", "office_hours", "Contracts and IP office hours", "Thirty minutes on co-founder agreements, terms of business and who owns what. Bring one question and the documents (demo).", "legal_ip", ["spark", "foundation"], "online", "", "30 minutes", 6, "live"],
+  ["offer:1", "expert:3", "org:law", "clinic", "Employment law clinic", "Twenty-minute slots on contracts, contractors versus employees, and hiring your first person. Once a term, back to back (demo).", "hr_operations", ["foundation", "scale"], "online", "", "20 minutes", 10, "live"],
+  ["offer:2", "expert:4", "org:acct", "pro_bono", "Year-one accounts and payroll set-up", "We set up your bookkeeping, VAT registration if you need it, and payroll for your first hire. A fixed piece of work, agreed up front (demo).", "finance_funding", ["foundation", "scale"], "in_person", "Dundee office", "About 4 hours over two weeks", 3, "live"],
+  ["offer:3", "expert:5", null, "masterclass", "Private masterclass: pricing your first product", "Two hours for up to eight founders. How to set, test and raise prices, with examples from Scottish startups (demo).", "commercialisation_design", ["foundation", "scale"], "in_person", "Edinburgh office", "2 hours", 8, "pending"],
+  ["offer:4", "expert:1", null, "mentoring", "Mentoring for games founders", "An hour a month for six months on getting a first game funded, published and in front of players (demo).", "commercialisation_design", ["spark", "foundation"], "either", "Dundee", "1 hour a month for 6 months", 2, "live"],
+  ["offer:5", "expert:2", null, "office_hours", "Grant budgets office hours", "Forty-five minutes to sanity-check a grant budget before you submit it (demo).", "finance_funding", ["spark", "foundation"], "online", "", "45 minutes", 4, "live"],
+];
+sql(`insert into public.offers (id, expert_id, supporter_org_id, kind, title, description, pillar, stages, format, location, session_length, places_per_term, status) values
+${offerDefs.map(([k, ex, org, kind, title, desc, pillar, stages, format, loc, len, places, status]) =>
+    `  (${q(uuid(k))}, ${q(uuid(ex))}, ${q(org ? uuid(org) : null)}, ${q(kind)}, ${q(title)}, ${q(desc)}, ${q(pillar)}, ${arr(stages)}, ${q(format)}, ${q(loc)}, ${q(len)}, ${places}, ${q(status)})`).join(",\n")};`);
+sql(`insert into public.offer_requests (id, offer_id, venture_id, requested_by, note, status, giver_note, hours, founder_rating, founder_feedback, decided_at, done_at) values
+  (${q(uuid("or:0"))}, ${q(uuid("offer:0"))}, ${q(ventures.v0.id)}, ${q(ventures.v0.ownerId)}, 'We need a look at our co-founder agreement before we sign it (demo).', 'done', 'Happy to. Send the draft first.', 1, 5, 'Clear, practical and quick (demo).', now() - interval '20 days', now() - interval '12 days'),
+  (${q(uuid("or:1"))}, ${q(uuid("offer:2"))}, ${q(ventures.v1.id)}, ${q(ventures.v1.ownerId)}, 'We are about to hire our first person and have no payroll yet (demo).', 'accepted', 'Yes. Let us find a date at our office.', null, null, '', now() - interval '3 days', null),
+  (${q(uuid("or:2"))}, ${q(uuid("offer:0"))}, ${q(ventures.v5.id)}, ${q(ventures.v5.ownerId)}, 'Can we use a freelancer''s designs without a written contract (demo)?', 'requested', '', null, null, '', null, null);`);
+sql(`insert into public.expert_hours (expert_id, offer_request_id, hours, giver_university_id, receiver_university_id) values
+  (${q(uuid("expert:3"))}, ${q(uuid("or:0"))}, 1, ${q(uniBy.dundee.id)}, ${q(uniBy.dundee.id)});`);
+
 // ---------------------------------------------------------------------------
 // Events and stories
 // ---------------------------------------------------------------------------
@@ -406,7 +435,7 @@ const personaDefs = [
   ["member:9", "Student", "Business student who has finished a placement for credit and earned a credential.", "/app/projects"],
   ["academic:dundee", "Module leader", "Leads modules at Dundee. Approves placements and sees check-ins. Does all the marking.", "/app/academic"],
   ["uniadmin:dundee", "University contact", "Dundee's enterprise team. Approves staff and graduates, sees the register and figures.", "/app/university"],
-  ["expert:3", "Expert", "Solicitor at a partner law firm, giving a few hours a term.", "/app/expert"],
+  ["expert:3", "Alumni giver", "Dundee alumna and partner at a law firm. Runs office hours and a clinic for founders.", "/app/give"],
   ["funder:0", "Funder partner", "Invited to funders' events. No access to founders' details.", "/events"],
   ["admin", "Network team", "Runs the network: approvals, moderation, matching, events, stories, figures.", "/admin"],
 ];

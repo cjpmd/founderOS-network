@@ -2,6 +2,17 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-13 · Give back: pro bono help from alumni, professionals and firms
+At the owner's request: professionals (mostly alumni, not only) and their organisations offer free help to founders.
+- **Format.** Modelled on the MIT Venture Mentoring Service (screened volunteers, a strict code: no selling, no backing ventures you advise, confidentiality) and university office hours (LBS, Oxford, LSE). Five kinds of offer: office hours, mentoring, private masterclass, pro bono project, clinic. Givers set places per term (terms start 1 Sep, 1 Jan, 1 May); founders ask with a short note; the giver accepts or declines; contact details are revealed on acceptance; the giver marks it done and logs hours; the founder rates it.
+- **Built on the skills exchange, not beside it.** Every giver is an expert (same application, approval and conflict declaration). Hours go into `expert_hours`, so the public counter, the university ledger and Enterprise Expert credentials already include them. Alternative considered: a separate "mentor" account type, rejected as a second approval process for the same people.
+- **Alumni details** (university, graduation year, job title) sit on the expert record. Names appear publicly only if the giver opts in (`show_on_wall`); otherwise offers show the organisation only.
+- **Organisations** pledge hours a year. One expert is the contact; colleagues join through a link; offers can be made "on behalf of" a confirmed organisation. The network team confirms each organisation. A giver can't attach themselves to an organisation by editing their own record (guard trigger).
+- **Checking.** A giver's first offer is checked by the network team; later ones go live straight away. The network team can pause any offer. Writes go through database functions; tables have read policies only.
+- **Pages.** `/give` (for givers and firms: ways to give, the giver code, supporters wall, questions), `/offers` (the directory, filterable by type and area), `/app/give` (giver dashboard), `/app/offers` (founder's requests and feedback), `/app/offers/[id]` (ask), `/app/give/join/[id]`, `/admin/give`.
+- **Wording.** "No investing" became "no backing ventures you advise" to stay inside the FCA guard. The Legal Collaborative text no longer promises firms "early client relationships": any later engagement starts with the founder.
+- **Demo data:** three fictional organisations (one pending), six offers (one pending), three requests at different stages. The expert persona at `/demo` is now an alumni giver landing on `/app/give`.
+
 ## 2026-12-11 · Making the studio, Founder wanted and playbooks easier to find
 - **Home page:** a "What we build" section after "Students: real work, real credit" (four pods, "All 8 pods" and "Request a pod"); "Or found a university venture" beside the Requests for Startups button; "Read the playbooks" in the For universities section; two new entries in "What you can do here".
 - **Start here:** "See competitions" and "Ask an expert" are back as second buttons; "See what we build" and "Find a founder for your research" are now third buttons, so nothing was lost. Cards accept an optional third link.
