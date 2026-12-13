@@ -116,7 +116,8 @@ export function JoinForm({ universities, next }: { universities: Uni[]; next?: s
         {pending ? "Sending…" : "Email me a sign-in link"}
       </Button>
       <p className="text-sm text-muted">
-        No password needed. By joining you agree to the <Link className="underline" href="/terms">terms</Link> and{" "}
+        No password needed. By joining you agree to the <Link className="underline" href="/terms">terms</Link> and the{" "}
+        <Link className="underline" href="/code-of-conduct">code of conduct</Link>, and you&apos;ve read the{" "}
         <Link className="underline" href="/privacy">privacy notice</Link>.
       </p>
     </form>

@@ -1,7 +1,7 @@
 import "server-only";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { marked } from "marked";
+import { Marked, type Tokens } from "marked";
 
 /**
  * Public pages are markdown files in content/pages, so copy can be edited
@@ -9,6 +9,20 @@ import { marked } from "marked";
  * Content is written by the network team and committed to the repo, so it's trusted.
  */
 const DIR = join(process.cwd(), "content", "pages");
+
+/** Turns a heading into an anchor id: "Raise a concern" -> "raise-a-concern". */
+export function headingId(text: string): string {
+  return text.toLowerCase().replace(/&[a-z]+;|&#\d+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+// Headings get ids so pages can link to a section (for example /terms#no-investment-promotions).
+const md = new Marked({
+  renderer: {
+    heading(this: { parser: { parseInline: (t: Tokens.Heading["tokens"]) => string } }, { tokens, depth, text }: Tokens.Heading) {
+      return `<h${depth} id="${headingId(text)}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+    },
+  },
+});
 
 export type ContentPage = { slug: string; title: string; intro: string; html: string; photo: string };
 
@@ -43,6 +57,6 @@ export function getContentPage(slug: string): ContentPage | null {
     title: data.title ?? slug,
     intro: data.intro ?? "",
     photo: data.photo ?? "",
-    html: marked.parse(body, { async: false }),
+    html: md.parse(body, { async: false }),
   };
 }

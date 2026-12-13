@@ -281,9 +281,9 @@ export default async function Home() {
             </p>
             <ul className="mt-6 divide-y divide-line border-y-2 border-ink">
               {courses.slice(0, 5).map((m) => (
-                <li key={m.code} className="flex items-baseline gap-4 py-2.5">
+                <li key={m.code} className="flex items-baseline gap-3 py-2.5 sm:gap-4">
                   <span className="font-wide tabular w-20 shrink-0 text-sm text-accent">{m.code}</span>
-                  <a href={m.url} rel="noopener" className="flex-1 hover:underline hover:underline-offset-4">{m.title}<span className="sr-only"> (course page on dundee.ac.uk)</span></a>
+                  <a href={m.url} rel="noopener" className="min-w-0 flex-1 break-words hover:underline hover:underline-offset-4">{m.title}<span className="sr-only"> (course page on dundee.ac.uk)</span></a>
                   <span className="tabular shrink-0 text-sm text-muted">{m.credits} credits</span>
                 </li>
               ))}

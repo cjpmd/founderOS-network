@@ -2,6 +2,16 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-13 · Legal pages written in full; cookie notice and code of conduct added
+At the owner's request, replaced the `TODO-LEGAL` placeholders with full drafts, each marked as to be confirmed before sign-up opens.
+- **Privacy notice** follows UK GDPR articles 13 and 14 and matches what the code actually does: the data map, the contact-reveal rules, the 12-month inactivity deletion, self-service export and deletion, and the real service providers (Supabase in London; Netlify, Resend, YouTube and Unsplash with transfers outside the UK). Controller stated as the University of Dundee (data map: "probably"), with the DPO contact dataprotection@dundee.ac.uk from the University's own notices. Lawful bases use public task and consent rather than legitimate interests, because a public authority can't rely on legitimate interests for its core tasks; the data map should follow once the DPO agrees. Proposed retention periods fill the data map's `TODO`s.
+- **Accessibility statement** uses the model statement's required wording (EHRC enforcement, EASS) and says "partially compliant" until a manual audit is done, rather than claiming full compliance from automated tests alone.
+- **Cookie notice** (new, `/cookies`): only the sign-in cookies and the preview-only `look` cookie, so no banner is needed. Lifetimes checked in code (Supabase SSR default 400 days; `look` 30 days).
+- **Code of conduct** (new, `/code-of-conduct`): expectations, unacceptable behaviour (the Equality Act protected characteristics), how to raise a concern and what happens next. The giver code and terms link to it; joining now means agreeing to it.
+- **Terms** prohibitions reworded to pass the FCA guard rather than weakening the guard.
+- Content-page headings now get anchor ids, so pages can link to a section. Footer gains Cookies, Code of conduct and the University's charity number.
+- Fixed two narrow-screen overflows found while checking the 320px claim in the accessibility statement (the Give back cards and course titles on the home page). All 32 public pages now fit 320px.
+
 ## 2026-12-13 · Give back on the home page
 At the owner's request, made free help and giving back prominent on the home page: a dark band straight after What's on, with three live offers (ones with places left first), "See all offers", and a "Give back" panel for alumni and firms naming supporting organisations. The hero line now mentions free help from alumni and professionals, the Experts tile in the hero became "Free help from professionals" (to /offers), and the numbers strip shows hours of free help given when there are any. Alternative considered: a fourth hero button, rejected to keep the hero to one clear action.
 

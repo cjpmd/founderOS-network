@@ -13,7 +13,12 @@ Everything that has to be done by people before the site goes live. Claude didn'
 3. **Data protection.** Complete `docs/network/dpia-outline.md` with the data protection officer. Settle the `TODO-LEGAL` items in `docs/network/data-map.md`:
    - the controller arrangement between the universities;
    - how long to keep placements, guest registrations, funder interest, sent emails and the audit log.
-4. **Legal pages:** privacy notice, terms and accessibility statement (`content/pages/privacy.md`, `terms.md`, `accessibility.md`, marked `TODO-LEGAL`).
+4. **Legal pages.** Full drafts are written (13 December 2026): privacy notice, terms of use, accessibility statement, cookie notice and code of conduct (`content/pages/privacy.md`, `terms.md`, `accessibility.md`, `cookies.md`, `code-of-conduct.md`). Each says it will be confirmed before sign-up opens. Before launch:
+   - **Data Protection Officer** (dataprotection@dundee.ac.uk): confirm the University of Dundee as controller (and any arrangement with Abertay and St Andrews), the lawful bases (the notice uses public task, consent and contract, not legitimate interests, because the University is a public authority), the retention periods (it proposes 3 months for guest registrations, 24 months for funder interest, 90 days for sent emails and 6 years for the audit log, which also need building), the international transfer safeguards for Netlify, Resend, YouTube and Unsplash, and the email address for rights requests.
+   - **Legal:** confirm the terms, especially the liability wording, the IP default for placements, the "general guidance, not formal advice" position for experts and givers, and the no-investment-promotions section.
+   - **Accessibility:** commission a manual audit with screen readers and keyboard, then update the compliance status and dates in `accessibility.md`.
+   - **Code of conduct:** agree who handles concerns, how fast, and the review route.
+   - Remove the "will be confirmed" lines once each page is signed off.
 5. **Placement wording:**
    - the learning agreement (`agreement_body` in `supabase/migrations/20261208120000_placements.sql`), the unpaid-work and minimum-wage notice, and the IP default, all `TODO-LEGAL`;
    - confirm with each university that the on-site checks (insurance, health and safety, risk assessment) match its placement policy.

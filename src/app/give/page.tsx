@@ -33,9 +33,9 @@ export default async function Give() {
         <section aria-labelledby="ways-h">
           <h2 id="ways-h" className="font-display text-4xl">Five ways to give</h2>
           <p className="mt-3 max-w-2xl text-lg text-muted">Start small. Most people begin with office hours and add more once they&apos;ve met a few founders.</p>
-          <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {(Object.keys(offerKinds) as OfferKind[]).map((k) => (
-              <li key={k} className="rounded-lg border-2 border-ink bg-surface p-6">
+              <li key={k} className="min-w-0 break-words rounded-lg border-2 border-ink bg-surface p-5 sm:p-6">
                 <p className="label text-accent">{offerKinds[k].commitment}</p>
                 <h3 className="font-display mt-1 text-3xl">{offerKinds[k].label}</h3>
                 <p className="mt-2 text-muted">{offerKinds[k].what}</p>
@@ -69,7 +69,7 @@ export default async function Give() {
 
         <section id="code" aria-labelledby="code-h" className="mt-16 scroll-mt-6 rounded-lg border-2 border-ink bg-surface p-6 sm:p-8">
           <h2 id="code-h" className="font-display text-4xl">The giver code</h2>
-          <p className="mt-2 max-w-2xl text-muted">Every giver agrees to this before their first offer goes live. It keeps the advice honest and founders safe.</p>
+          <p className="mt-2 max-w-2xl text-muted">Every giver agrees to this before their first offer goes live, as well as the network&apos;s <Link href="/code-of-conduct" className="underline">code of conduct</Link>. It keeps the advice honest and founders safe.</p>
           <dl className="mt-6 grid gap-x-10 gap-y-5 md:grid-cols-2">
             {giverCode.map(([t, d]) => (
               <div key={t} className="border-t border-line pt-3">

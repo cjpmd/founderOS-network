@@ -132,6 +132,9 @@ export function SiteFooter() {
         <Link className="hover:text-white" href="/privacy">Privacy</Link>
         <Link className="hover:text-white" href="/accessibility">Accessibility</Link>
         <Link className="hover:text-white" href="/terms">Terms</Link>
+        <Link className="hover:text-white" href="/cookies">Cookies</Link>
+        <Link className="hover:text-white" href="/code-of-conduct">Code of conduct</Link>
+        <span className="text-[#aab9be]">Scottish registered charity SC015096. © University of Dundee.</span>
         <span className="text-[#aab9be]">Photos from Unsplash, credited where they appear.</span>
       </Container>
     </footer>
