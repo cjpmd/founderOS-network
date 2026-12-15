@@ -8,6 +8,8 @@ New here with an idea? Go to [start here](/start).
 
 ## What co-fndr does
 
+Six layers, joined up: talent, expertise, customers, infrastructure, capital and network. That's [the full stack](/full-stack).
+
 1. **Co-founders and roles.** Browse members, ask for an introduction, and swap contact details only when both say yes. Ventures post co-founder, early hire and paid internship roles.
 2. **Projects for credit.** Students work on real venture briefs as part of a course. Module leaders approve and mark.
 3. **Experts.** Legal, finance, project, HR and design help, from any partner university or firm.

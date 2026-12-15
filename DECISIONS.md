@@ -2,6 +2,15 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-15 · The full stack as the network's core idea
+At the owner's request, built the "full stack" idea into the site: most founders get one slice of support, and co-fndr joins up six layers (talent, expertise, customers, infrastructure, capital, network) for student ventures, alumni ventures and staff spin-outs alike. Inspired by venture firms that give founders access to everything their parent organisation owns, not just money.
+- **New page `/full-stack`:** why the full stack, the six layers (each linking to the pages that deliver it), three ways in (student, alumni, staff and research), "Become part of the stack" for organisations (set a challenge, run a pilot, give expertise, sponsor a founder scholarship or fellowship place, provide tools and credits), and a pointer for other universities. Copy lives in `src/config/stack.ts`.
+- **Home page:** a full-stack section straight after the numbers strip, with the six layers linking to the page. Footer link under The network. One-paragraph mentions on About, For universities and How it works.
+- **No partner names or logos.** Partners are described by capability ("industry, health and public-sector partners") until each agrees in writing to be named (HANDOFF A7). No outside firm is named in the new copy.
+- **The source model isn't named publicly.** The comparison with venture firms is for pitches and internal papers, not the public site.
+- **Capital stays inside the FCA guard:** grants, competitions and introductions at events; "we never list ventures seeking investment" is repeated on the page.
+- **Not in the main menu**, for the same reason as /studio (header width). Alternative considered: replacing "Start here" with "The full stack", rejected because Start here is the founder's front door.
+
 ## 2026-12-13 · Legal pages written in full; cookie notice and code of conduct added
 At the owner's request, replaced the `TODO-LEGAL` placeholders with full drafts, each marked as to be confirmed before sign-up opens.
 - **Privacy notice** follows UK GDPR articles 13 and 14 and matches what the code actually does: the data map, the contact-reveal rules, the 12-month inactivity deletion, self-service export and deletion, and the real service providers (Supabase in London; Netlify, Resend, YouTube and Unsplash with transfers outside the UK). Controller stated as the University of Dundee (data map: "probably"), with the DPO contact dataprotection@dundee.ac.uk from the University's own notices. Lawful bases use public task and consent rather than legitimate interests, because a public authority can't rely on legitimate interests for its core tasks; the data map should follow once the DPO agrees. Proposed retention periods fill the data map's `TODO`s.
