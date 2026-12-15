@@ -15,6 +15,7 @@ import { SeriesSpotlight } from "@/components/events/spotlight";
 import { PerksCarousel } from "@/components/perks";
 import { perks } from "@/config/perks";
 import { requestsSeason, startupRequests } from "@/config/requests";
+import { stackLayers } from "@/config/stack";
 import { offerKindLabels, type OfferKind } from "@/config/give";
 import { giverLine } from "@/lib/offers";
 import { placesLeft, publicBriefs, publicCounters, publicOffers, publicRoles, publicSupporters, publishedStories, upcomingEvents } from "@/lib/public-data";
@@ -127,6 +128,36 @@ export default async function Home() {
             Four pillars, from first idea to spin-out.{" "}
             <Link href="/programmes" className="text-accent underline underline-offset-4">How they fit together</Link>
           </p>
+        </Container>
+      </section>
+
+      {/* The full stack: the idea that joins everything else up. */}
+      <section aria-labelledby="stack-h" className="py-16">
+        <Container wide>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-3xl">
+              <p className="label text-accent">The full stack</p>
+              <h2 id="stack-h" className="font-display mt-2 text-4xl sm:text-5xl">Most founders get a slice. Here you get the full stack.</h2>
+              <p className="mt-3 text-lg text-muted">
+                Student ventures, alumni ventures and staff spin-outs all get the same six layers, joined up from first idea to spin-out.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href="/full-stack">How the stack works</ButtonLink>
+              <ButtonLink href="/full-stack#partners" variant="secondary">Partner with us</ButtonLink>
+            </div>
+          </div>
+          <ol className="mt-8 grid gap-px overflow-hidden rounded-lg border-2 border-ink bg-ink sm:grid-cols-2 lg:grid-cols-3">
+            {stackLayers.map((l, i) => (
+              <li key={l.id} className="bg-surface">
+                <Link href={`/full-stack#${l.id}`} className="group flex h-full flex-col p-5 hover:bg-ink hover:text-canvas">
+                  <span className="label tabular text-sm text-accent group-hover:text-jute">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-wide mt-1 text-xl">{l.name}</span>
+                  <span className="mt-2 text-[0.95rem] opacity-80">{l.line}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 

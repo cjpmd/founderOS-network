@@ -8,7 +8,7 @@ photo: va-dundee
 
 The University of Dundee built co-fndr and its Centre for Entrepreneurship runs it every day. Abertay University and the University of St Andrews are partners. Any university with its own entrepreneurship centre, enterprise team or programme can plug in the same way.
 
-You don't have to change how you work. Your programmes stay yours, under your brand. co-fndr connects them. The [playbooks](/playbook) set out how each stage runs, so you can run the same steps under your own names.
+You don't have to change how you work. Your programmes stay yours, under your brand. co-fndr connects them to [the full stack](/full-stack): talent, expertise, customers, infrastructure, capital and network that no single university could offer alone. The [playbooks](/playbook) set out how each stage runs, so you can run the same steps under your own names.
 
 ## What you plug in
 

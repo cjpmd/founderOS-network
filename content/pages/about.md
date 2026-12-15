@@ -10,6 +10,10 @@ Dundee went from jute, jam and journalism to science, games and design. It has N
 
 What's missing is the connective tissue between research and lasting ventures. Ideas stall not because they're wrong, but because founders haven't been shown how to run a company. co-fndr and the Centre for Entrepreneurship fix that, with help from people who've done it.
 
+## The full stack
+
+Most founders get one slice of support: a grant, a course or a mentor. We join up all six layers a venture needs: talent, expertise, customers, infrastructure, capital and network. Student ventures, alumni ventures and staff spin-outs all get the same stack. See [the full stack](/full-stack).
+
 ## Who runs it
 
 **We build it. We run it.** co-fndr is built and run by the University of Dundee through its Centre for Entrepreneurship. Abertay University and the University of St Andrews are partners, and other universities can [plug in](/universities).
