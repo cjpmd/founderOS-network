@@ -5,7 +5,7 @@ const publicPages = [
   "/", "/join", "/how-it-works", "/co-founders", "/projects", "/academics", "/experts", "/events",
   "/stories", "/founders", "/universities", "/funders", "/about", "/privacy", "/accessibility", "/terms",
   "/co-founder-agreements", "/account-deleted", "/start", "/requests", "/resources", "/impact", "/programmes",
-  "/credentials", "/events/past", "/competitions", "/studio", "/founder-wanted", "/playbook", "/playbook/foundation", "/give", "/offers", "/cookies", "/code-of-conduct", "/full-stack",
+  "/credentials", "/events/past", "/competitions", "/studio", "/founder-wanted", "/playbook", "/playbook/foundation", "/give", "/offers", "/cookies", "/code-of-conduct", "/full-stack", "/inventions", "/inventions/figures", "/inventions/example-soil-sensor",
 ];
 
 // Stock photos come from Unsplash. Block them so tests don't depend on the network.
@@ -204,4 +204,27 @@ test("Requests for Startups lists every request and links to matching", async ({
   const finders = page.getByRole("link", { name: "Find people for this" });
   expect(await finders.count()).toBeGreaterThanOrEqual(8);
   await expect(finders.first()).toHaveAttribute("href", /\/app\/people\?request=/);
+});
+
+test("inventions can be searched and filtered by partner university", async ({ page }) => {
+  await page.goto("/inventions");
+  await page.getByLabel("Keyword or patent number").fill("whale");
+  await page.getByLabel("University", { exact: true }).selectOption("st-andrews");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page).toHaveURL(/q=whale&university=st-andrews/);
+  await expect(page.getByText("1 invention.")).toBeVisible();
+  await page.getByRole("link", { name: "Underwater listening device that recognises whales" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Underwater listening device that recognises whales");
+  await expect(page.getByText("Example records:")).toBeVisible();
+});
+
+test("an invention and its Founder wanted listing link to each other", async ({ page }) => {
+  await page.goto("/founder-wanted");
+  await page.locator("#example-soil-sensor").getByRole("link", { name: "See the patent" }).click();
+  await expect(page).toHaveURL(/\/inventions\/example-soil-sensor$/);
+  await expect(page.getByRole("link", { name: "See the founder role" })).toHaveAttribute("href", "/founder-wanted#example-soil-sensor");
+});
+
+test("an unknown invention returns 404", async ({ page }) => {
+  expect((await page.goto("/inventions/no-such-thing"))?.status()).toBe(404);
 });

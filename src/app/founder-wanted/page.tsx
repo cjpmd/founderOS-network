@@ -5,6 +5,7 @@ import { ButtonLink, Container } from "@/components/ui";
 import { founderWanted } from "@/config/founder-wanted";
 import { requestById } from "@/config/requests";
 import { cfe } from "@/config/site";
+import { inventionForListing } from "@/lib/inventions";
 import { skillAreaLabels } from "@/lib/matching";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function FounderWantedPage() {
         actions={<>
           <HeroLink href="#list">See the ventures</HeroLink>
           <HeroLink href="/app/profile#matching" variant="secondary">Set up your founder profile</HeroLink>
+          <HeroLink href="/inventions" variant="secondary">Search university inventions</HeroLink>
         </>}
       />
       <Container wide className="py-12">
@@ -53,6 +55,7 @@ export default function FounderWantedPage() {
         <ul id="list" className="mt-6 scroll-mt-6 space-y-6">
           {founderWanted.map((f) => {
             const request = f.requestId ? requestById(f.requestId) : undefined;
+            const invention = inventionForListing(f.id);
             return (
               <li key={f.id} id={f.id} className="scroll-mt-6 rounded-lg border-2 border-ink bg-surface">
                 <article className="grid gap-6 p-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -83,6 +86,7 @@ export default function FounderWantedPage() {
                     ) : null}
                     <div className="mt-auto flex flex-wrap gap-3 pt-5">
                       <ButtonLink href={cfe.contactFormUrl}>Apply to found this</ButtonLink>
+                      {invention ? <ButtonLink href={`/inventions/${invention.id}`} variant="secondary">See the patent</ButtonLink> : null}
                     </div>
                   </div>
                 </article>

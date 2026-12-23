@@ -74,7 +74,7 @@ export function SiteHeader() {
 }
 
 const footerLinks: [string, [string, string][]][] = [
-  ["The network", [["/start", "Start here"], ["/full-stack", "The full stack"],["/requests", "Requests for Startups"], ["/founder-wanted", "Founder wanted"], ["/studio", "What we build"], ["/offers", "Free help from professionals"], ["/how-it-works", "How it works"], ["/programmes", "Programmes and pillars"], ["/impact", "What we measure"], ["/about", "About and governance"]]],
+  ["The network", [["/start", "Start here"], ["/full-stack", "The full stack"],["/requests", "Requests for Startups"], ["/inventions", "University inventions"], ["/founder-wanted", "Founder wanted"], ["/studio", "What we build"], ["/offers", "Free help from professionals"], ["/how-it-works", "How it works"], ["/programmes", "Programmes and pillars"], ["/impact", "What we measure"], ["/about", "About and governance"]]],
   ["Get involved", [["/events", "What's on"], ["/competitions", "Competitions"], ["/resources", "Free tools and funding"], ["/credentials", "Credentials"], ["/experts", "Offer expertise"], ["/give", "Give back: alumni and firms"], ["/funders", "For funders"]]],
   ["For universities", [["/universities", "Plug in your programme"], ["/playbook", "Playbooks"], ["/academics", "Module leaders"], ["/projects", "Courses for credit"], ["/stories", "Founder stories"]]],
 ];

@@ -1,0 +1,385 @@
+{
+  "example": true,
+  "updated": "2026-12-23",
+  "source": null,
+  "inventions": [
+    {
+      "id": "example-whale-monitor",
+      "title": "Underwater listening device that recognises whales",
+      "abstract": "A battery-powered device that recognises whale calls and alerts nearby vessels.",
+      "field": "digital",
+      "universities": [
+        "st-andrews"
+      ],
+      "coOwners": [],
+      "filed": "2023-05-30",
+      "filings": [
+        {
+          "number": "EXAMPLE-13-GB",
+          "office": "GB",
+          "granted": false,
+          "date": "2024-12-04"
+        }
+      ]
+    },
+    {
+      "id": "example-keyhole-gripper",
+      "title": "Gripper for keyhole surgery with a sense of touch",
+      "abstract": "A surgical gripper that feeds the force at its tip back to the surgeon's hand.",
+      "field": "medical",
+      "universities": [
+        "dundee"
+      ],
+      "coOwners": [],
+      "filed": "2023-02-06",
+      "filings": [
+        {
+          "number": "EXAMPLE-05-GB",
+          "office": "GB",
+          "granted": false,
+          "date": "2024-08-07"
+        },
+        {
+          "number": "EXAMPLE-05-WO",
+          "office": "WO",
+          "granted": false,
+          "date": "2024-08-15"
+        }
+      ]
+    },
+    {
+      "id": "example-game-security",
+      "title": "Spotting cheating in online games from input patterns",
+      "abstract": "A method that compares patterns of player input to tell people from automated tools.",
+      "field": "digital",
+      "universities": [
+        "abertay"
+      ],
+      "coOwners": [],
+      "filed": "2022-11-01",
+      "filings": [
+        {
+          "number": "EXAMPLE-10-GB",
+          "office": "GB",
+          "granted": false,
+          "date": "2024-05-08"
+        },
+        {
+          "number": "EXAMPLE-10-US",
+          "office": "US",
+          "granted": false,
+          "date": "2024-05-02"
+        }
+      ]
+    },
+    {
+      "id": "example-antiviral-assay",
+      "title": "Quick test for how well an antiviral works",
+      "abstract": "A laboratory test that shows within hours how well a compound stops a virus copying itself.",
+      "field": "life_sciences",
+      "universities": [
+        "dundee",
+        "st-andrews"
+      ],
+      "coOwners": [],
+      "filed": "2022-08-22",
+      "filings": [
+        {
+          "number": "EXAMPLE-14-GB",
+          "office": "GB",
+          "granted": false,
+          "date": "2024-02-28"
+        },
+        {
+          "number": "EXAMPLE-14-WO",
+          "office": "WO",
+          "granted": false,
+          "date": "2024-02-29"
+        }
+      ]
+    },
+    {
+      "id": "example-soil-sensor",
+      "title": "Printed sensor for soil moisture and nutrients",
+      "abstract": "A low-cost printed sensor that measures moisture and nutrient levels in soil and sends readings to a phone.",
+      "field": "food_environment",
+      "universities": [
+        "dundee"
+      ],
+      "coOwners": [],
+      "filed": "2022-03-14",
+      "filings": [
+        {
+          "number": "EXAMPLE-01-GB",
+          "office": "GB",
+          "granted": true,
+          "date": "2024-06-19"
+        },
+        {
+          "number": "EXAMPLE-01-WO",
+          "office": "WO",
+          "granted": false,
+          "date": "2023-09-21"
+        },
+        {
+          "number": "EXAMPLE-01-EP",
+          "office": "EP",
+          "granted": false,
+          "date": "2025-01-22"
+        }
+      ]
+    },
+    {
+      "id": "example-rehab-game",
+      "title": "Exercise game that adapts to a patient's movement",
+      "abstract": "A game that watches how a patient moves and adjusts each exercise to suit their recovery.",
+      "field": "medical",
+      "universities": [
+        "abertay",
+        "dundee"
+      ],
+      "coOwners": [
+        "Example Rehabilitation Trust"
+      ],
+      "filed": "2021-06-11",
+      "filings": [
+        {
+          "number": "EXAMPLE-08-GB",
+          "office": "GB",
+          "granted": true,
+          "date": "2024-02-14"
+        },
+        {
+          "number": "EXAMPLE-08-WO",
+          "office": "WO",
+          "granted": false,
+          "date": "2022-12-15"
+        }
+      ]
+    },
+    {
+      "id": "example-protein-screen",
+      "title": "Method for screening compounds against hard-to-target proteins",
+      "abstract": "A laboratory method for testing many small molecules at once against proteins that are difficult to target.",
+      "field": "life_sciences",
+      "universities": [
+        "dundee"
+      ],
+      "coOwners": [],
+      "filed": "2021-01-25",
+      "filings": [
+        {
+          "number": "EXAMPLE-04-WO",
+          "office": "WO",
+          "granted": false,
+          "date": "2022-07-28"
+        },
+        {
+          "number": "EXAMPLE-04-US",
+          "office": "US",
+          "granted": false,
+          "date": "2023-11-30"
+        }
+      ]
+    },
+    {
+      "id": "example-jute-composite",
+      "title": "Building panel made from waste plant fibre",
+      "abstract": "A strong, fire-resistant panel made by pressing waste plant fibre with a plant-based binder.",
+      "field": "engineering",
+      "universities": [
+        "dundee"
+      ],
+      "coOwners": [],
+      "filed": "2020-09-21",
+      "filings": [
+        {
+          "number": "EXAMPLE-07-GB",
+          "office": "GB",
+          "granted": true,
+          "date": "2023-01-25"
+        }
+      ]
+    },
+    {
+      "id": "example-battery-electrode",
+      "title": "Battery electrode made without cobalt",
+      "abstract": "An electrode material for rechargeable batteries made from more widely available metals.",
+      "field": "engineering",
+      "universities": [
+        "st-andrews"
+      ],
+      "coOwners": [
+        "Example Battery Materials Ltd"
+      ],
+      "filed": "2020-02-12",
+      "filings": [
+        {
+          "number": "EXAMPLE-12-WO",
+          "office": "WO",
+          "granted": false,
+          "date": "2021-08-19"
+        },
+        {
+          "number": "EXAMPLE-12-GB",
+          "office": "GB",
+          "granted": true,
+          "date": "2023-07-12"
+        },
+        {
+          "number": "EXAMPLE-12-US",
+          "office": "US",
+          "granted": false,
+          "date": "2023-02-23"
+        }
+      ]
+    },
+    {
+      "id": "example-laser-scan",
+      "title": "Compact laser for checking food without opening the pack",
+      "abstract": "A small laser instrument that reads the contents of a sealed pack through clear film.",
+      "field": "engineering",
+      "universities": [
+        "st-andrews"
+      ],
+      "coOwners": [],
+      "filed": "2019-10-15",
+      "filings": [
+        {
+          "number": "EXAMPLE-11-GB",
+          "office": "GB",
+          "granted": true,
+          "date": "2022-05-18"
+        },
+        {
+          "number": "EXAMPLE-11-US",
+          "office": "US",
+          "granted": true,
+          "date": "2023-03-21"
+        },
+        {
+          "number": "EXAMPLE-11-EP",
+          "office": "EP",
+          "granted": false,
+          "date": "2021-08-25"
+        }
+      ]
+    },
+    {
+      "id": "example-wound-dressing",
+      "title": "Wound dressing that changes colour when infection starts",
+      "abstract": "A dressing with an indicator layer that changes colour in response to markers of early infection.",
+      "field": "medical",
+      "universities": [
+        "dundee"
+      ],
+      "coOwners": [
+        "Example Health Board"
+      ],
+      "filed": "2019-05-09",
+      "filings": [
+        {
+          "number": "EXAMPLE-02-GB",
+          "office": "GB",
+          "granted": true,
+          "date": "2021-11-10"
+        },
+        {
+          "number": "EXAMPLE-02-EP",
+          "office": "EP",
+          "granted": true,
+          "date": "2023-04-05"
+        },
+        {
+          "number": "EXAMPLE-02-US",
+          "office": "US",
+          "granted": true,
+          "date": "2023-08-15"
+        }
+      ]
+    },
+    {
+      "id": "example-blade-inspection",
+      "title": "Finding cracks in wind turbine blades by sound",
+      "abstract": "Sensors that listen to a turning blade and pick out the sound of a growing crack.",
+      "field": "engineering",
+      "universities": [
+        "dundee"
+      ],
+      "coOwners": [
+        "Example Offshore Energy Ltd"
+      ],
+      "filed": "2018-07-18",
+      "filings": [
+        {
+          "number": "EXAMPLE-06-GB",
+          "office": "GB",
+          "granted": true,
+          "date": "2021-03-31"
+        },
+        {
+          "number": "EXAMPLE-06-EP",
+          "office": "EP",
+          "granted": true,
+          "date": "2022-10-12"
+        }
+      ]
+    },
+    {
+      "id": "example-water-treatment",
+      "title": "Filter that removes medicine traces from waste water",
+      "abstract": "A reusable filter material that captures traces of medicines before waste water reaches a river.",
+      "field": "food_environment",
+      "universities": [
+        "abertay"
+      ],
+      "coOwners": [],
+      "filed": "2017-04-26",
+      "filings": [
+        {
+          "number": "EXAMPLE-09-GB",
+          "office": "GB",
+          "granted": true,
+          "date": "2019-12-04"
+        },
+        {
+          "number": "EXAMPLE-09-EP",
+          "office": "EP",
+          "granted": true,
+          "date": "2021-06-30"
+        }
+      ]
+    },
+    {
+      "id": "example-tablet-coating",
+      "title": "Tablet coating that delays release until the lower gut",
+      "abstract": "A two-layer coating that protects a medicine through the stomach and releases it in the lower gut.",
+      "field": "life_sciences",
+      "universities": [
+        "dundee"
+      ],
+      "coOwners": [],
+      "filed": "2016-10-03",
+      "filings": [
+        {
+          "number": "EXAMPLE-03-GB",
+          "office": "GB",
+          "granted": true,
+          "date": "2019-02-20"
+        },
+        {
+          "number": "EXAMPLE-03-US",
+          "office": "US",
+          "granted": true,
+          "date": "2020-07-07"
+        },
+        {
+          "number": "EXAMPLE-03-EP",
+          "office": "EP",
+          "granted": false,
+          "date": "2018-04-11"
+        }
+      ]
+    }
+  ]
+}

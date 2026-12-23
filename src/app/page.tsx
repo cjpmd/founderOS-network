@@ -25,6 +25,7 @@ const ways = [
   ["Get work done for credit", "Students take on your brief as part of a course. Their module leader approves and marks it.", "/projects"],
   ["Pick a studio pod", "Fixed packages of supervised student work: customer discovery, a financial model, a prototype and more.", "/studio"],
   ["Found a university venture", "Research and staff ventures with the technology ready, looking for a founder to build the company.", "/founder-wanted"],
+  ["Build on a university invention", "Search patents from Dundee, Abertay and St Andrews, and find one to start a company around.", "/inventions"],
   ["Ask an expert", "Legal, finance, HR, project and design help, matched to one specific problem.", "/experts"],
   ["Get free help from professionals", "Office hours, mentoring, masterclasses and pro bono work from alumni and firms.", "/offers"],
   ["Meet funders in person", "Founder treks, showcases and Demo Day. Never investment listings.", "/funders"],
@@ -264,6 +265,7 @@ export default async function Home() {
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/requests" variant="secondary">All {startupRequests.length} requests</ButtonLink>
               <ButtonLink href="/founder-wanted" variant="secondary">Or found a university venture</ButtonLink>
+              <ButtonLink href="/inventions" variant="secondary">Search university inventions</ButtonLink>
             </div>
           </div>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

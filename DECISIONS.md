@@ -2,6 +2,18 @@
 
 Newest first. Format: date · decision · why · alternatives.
 
+## 2026-12-23 · University inventions: patents from the partner universities
+At the owner's request: founders can search patents owned by Dundee, Abertay and St Andrews, and go from an invention to a founder role, a co-founder or free IP help. On branch `feat/university-inventions` for review before merging.
+- **Pages.** `/inventions` (search by keyword, university, subject and status), `/inventions/[id]` (what it does, who owns it, where it's filed, whether founders can use it) and `/inventions/figures` (by year, subject and university). Plain forms and links, so everything works without JavaScript.
+- **One entry per patent family,** not per filing, so the same invention filed in four countries counts once. Jointly owned inventions appear under each university.
+- **Two layers of data.** Records are in `src/data/inventions.json`, replaced by `scripts/import-patents.mjs`. What people write or confirm (plain-English summary, whether it's open to founders, the Founder wanted link) is in `src/config/inventions.ts`, so an import can't overwrite it. Alternative considered: database tables, deferred until partner staff need to edit entries themselves.
+- **"Open to founders" is never assumed.** Ownership data doesn't show whether an invention can be licensed, so entries say "Not confirmed yet" until the owning university confirms.
+- **Source: Google Patents Public Data (CC BY 4.0),** because its licence allows public reuse with credit. Alternative considered: PATSTAT, whose terms restrict publishing the data as such.
+- **No inventors' names,** to keep personal data off the page. The query doesn't fetch them.
+- **Owner names match whole names only** (`src/config/patent-owners.json`), because "Univ Abertay Dundee" is Abertay, not Dundee. The importer lists names it left out.
+- **All 14 records are fictional** and labelled on every page until the import is run.
+- **Not in the main menu** (header width, as with /studio). Linked from the footer, home, Co-founders, Founder wanted, The full stack and For universities.
+
 ## 2026-12-15 · The full stack as the network's core idea
 At the owner's request, built the "full stack" idea into the site: most founders get one slice of support, and co-fndr joins up six layers (talent, expertise, customers, infrastructure, capital, network) for student ventures, alumni ventures and staff spin-outs alike. Inspired by venture firms that give founders access to everything their parent organisation owns, not just money.
 - **New page `/full-stack`:** why the full stack, the six layers (each linking to the pages that deliver it), three ways in (student, alumni, staff and research), "Become part of the stack" for organisations (set a challenge, run a pilot, give expertise, sponsor a founder scholarship or fellowship place, provide tools and credits), and a pointer for other universities. Copy lives in `src/config/stack.ts`.
