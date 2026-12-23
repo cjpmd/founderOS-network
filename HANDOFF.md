@@ -40,6 +40,13 @@ Everything that has to be done by people before the site goes live. Claude didn'
 9i. **Playbooks.** Ask the CfE to check every step, timing and measure in `src/config/playbooks.ts` against how the programme actually runs, and to own updates (bump `playbookVersion`).
 9j. **Give back.** Before launch: (1) have the giver code, the "general guidance, not formal advice" wording and the founder acknowledgement checked by the University's legal team, including whether volunteer givers need cover under the University's insurance; (2) agree with Alumni Relations how to invite alumni (the network sends no bulk email); (3) add `supporter_orgs`, `offers` and `offer_requests` to the data export in `export_my_data` (they are deleted with the account already, but not yet exported); (4) decide who in the CfE checks first offers and chases requests waiting more than a week (shown on `/admin/give`).
 9b. **Photos.** The site uses credited Unsplash stock photos (`src/config/photos.ts`). Replace them with the network's own photos of real events and founders, with consent, as soon as there are some.
+9k. **University inventions.** The 14 records are fictional. To load real ones:
+    - Tell each partner's research and innovation team, and agree who confirms whether an invention is open to founders and who answers "Ask about this invention" (it goes to the CfE form for now).
+    - Run `scripts/patents.sql` in Google BigQuery with your own Google account, checking the amount of data it will read first. Save the results as newline-delimited JSON.
+    - Run `node scripts/import-patents.mjs <file>`, read the list of owner names it left out, and add any real ones to `src/config/patent-owners.json`.
+    - Remove the `example-` entries from `src/config/inventions.ts`, and update the tests that search for example records (`tests/unit/inventions.test.ts`, `tests/e2e/public.spec.ts`).
+    - Set `availability` only from written confirmation. Repeat the import each quarter.
+    - To add a partner university: `src/config/universities.ts`, `src/config/patent-owners.json` and the name pattern in `scripts/patents.sql`.
 
 ## B. Accounts and services
 

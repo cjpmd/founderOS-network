@@ -31,7 +31,7 @@ export const stackLayers: StackLayer[] = [
       "A roles board for first hires and paid internships",
       "Founder wanted: research and staff ventures looking for someone to build the company",
     ],
-    links: [["/co-founders", "Find a co-founder"], ["/projects", "Projects for credit"], ["/founder-wanted", "Founder wanted"]],
+    links: [["/co-founders", "Find a co-founder"], ["/projects", "Projects for credit"], ["/founder-wanted", "Founder wanted"], ["/inventions", "University inventions"]],
   },
   {
     id: "expertise",

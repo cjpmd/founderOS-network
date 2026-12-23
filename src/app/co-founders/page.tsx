@@ -106,6 +106,7 @@ export default async function CoFounders({ searchParams }: PageProps<"/co-founde
             <ButtonLink href="/join">Make your profile</ButtonLink>
             <ButtonLink href="/requests" variant="secondary">No idea yet? Requests for Startups</ButtonLink>
             <ButtonLink href="/founder-wanted" variant="secondary">Found a university venture</ButtonLink>
+            <ButtonLink href="/inventions" variant="secondary">Search university inventions</ButtonLink>
             <ButtonLink href="/co-founder-agreements" variant="secondary">How to agree it in writing</ButtonLink>
           </div>
         </Container>

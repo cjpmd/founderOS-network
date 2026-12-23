@@ -19,6 +19,7 @@ You don't have to change how you work. Your programmes stay yours, under your br
 | Entrepreneurs in Residence, Professors in Practice, enterprise staff | The shared [expert](/experts) pool, with hours logged |
 | Your own centre, pillars or accelerator | A "way in" on [Start here](/start) that sends founders to you |
 | Research and staff ventures that need a founder | Listings on [Founder wanted](/founder-wanted), approved by your own research and innovation team |
+| Published patents | Your entries in [University inventions](/inventions), searchable by founders on every campus |
 
 ## What your students and founders get
 
